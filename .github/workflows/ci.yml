@@ -1,0 +1,72 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: epager-app
+    steps:
+      - name: Check out the app
+        uses: actions/checkout@v7
+        with:
+          path: epager-app
+
+      - name: Read the contract pin
+        id: pin
+        run: |
+          echo "repo=$(sed -n 's/^firmware_repo=//p' contracts.lock)" >> "$GITHUB_OUTPUT"
+          echo "commit=$(sed -n 's/^firmware_commit=//p' contracts.lock)" >> "$GITHUB_OUTPUT"
+
+      # The firmware repo is private: FIRMWARE_DEPLOY_KEY is a read-only deploy key of that repo
+      # (docs/setup.md). It is checked out next to the app, exactly at the pinned commit.
+      - name: Check out the firmware at the pin
+        uses: actions/checkout@v7
+        with:
+          repository: ${{ steps.pin.outputs.repo }}
+          ref: ${{ steps.pin.outputs.commit }}
+          path: epager-firmware
+          ssh-key: ${{ secrets.FIRMWARE_DEPLOY_KEY }}
+          persist-credentials: false
+
+      - name: Check the contract pin
+        run: tools/check_contracts
+
+      # Integration tests start the firmware's fake board (tools/fake_board --no-screen). Only the
+      # core library is built (no LVGL download); not verified on GitHub Actions yet.
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Fake board (tools venv and core library)
+        working-directory: epager-firmware
+        run: |
+          sudo apt-get install -y --no-install-recommends ninja-build
+          python -m venv tools/.venv
+          tools/.venv/bin/pip install -r tools/requirements.txt
+          cmake -S tests/host -B build/sim -G Ninja -DEPAGER_SANITIZE=OFF -DEPAGER_SHARED_LIBS=ON -DEPAGER_WITH_UI=OFF
+          cmake --build build/sim --target epager_core_so
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.47.7
+          cache: true
+
+      - run: flutter pub get
+      - run: dart format --output=none --set-exit-if-changed .
+      - run: flutter analyze
+      - run: flutter test
+      - run: flutter build apk --debug

@@ -1,0 +1,309 @@
+import 'package:epager_app/app_providers.dart';
+import 'package:epager_app/ble/board_link.dart';
+import 'package:epager_app/features/apps/app_icons.dart';
+import 'package:epager_app/features/devices/board_controller.dart';
+import 'package:epager_app/features/devices/device_screen.dart';
+import 'package:epager_app/l10n/app_localizations.dart';
+import 'package:epager_app/platform_features.dart';
+import 'package:epager_app/protocol/protocol.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import '../support/fake_app_icon_source.dart';
+import '../support/memory_board.dart';
+
+final l = lookupAppLocalizations(const Locale('en'));
+
+Future<MemoryBoard> pumpDevice(
+  WidgetTester tester, {
+  required MemoryBoard board,
+  bool iOS = false,
+  Locale locale = const Locale('en'),
+  AppIconUploader? iconUploader,
+}) async {
+  final controller = BoardController(
+    endpoint: const TcpEndpoint('memory', 1),
+    connector: MemoryConnector(board),
+    iconUploader: iconUploader,
+    reconnectDelays: const [],
+  );
+  await tester.pumpWidget(
+    ProviderScope(
+      overrides: [platformFeaturesProvider.overrideWithValue(PlatformFeatures(isIOS: iOS))],
+      child: MaterialApp(
+        locale: locale,
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: DeviceScreen(controller: controller, fallbackName: 'board'),
+      ),
+    ),
+  );
+  await settle(tester);
+  return board;
+}
+
+Future<void> settle(WidgetTester tester) async {
+  for (var i = 0; i < 6; i++) {
+    await tester.pump(const Duration(milliseconds: 50));
+  }
+}
+
+Future<void> openTab(WidgetTester tester, String name) async {
+  await tester.tap(find.text(name));
+  await tester.pump();
+  await tester.pump(const Duration(seconds: 1)); // tab animation
+  await settle(tester);
+}
+
+/// Scrolls the settings list until [finder] is built.
+Future<void> scrollTo(WidgetTester tester, Finder finder) => tester.scrollUntilVisible(
+  finder,
+  200,
+  scrollable: find.descendant(
+    of: find.byKey(const ValueKey('settings-list')),
+    matching: find.byType(Scrollable),
+  ),
+);
+
+/// Disposes the screen (and its controller) so no timers outlive the test.
+Future<void> unmount(WidgetTester tester) async {
+  await tester.pumpWidget(const SizedBox());
+  await settle(tester);
+}
+
+MemoryBoard paper({String contract = contractVersion, int? features}) => MemoryBoard(
+  capabilities: features == null
+      ? capabilitiesValue(contract: contract)
+      : capabilitiesValue(contract: contract, features: features),
+  config: defaultConfig('paper', contract: contract),
+);
+
+MemoryBoard lcd() => MemoryBoard(
+  batteryPct: null,
+  capabilities: capabilitiesValue(
+    variant: Variant.lcd,
+    displayType: DisplayType.lcdColor,
+    width: 240,
+    height: 240,
+    features: Features.androidNotifications | Features.ancs | Features.animation | Features.touch,
+  ),
+  config: defaultConfig('lcd'),
+);
+
+void main() {
+  testWidgets('Paper on Android: status, every settings section, no banner', (tester) async {
+    await pumpDevice(tester, board: paper());
+    expect(find.text('ePager-TEST'), findsOneWidget);
+    expect(find.byKey(const ValueKey('compat-banner')), findsNothing);
+    expect(find.text(l.notifAndroidTitle), findsOneWidget);
+    expect(find.text(l.notifIosBody), findsNothing);
+    expect(find.text(l.variantPaper), findsOneWidget);
+    expect(find.text('80 %'), findsOneWidget);
+
+    await openTab(tester, l.tabSettings);
+    for (final text in [
+      l.sectionNotifications,
+      l.keyDefaultAppPolicy,
+      l.keyCategoryMask,
+      l.keyMinPriority,
+      l.keyShowSilent,
+      l.keyShowBody,
+      l.sectionQuietHours,
+      l.keyQuietEnabled,
+      l.sectionDisplay,
+      l.keyOrientation,
+      l.keyFullRefreshEvery,
+      l.sectionGeneral,
+      l.keyLanguage,
+      l.keyClock24h,
+      l.keyTempUnit,
+    ]) {
+      await scrollTo(tester, find.text(text));
+      expect(find.text(text), findsOneWidget, reason: text);
+    }
+    await unmount(tester);
+  });
+
+  testWidgets('iOS: the board gets notifications from iOS, nothing claims forwarding', (
+    tester,
+  ) async {
+    await pumpDevice(tester, board: paper(), iOS: true);
+    expect(find.text(l.notifIosTitle), findsOneWidget);
+    expect(find.text(l.notifIosBody), findsOneWidget);
+    expect(find.text(l.notifAndroidTitle), findsNothing);
+    expect(find.text(l.notifAndroidNotSetUp), findsNothing);
+    await unmount(tester);
+  });
+
+  testWidgets('synthetic LCD: LCD, no Paper-only or climate settings', (tester) async {
+    await pumpDevice(tester, board: lcd());
+    expect(find.text(l.variantLcd), findsOneWidget);
+    expect(find.text(l.displayDesc(240, 240, l.displayLcd)), findsOneWidget);
+    expect(find.text(l.battery), findsNothing, reason: 'no battery feature, no reading');
+    await openTab(tester, l.tabSettings);
+    // The list is lazy and LCD has more keys than fit on screen: scroll to the one we check.
+    await scrollTo(tester, find.text(l.keyClock24h));
+    expect(find.text(l.keyClock24h), findsOneWidget);
+    await scrollTo(tester, find.text(l.resetSettings));
+    expect(find.text(l.keyFullRefreshEvery), findsNothing);
+    expect(find.text(l.keyTempUnit), findsNothing);
+    await unmount(tester);
+  });
+
+  testWidgets('a board without notification features hides those sections', (tester) async {
+    await pumpDevice(tester, board: paper(features: Features.buttons));
+    expect(find.byKey(const ValueKey('notification-source')), findsOneWidget);
+    expect(find.text(l.notifUnsupported), findsOneWidget);
+    await openTab(tester, l.tabSettings);
+    expect(find.text(l.sectionNotifications), findsNothing);
+    expect(find.text(l.sectionQuietHours), findsNothing);
+    expect(find.text(l.sectionDisplay), findsOneWidget);
+    await unmount(tester);
+  });
+
+  testWidgets('older minor: keys the board does not have are not shown', (tester) async {
+    await pumpDevice(tester, board: paper(contract: '0.5.0'));
+    expect(find.byKey(const ValueKey('compat-banner')), findsNothing);
+    await openTab(tester, l.tabSettings);
+    await scrollTo(tester, find.text(l.resetSettings));
+    expect(find.text(l.keyLanguage), findsOneWidget);
+    expect(find.text(l.keyClock24h), findsNothing);
+    expect(find.text(l.keyTempUnit), findsNothing);
+    await unmount(tester);
+  });
+
+  testWidgets('newer minor: works, with an info banner', (tester) async {
+    await pumpDevice(tester, board: paper(contract: nextMinor()));
+    expect(find.text(l.compatBoardNewer), findsOneWidget);
+    await openTab(tester, l.tabSettings);
+    expect(
+      tester.widget<SwitchListTile>(find.widgetWithText(SwitchListTile, l.keyShowBody)).onChanged,
+      isNotNull,
+    );
+    await unmount(tester);
+  });
+
+  testWidgets('different major: "update app" banner, nothing written', (tester) async {
+    final board = MemoryBoard(
+      capabilities: capabilitiesValue(contract: '1.0.0', ver: 1),
+      config: defaultConfig('paper'),
+    );
+    await pumpDevice(tester, board: board);
+    expect(find.text(l.compatUpdateApp('1.0.0')), findsOneWidget);
+    expect(find.byKey(const ValueKey('notification-source')), findsNothing);
+    await openTab(tester, l.tabSettings);
+    expect(find.text(l.notConnectedHint), findsOneWidget);
+    expect(find.byType(SwitchListTile), findsNothing);
+    expect(board.received, isEmpty, reason: 'no request at all, not even TIME_SYNC');
+    await unmount(tester);
+  });
+
+  testWidgets('"update firmware" banner', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: const Scaffold(
+          body: CompatibilityBanner(
+            compatibility: Compatibility(CompatibilityStatus.updateFirmware, boardVersion: '0.2.0'),
+          ),
+        ),
+      ),
+    );
+    expect(find.text(l.compatUpdateFirmware('0.2.0')), findsOneWidget);
+  });
+
+  testWidgets('toggling a setting writes it; a conflict reloads and tells the user', (
+    tester,
+  ) async {
+    final board = await pumpDevice(tester, board: paper());
+    await openTab(tester, l.tabSettings);
+    await tester.tap(find.widgetWithText(SwitchListTile, l.keyShowBody));
+    await settle(tester);
+    expect(board.config[ConfigKey.displayShowBody], isFalse);
+    expect(
+      tester.widget<SwitchListTile>(find.widgetWithText(SwitchListTile, l.keyShowBody)).value,
+      isFalse,
+    );
+
+    board.conflictNext = true;
+    await tester.tap(find.widgetWithText(SwitchListTile, l.keyShowBody));
+    await settle(tester);
+    expect(find.text(l.writeConflict), findsOneWidget);
+    expect(board.config[ConfigKey.displayShowBody], isFalse);
+    await unmount(tester);
+  });
+
+  testWidgets('apps tab: policy change goes to the board', (tester) async {
+    final board = MemoryBoard(
+      capabilities: capabilitiesValue(),
+      config: defaultConfig('paper'),
+      apps: [
+        {
+          'app_id': 'com.example.chat',
+          'name': 'Chat',
+          'policy': AppPolicy.default_,
+          'source': NotifSource.android,
+        },
+      ],
+    );
+    await pumpDevice(tester, board: board);
+    await openTab(tester, l.tabApps);
+    expect(find.text('Chat'), findsOneWidget);
+    await tester.tap(find.text(l.appPolicyDefault));
+    await settle(tester);
+    await tester.tap(find.text(l.appPolicyBlock).last);
+    await settle(tester);
+    expect(board.apps.single['policy'], AppPolicy.block);
+    await unmount(tester);
+  });
+
+  testWidgets('apps tab: icons are uploaded and marked; apps without an image stay unmarked', (
+    tester,
+  ) async {
+    Map<String, Object> app(String id, String name) => {
+      'app_id': id,
+      'name': name,
+      'policy': AppPolicy.default_,
+      'source': NotifSource.android,
+    };
+    final board = MemoryBoard(
+      capabilities: capabilitiesValue(),
+      config: defaultConfig('paper'),
+      apps: [app('com.example.chat', 'Chat'), app('com.example.plain', 'Plain')],
+    );
+    final source = FakeAppIconSource({'com.example.chat': disc(48)});
+    await pumpDevice(tester, board: board, iconUploader: SourceAppIconUploader(source));
+    await openTab(tester, l.tabApps);
+
+    expect(board.assets.keys, ['${AssetType.appIcon}/${appIconId('com.example.chat')}']);
+    expect(find.byIcon(Icons.image_outlined), findsOneWidget);
+    expect(find.byIcon(Icons.hide_image_outlined), findsOneWidget);
+    expect(tester.widget<Icon>(find.byIcon(Icons.image_outlined)).semanticLabel, l.appIconOnBoard);
+    await unmount(tester);
+  });
+
+  testWidgets('apps tab: no icon marks without an uploader (iOS)', (tester) async {
+    final board = MemoryBoard(
+      capabilities: capabilitiesValue(),
+      config: defaultConfig('paper'),
+      apps: [
+        {'app_id': 'com.example.chat', 'name': 'Chat', 'policy': AppPolicy.default_},
+      ],
+    );
+    await pumpDevice(tester, board: board);
+    await openTab(tester, l.tabApps);
+    expect(find.byIcon(Icons.image_outlined), findsNothing);
+    expect(find.byIcon(Icons.hide_image_outlined), findsNothing);
+    await unmount(tester);
+  });
+
+  testWidgets('Vietnamese UI', (tester) async {
+    await pumpDevice(tester, board: paper(), locale: const Locale('vi'));
+    final vi = lookupAppLocalizations(const Locale('vi'));
+    expect(find.text(vi.tabSettings), findsOneWidget);
+    expect(find.text(vi.notifAndroidTitle), findsOneWidget);
+    await unmount(tester);
+  });
+}

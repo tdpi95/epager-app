@@ -1,0 +1,5 @@
+tags:
+  # Tests against the pinned fake board process over TCP (test/integration). They need the firmware
+  # checkout and its tools venv; run alone with `flutter test test/integration`.
+  integration:
+    timeout: 2x

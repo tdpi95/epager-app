@@ -1,0 +1,1219 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations_en.dart';
+import 'app_localizations_vi.dart';
+
+// ignore_for_file: type=lint
+
+/// Callers can lookup localized strings with an instance of AppLocalizations
+/// returned by `AppLocalizations.of(context)`.
+///
+/// Applications need to include `AppLocalizations.delegate()` in their app's
+/// `localizationDelegates` list, and the locales they support in the app's
+/// `supportedLocales` list. For example:
+///
+/// ```dart
+/// import 'l10n/app_localizations.dart';
+///
+/// return MaterialApp(
+///   localizationsDelegates: AppLocalizations.localizationsDelegates,
+///   supportedLocales: AppLocalizations.supportedLocales,
+///   home: MyApplicationHome(),
+/// );
+/// ```
+///
+/// ## Update pubspec.yaml
+///
+/// Please make sure to update your pubspec.yaml to include the following
+/// packages:
+///
+/// ```yaml
+/// dependencies:
+///   # Internationalization support.
+///   flutter_localizations:
+///     sdk: flutter
+///   intl: any # Use the pinned version from flutter_localizations
+///
+///   # Rest of dependencies
+/// ```
+///
+/// ## iOS Applications
+///
+/// iOS applications define key application metadata, including supported
+/// locales, in an Info.plist file that is built into the application bundle.
+/// To configure the locales supported by your app, you’ll need to edit this
+/// file.
+///
+/// First, open your project’s ios/Runner.xcworkspace Xcode workspace file.
+/// Then, in the Project Navigator, open the Info.plist file under the Runner
+/// project’s Runner folder.
+///
+/// Next, select the Information Property List item, select Add Item from the
+/// Editor menu, then select Localizations from the pop-up menu.
+///
+/// Select and expand the newly-created Localizations item then, for each
+/// locale your application supports, add a new item and select the locale
+/// you wish to add from the pop-up menu in the Value field. This list should
+/// be consistent with the languages listed in the AppLocalizations.supportedLocales
+/// property.
+abstract class AppLocalizations {
+  AppLocalizations(String locale) : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+
+  final String localeName;
+
+  static AppLocalizations of(BuildContext context) {
+    return Localizations.of<AppLocalizations>(context, AppLocalizations)!;
+  }
+
+  static const LocalizationsDelegate<AppLocalizations> delegate = _AppLocalizationsDelegate();
+
+  /// A list of this localizations delegate along with the default localizations
+  /// delegates.
+  ///
+  /// Returns a list of localizations delegates containing this delegate along with
+  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
+  /// and GlobalWidgetsLocalizations.delegate.
+  ///
+  /// Additional delegates can be added by appending to this list in
+  /// MaterialApp. This list does not have to be used at all if a custom list
+  /// of delegates is preferred or required.
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
+        delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+      ];
+
+  /// A list of this localizations delegate's supported locales.
+  static const List<Locale> supportedLocales = <Locale>[Locale('en'), Locale('vi')];
+
+  /// No description provided for @appTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'ePager'**
+  String get appTitle;
+
+  /// No description provided for @devicesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Boards'**
+  String get devicesTitle;
+
+  /// No description provided for @knownBoards.
+  ///
+  /// In en, this message translates to:
+  /// **'Your boards'**
+  String get knownBoards;
+
+  /// No description provided for @nearbyBoards.
+  ///
+  /// In en, this message translates to:
+  /// **'Nearby'**
+  String get nearbyBoards;
+
+  /// No description provided for @scan.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan'**
+  String get scan;
+
+  /// No description provided for @stopScan.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get stopScan;
+
+  /// No description provided for @scanning.
+  ///
+  /// In en, this message translates to:
+  /// **'Looking for boards…'**
+  String get scanning;
+
+  /// No description provided for @noBoards.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep your board close to the phone and tap Scan.'**
+  String get noBoards;
+
+  /// No description provided for @noNearbyBoards.
+  ///
+  /// In en, this message translates to:
+  /// **'No new boards found.'**
+  String get noNearbyBoards;
+
+  /// No description provided for @bluetoothPermissionDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Bluetooth permission is needed to find boards.'**
+  String get bluetoothPermissionDenied;
+
+  /// No description provided for @scanFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Scanning failed. Is Bluetooth on?'**
+  String get scanFailed;
+
+  /// No description provided for @fakeBoard.
+  ///
+  /// In en, this message translates to:
+  /// **'Fake board (TCP)'**
+  String get fakeBoard;
+
+  /// No description provided for @fakeBoardAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Fake board address'**
+  String get fakeBoardAddress;
+
+  /// No description provided for @fakeBoardAddressHint.
+  ///
+  /// In en, this message translates to:
+  /// **'host:port'**
+  String get fakeBoardAddressHint;
+
+  /// No description provided for @rename.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename'**
+  String get rename;
+
+  /// No description provided for @renameBoardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename board'**
+  String get renameBoardTitle;
+
+  /// No description provided for @boardNickname.
+  ///
+  /// In en, this message translates to:
+  /// **'Name in this app'**
+  String get boardNickname;
+
+  /// No description provided for @boardNicknameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave empty to use {name}.'**
+  String boardNicknameHint(String name);
+
+  /// No description provided for @forget.
+  ///
+  /// In en, this message translates to:
+  /// **'Forget'**
+  String get forget;
+
+  /// No description provided for @forgetBoardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Forget {name}?'**
+  String forgetBoardTitle(String name);
+
+  /// No description provided for @forgetBoardBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The board and its pairing are removed from this phone. To pair again, put the board in pairing mode.'**
+  String get forgetBoardBody;
+
+  /// No description provided for @cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
+
+  /// No description provided for @ok.
+  ///
+  /// In en, this message translates to:
+  /// **'OK'**
+  String get ok;
+
+  /// No description provided for @save.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get save;
+
+  /// No description provided for @tabStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get tabStatus;
+
+  /// No description provided for @tabSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get tabSettings;
+
+  /// No description provided for @tabApps.
+  ///
+  /// In en, this message translates to:
+  /// **'Apps'**
+  String get tabApps;
+
+  /// No description provided for @phaseConnecting.
+  ///
+  /// In en, this message translates to:
+  /// **'Connecting…'**
+  String get phaseConnecting;
+
+  /// No description provided for @phaseConnected.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected'**
+  String get phaseConnected;
+
+  /// No description provided for @phaseDisconnected.
+  ///
+  /// In en, this message translates to:
+  /// **'Disconnected'**
+  String get phaseDisconnected;
+
+  /// No description provided for @phaseFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Connection failed'**
+  String get phaseFailed;
+
+  /// No description provided for @reconnect.
+  ///
+  /// In en, this message translates to:
+  /// **'Reconnect'**
+  String get reconnect;
+
+  /// No description provided for @disconnect.
+  ///
+  /// In en, this message translates to:
+  /// **'Disconnect'**
+  String get disconnect;
+
+  /// No description provided for @compatUpdateFirmware.
+  ///
+  /// In en, this message translates to:
+  /// **'This board\'s firmware is too old for this app (protocol {version}). Update the board\'s firmware. Until then, settings are read-only.'**
+  String compatUpdateFirmware(String version);
+
+  /// No description provided for @compatUpdateApp.
+  ///
+  /// In en, this message translates to:
+  /// **'This board needs a newer version of the app (protocol {version}). Update the ePager app. Until then, settings are read-only.'**
+  String compatUpdateApp(String version);
+
+  /// No description provided for @compatUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'This board\'s version could not be read. Settings are read-only.'**
+  String get compatUnknown;
+
+  /// No description provided for @compatBoardNewer.
+  ///
+  /// In en, this message translates to:
+  /// **'The board\'s firmware is newer than this app. Some features may not be shown.'**
+  String get compatBoardNewer;
+
+  /// No description provided for @notConnectedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect to the board to see and change this.'**
+  String get notConnectedHint;
+
+  /// No description provided for @battery.
+  ///
+  /// In en, this message translates to:
+  /// **'Battery'**
+  String get battery;
+
+  /// No description provided for @unknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown'**
+  String get unknown;
+
+  /// No description provided for @externalPower.
+  ///
+  /// In en, this message translates to:
+  /// **'External power'**
+  String get externalPower;
+
+  /// No description provided for @powerYes.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected'**
+  String get powerYes;
+
+  /// No description provided for @powerNo.
+  ///
+  /// In en, this message translates to:
+  /// **'Not connected'**
+  String get powerNo;
+
+  /// No description provided for @notifCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications on the board'**
+  String get notifCount;
+
+  /// No description provided for @bondedCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Paired phones'**
+  String get bondedCount;
+
+  /// No description provided for @pairingMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Pairing mode'**
+  String get pairingMode;
+
+  /// No description provided for @on.
+  ///
+  /// In en, this message translates to:
+  /// **'On'**
+  String get on;
+
+  /// No description provided for @off.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get off;
+
+  /// No description provided for @otaState.
+  ///
+  /// In en, this message translates to:
+  /// **'Firmware update'**
+  String get otaState;
+
+  /// No description provided for @otaNone.
+  ///
+  /// In en, this message translates to:
+  /// **'None pending'**
+  String get otaNone;
+
+  /// No description provided for @otaPendingVerify.
+  ///
+  /// In en, this message translates to:
+  /// **'New firmware is being checked'**
+  String get otaPendingVerify;
+
+  /// No description provided for @otaRolledBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Last update was rolled back'**
+  String get otaRolledBack;
+
+  /// No description provided for @otaUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Updated'**
+  String get otaUpdated;
+
+  /// No description provided for @uptime.
+  ///
+  /// In en, this message translates to:
+  /// **'Running for'**
+  String get uptime;
+
+  /// No description provided for @firmwareVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'Firmware'**
+  String get firmwareVersion;
+
+  /// No description provided for @contractVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'Protocol'**
+  String get contractVersion;
+
+  /// No description provided for @model.
+  ///
+  /// In en, this message translates to:
+  /// **'Model'**
+  String get model;
+
+  /// No description provided for @variantPaper.
+  ///
+  /// In en, this message translates to:
+  /// **'Paper'**
+  String get variantPaper;
+
+  /// No description provided for @variantLcd.
+  ///
+  /// In en, this message translates to:
+  /// **'LCD'**
+  String get variantLcd;
+
+  /// No description provided for @variantUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown model'**
+  String get variantUnknown;
+
+  /// No description provided for @display.
+  ///
+  /// In en, this message translates to:
+  /// **'Display'**
+  String get display;
+
+  /// No description provided for @displayDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'{width}×{height}, {kind}'**
+  String displayDesc(int width, int height, String kind);
+
+  /// No description provided for @displayEpaper.
+  ///
+  /// In en, this message translates to:
+  /// **'e-paper'**
+  String get displayEpaper;
+
+  /// No description provided for @displayLcd.
+  ///
+  /// In en, this message translates to:
+  /// **'colour LCD'**
+  String get displayLcd;
+
+  /// No description provided for @notifAndroidTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications from this phone'**
+  String get notifAndroidTitle;
+
+  /// No description provided for @notifAndroidNotSetUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Use Notification forwarding from the Boards screen to grant access, choose apps and enable background forwarding.'**
+  String get notifAndroidNotSetUp;
+
+  /// No description provided for @notifIosTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications from iOS'**
+  String get notifIosTitle;
+
+  /// No description provided for @notifIosBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The board receives notifications from iOS directly; this app does not send them. After pairing, allow the board to show notifications in the iPhone\'s Bluetooth settings.'**
+  String get notifIosBody;
+
+  /// No description provided for @notifUnsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'This board cannot show notifications from this phone.'**
+  String get notifUnsupported;
+
+  /// No description provided for @sectionNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get sectionNotifications;
+
+  /// No description provided for @sectionQuietHours.
+  ///
+  /// In en, this message translates to:
+  /// **'Quiet hours'**
+  String get sectionQuietHours;
+
+  /// No description provided for @sectionDisplay.
+  ///
+  /// In en, this message translates to:
+  /// **'Display'**
+  String get sectionDisplay;
+
+  /// No description provided for @sectionWeather.
+  ///
+  /// In en, this message translates to:
+  /// **'Weather'**
+  String get sectionWeather;
+
+  /// No description provided for @sectionGeneral.
+  ///
+  /// In en, this message translates to:
+  /// **'General'**
+  String get sectionGeneral;
+
+  /// No description provided for @sectionOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get sectionOther;
+
+  /// No description provided for @keyDefaultAppPolicy.
+  ///
+  /// In en, this message translates to:
+  /// **'Apps without a rule'**
+  String get keyDefaultAppPolicy;
+
+  /// No description provided for @keyCategoryMask.
+  ///
+  /// In en, this message translates to:
+  /// **'Categories'**
+  String get keyCategoryMask;
+
+  /// No description provided for @keyMinPriority.
+  ///
+  /// In en, this message translates to:
+  /// **'Minimum priority'**
+  String get keyMinPriority;
+
+  /// No description provided for @keyShowSilent.
+  ///
+  /// In en, this message translates to:
+  /// **'Show silent notifications'**
+  String get keyShowSilent;
+
+  /// No description provided for @keyShowBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Show message text'**
+  String get keyShowBody;
+
+  /// No description provided for @keyShowBodyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Off: title only'**
+  String get keyShowBodyHint;
+
+  /// No description provided for @keyMaskNumbers.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide long numbers'**
+  String get keyMaskNumbers;
+
+  /// No description provided for @keyMaskNumbersHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Shows numbers of 4 or more digits as **** on every notification'**
+  String get keyMaskNumbersHint;
+
+  /// No description provided for @keyQuietEnabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Use quiet hours'**
+  String get keyQuietEnabled;
+
+  /// No description provided for @keyQuietEnabledHint.
+  ///
+  /// In en, this message translates to:
+  /// **'No notifications are shown during this time'**
+  String get keyQuietEnabledHint;
+
+  /// No description provided for @keyQuietStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get keyQuietStart;
+
+  /// No description provided for @keyQuietEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'End'**
+  String get keyQuietEnd;
+
+  /// No description provided for @keyOrientation.
+  ///
+  /// In en, this message translates to:
+  /// **'Rotation'**
+  String get keyOrientation;
+
+  /// No description provided for @keyFullRefreshEvery.
+  ///
+  /// In en, this message translates to:
+  /// **'Full refresh every'**
+  String get keyFullRefreshEvery;
+
+  /// No description provided for @keyWeatherEnabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Show weather'**
+  String get keyWeatherEnabled;
+
+  /// No description provided for @keyWeatherCity.
+  ///
+  /// In en, this message translates to:
+  /// **'Location'**
+  String get keyWeatherCity;
+
+  /// No description provided for @keyWeatherCityHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave empty to locate by the network\'s IP address'**
+  String get keyWeatherCityHint;
+
+  /// No description provided for @keyWeatherInterval.
+  ///
+  /// In en, this message translates to:
+  /// **'Update weather every'**
+  String get keyWeatherInterval;
+
+  /// No description provided for @minutesValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 minute} other{{count} minutes}}'**
+  String minutesValue(int count);
+
+  /// No description provided for @fullRefreshValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{update} other{{count} updates}}'**
+  String fullRefreshValue(int count);
+
+  /// No description provided for @keyLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Board language'**
+  String get keyLanguage;
+
+  /// No description provided for @keyClock24h.
+  ///
+  /// In en, this message translates to:
+  /// **'24-hour clock'**
+  String get keyClock24h;
+
+  /// No description provided for @keyTempUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'Temperature unit'**
+  String get keyTempUnit;
+
+  /// No description provided for @keyUpdateAutoCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Check for firmware updates daily'**
+  String get keyUpdateAutoCheck;
+
+  /// No description provided for @keyUpdateAutoCheckHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The board checks over Wi-Fi once a day and always asks before installing'**
+  String get keyUpdateAutoCheckHint;
+
+  /// No description provided for @degrees.
+  ///
+  /// In en, this message translates to:
+  /// **'{degrees}°'**
+  String degrees(int degrees);
+
+  /// No description provided for @defaultPolicyAllow.
+  ///
+  /// In en, this message translates to:
+  /// **'Show'**
+  String get defaultPolicyAllow;
+
+  /// No description provided for @defaultPolicyBlock.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide'**
+  String get defaultPolicyBlock;
+
+  /// No description provided for @appPolicyDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'Default'**
+  String get appPolicyDefault;
+
+  /// No description provided for @appPolicyAllow.
+  ///
+  /// In en, this message translates to:
+  /// **'Always show'**
+  String get appPolicyAllow;
+
+  /// No description provided for @appPolicyBlock.
+  ///
+  /// In en, this message translates to:
+  /// **'Never show'**
+  String get appPolicyBlock;
+
+  /// No description provided for @priorityLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Low'**
+  String get priorityLow;
+
+  /// No description provided for @priorityNormal.
+  ///
+  /// In en, this message translates to:
+  /// **'Normal'**
+  String get priorityNormal;
+
+  /// No description provided for @priorityHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'High'**
+  String get priorityHigh;
+
+  /// No description provided for @priorityUrgent.
+  ///
+  /// In en, this message translates to:
+  /// **'Urgent'**
+  String get priorityUrgent;
+
+  /// No description provided for @tempCelsius.
+  ///
+  /// In en, this message translates to:
+  /// **'Celsius (°C)'**
+  String get tempCelsius;
+
+  /// No description provided for @tempFahrenheit.
+  ///
+  /// In en, this message translates to:
+  /// **'Fahrenheit (°F)'**
+  String get tempFahrenheit;
+
+  /// No description provided for @categoryOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get categoryOther;
+
+  /// No description provided for @categoryIncomingCall.
+  ///
+  /// In en, this message translates to:
+  /// **'Incoming calls'**
+  String get categoryIncomingCall;
+
+  /// No description provided for @categoryMissedCall.
+  ///
+  /// In en, this message translates to:
+  /// **'Missed calls'**
+  String get categoryMissedCall;
+
+  /// No description provided for @categoryVoicemail.
+  ///
+  /// In en, this message translates to:
+  /// **'Voicemail'**
+  String get categoryVoicemail;
+
+  /// No description provided for @categorySocial.
+  ///
+  /// In en, this message translates to:
+  /// **'Social'**
+  String get categorySocial;
+
+  /// No description provided for @categorySchedule.
+  ///
+  /// In en, this message translates to:
+  /// **'Calendar'**
+  String get categorySchedule;
+
+  /// No description provided for @categoryEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get categoryEmail;
+
+  /// No description provided for @categoryNews.
+  ///
+  /// In en, this message translates to:
+  /// **'News'**
+  String get categoryNews;
+
+  /// No description provided for @categoryHealthAndFitness.
+  ///
+  /// In en, this message translates to:
+  /// **'Health and fitness'**
+  String get categoryHealthAndFitness;
+
+  /// No description provided for @categoryBusinessAndFinance.
+  ///
+  /// In en, this message translates to:
+  /// **'Business and finance'**
+  String get categoryBusinessAndFinance;
+
+  /// No description provided for @categoryLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Location'**
+  String get categoryLocation;
+
+  /// No description provided for @categoryEntertainment.
+  ///
+  /// In en, this message translates to:
+  /// **'Entertainment'**
+  String get categoryEntertainment;
+
+  /// No description provided for @categoriesSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} of {total}'**
+  String categoriesSummary(int count, int total);
+
+  /// No description provided for @resetSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset to defaults'**
+  String get resetSettings;
+
+  /// No description provided for @resetConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset all settings?'**
+  String get resetConfirmTitle;
+
+  /// No description provided for @resetConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Every setting on the board goes back to its default.'**
+  String get resetConfirmBody;
+
+  /// No description provided for @reset.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset'**
+  String get reset;
+
+  /// No description provided for @writeConflict.
+  ///
+  /// In en, this message translates to:
+  /// **'The board\'s settings changed meanwhile. They were reloaded; please try again.'**
+  String get writeConflict;
+
+  /// No description provided for @writeFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The board refused the change ({status}).'**
+  String writeFailed(String status);
+
+  /// No description provided for @writeFailedLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not reach the board.'**
+  String get writeFailedLink;
+
+  /// No description provided for @numberRange.
+  ///
+  /// In en, this message translates to:
+  /// **'A number from {min} to {max}'**
+  String numberRange(int min, int max);
+
+  /// No description provided for @appsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose which apps the board shows. \"Default\" follows the setting \"Apps without a rule\".'**
+  String get appsHint;
+
+  /// No description provided for @appsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No apps yet. An app appears here after the board receives its first notification.'**
+  String get appsEmpty;
+
+  /// No description provided for @appsForgetAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Forget all apps'**
+  String get appsForgetAll;
+
+  /// No description provided for @appsForgetAllConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Forget all apps? Their rules are removed from the board.'**
+  String get appsForgetAllConfirm;
+
+  /// No description provided for @appsSendIcons.
+  ///
+  /// In en, this message translates to:
+  /// **'Send app icons'**
+  String get appsSendIcons;
+
+  /// No description provided for @appsSendingIcons.
+  ///
+  /// In en, this message translates to:
+  /// **'Sending app icons…'**
+  String get appsSendingIcons;
+
+  /// No description provided for @appsIconsFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'App icons could not be sent ({reason}).'**
+  String appsIconsFailed(String reason);
+
+  /// No description provided for @appIconOnBoard.
+  ///
+  /// In en, this message translates to:
+  /// **'Icon on the board'**
+  String get appIconOnBoard;
+
+  /// No description provided for @appIconMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'No icon on the board yet'**
+  String get appIconMissing;
+
+  /// No description provided for @appSourceAndroid.
+  ///
+  /// In en, this message translates to:
+  /// **'Android'**
+  String get appSourceAndroid;
+
+  /// No description provided for @appSourceIos.
+  ///
+  /// In en, this message translates to:
+  /// **'iPhone'**
+  String get appSourceIos;
+
+  /// No description provided for @forwardingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notification forwarding'**
+  String get forwardingTitle;
+
+  /// No description provided for @forwardingPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Notification content stays on this phone and your board. ePager does not send it to a server or write it to logs.'**
+  String get forwardingPrivacy;
+
+  /// No description provided for @forwardingBluetooth.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect a board'**
+  String get forwardingBluetooth;
+
+  /// No description provided for @forwardingBluetoothBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Scanning asks for the Bluetooth permissions ePager needs.'**
+  String get forwardingBluetoothBody;
+
+  /// No description provided for @forwardingNotificationAccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Notification access'**
+  String get forwardingNotificationAccess;
+
+  /// No description provided for @forwardingNotificationAccessBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow ePager to read notifications so it can forward them.'**
+  String get forwardingNotificationAccessBody;
+
+  /// No description provided for @forwardingServiceNotification.
+  ///
+  /// In en, this message translates to:
+  /// **'Background-service notification'**
+  String get forwardingServiceNotification;
+
+  /// No description provided for @forwardingServiceNotificationBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Android shows a persistent status while ePager keeps the board connected.'**
+  String get forwardingServiceNotificationBody;
+
+  /// No description provided for @forwardingCompanion.
+  ///
+  /// In en, this message translates to:
+  /// **'Companion device'**
+  String get forwardingCompanion;
+
+  /// No description provided for @forwardingCompanionBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Associate the board so Android can wake ePager when it is nearby.'**
+  String get forwardingCompanionBody;
+
+  /// No description provided for @forwardingBattery.
+  ///
+  /// In en, this message translates to:
+  /// **'Battery optimisation'**
+  String get forwardingBattery;
+
+  /// No description provided for @forwardingBatteryBody.
+  ///
+  /// In en, this message translates to:
+  /// **'If your phone stops ePager in the background, allow unrestricted battery use in system settings.'**
+  String get forwardingBatteryBody;
+
+  /// No description provided for @forwardingBackground.
+  ///
+  /// In en, this message translates to:
+  /// **'Forward in the background'**
+  String get forwardingBackground;
+
+  /// No description provided for @forwardingBackgroundBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Keeps one board connection alive with a visible Android foreground service.'**
+  String get forwardingBackgroundBody;
+
+  /// No description provided for @forwardingConnection.
+  ///
+  /// In en, this message translates to:
+  /// **'Board connection'**
+  String get forwardingConnection;
+
+  /// No description provided for @forwardingSendTest.
+  ///
+  /// In en, this message translates to:
+  /// **'Send a test notification'**
+  String get forwardingSendTest;
+
+  /// No description provided for @forwardingTestTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get forwardingTestTitle;
+
+  /// No description provided for @forwardingTestBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Text'**
+  String get forwardingTestBody;
+
+  /// No description provided for @forwardingSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get forwardingSend;
+
+  /// No description provided for @forwardingTestShown.
+  ///
+  /// In en, this message translates to:
+  /// **'The board showed the test.'**
+  String get forwardingTestShown;
+
+  /// No description provided for @forwardingTestFiltered.
+  ///
+  /// In en, this message translates to:
+  /// **'The board received the test but its board-side filters hid it.'**
+  String get forwardingTestFiltered;
+
+  /// No description provided for @forwardingAppsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone-side filter: disabled apps never leave this phone.'**
+  String get forwardingAppsHint;
+
+  /// No description provided for @forwardingMaskNumbers.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide numbers of 4+ digits'**
+  String get forwardingMaskNumbers;
+
+  /// No description provided for @forwardingMaskNumbersOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Numbers are replaced with **** before leaving this phone'**
+  String get forwardingMaskNumbersOn;
+
+  /// No description provided for @forwardingError.
+  ///
+  /// In en, this message translates to:
+  /// **'That step could not be completed. Check Android settings and try again.'**
+  String get forwardingError;
+
+  /// No description provided for @optional.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional'**
+  String get optional;
+
+  /// No description provided for @connectError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not connect: {error}'**
+  String connectError(String error);
+
+  /// No description provided for @noBoardsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No boards yet'**
+  String get noBoardsTitle;
+
+  /// No description provided for @developer.
+  ///
+  /// In en, this message translates to:
+  /// **'Developer'**
+  String get developer;
+
+  /// No description provided for @statusAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'About this board'**
+  String get statusAbout;
+
+  /// No description provided for @forwardingEntryBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose which phone notifications reach your board.'**
+  String get forwardingEntryBody;
+
+  /// No description provided for @forwardingSetUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Set up'**
+  String get forwardingSetUp;
+
+  /// No description provided for @forwardingSetup.
+  ///
+  /// In en, this message translates to:
+  /// **'Setup'**
+  String get forwardingSetup;
+
+  /// No description provided for @forwardingStepsDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total} done'**
+  String forwardingStepsDone(int done, int total);
+
+  /// No description provided for @forwardingSectionService.
+  ///
+  /// In en, this message translates to:
+  /// **'Forwarding'**
+  String get forwardingSectionService;
+
+  /// No description provided for @forwardingSectionApps.
+  ///
+  /// In en, this message translates to:
+  /// **'Apps on this phone'**
+  String get forwardingSectionApps;
+
+  /// No description provided for @appsSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search apps'**
+  String get appsSearch;
+
+  /// No description provided for @appsNoMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'No apps match your search.'**
+  String get appsNoMatch;
+}
+
+class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
+  const _AppLocalizationsDelegate();
+
+  @override
+  Future<AppLocalizations> load(Locale locale) {
+    return SynchronousFuture<AppLocalizations>(lookupAppLocalizations(locale));
+  }
+
+  @override
+  bool isSupported(Locale locale) => <String>['en', 'vi'].contains(locale.languageCode);
+
+  @override
+  bool shouldReload(_AppLocalizationsDelegate old) => false;
+}
+
+AppLocalizations lookupAppLocalizations(Locale locale) {
+  // Lookup logic when only language code is specified.
+  switch (locale.languageCode) {
+    case 'en':
+      return AppLocalizationsEn();
+    case 'vi':
+      return AppLocalizationsVi();
+  }
+
+  throw FlutterError(
+    'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+    'an issue with the localizations generation tool. Please file an issue '
+    'on GitHub with a reproducible sample app and the gen-l10n configuration '
+    'that was used.',
+  );
+}

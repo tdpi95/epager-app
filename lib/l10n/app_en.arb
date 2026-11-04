@@ -1,0 +1,292 @@
+{
+  "@@locale": "en",
+  "appTitle": "ePager",
+  "devicesTitle": "Boards",
+  "knownBoards": "Your boards",
+  "nearbyBoards": "Nearby",
+  "scan": "Scan",
+  "stopScan": "Stop",
+  "scanning": "Looking for boards…",
+  "noBoards": "Keep your board close to the phone and tap Scan.",
+  "noNearbyBoards": "No new boards found.",
+  "bluetoothPermissionDenied": "Bluetooth permission is needed to find boards.",
+  "scanFailed": "Scanning failed. Is Bluetooth on?",
+  "fakeBoard": "Fake board (TCP)",
+  "fakeBoardAddress": "Fake board address",
+  "fakeBoardAddressHint": "host:port",
+  "rename": "Rename",
+  "renameBoardTitle": "Rename board",
+  "boardNickname": "Name in this app",
+  "boardNicknameHint": "Leave empty to use {name}.",
+  "@boardNicknameHint": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "forget": "Forget",
+  "forgetBoardTitle": "Forget {name}?",
+  "@forgetBoardTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "forgetBoardBody": "The board and its pairing are removed from this phone. To pair again, put the board in pairing mode.",
+  "cancel": "Cancel",
+  "ok": "OK",
+  "save": "Save",
+  "tabStatus": "Status",
+  "tabSettings": "Settings",
+  "tabApps": "Apps",
+  "phaseConnecting": "Connecting…",
+  "phaseConnected": "Connected",
+  "phaseDisconnected": "Disconnected",
+  "phaseFailed": "Connection failed",
+  "reconnect": "Reconnect",
+  "disconnect": "Disconnect",
+  "compatUpdateFirmware": "This board's firmware is too old for this app (protocol {version}). Update the board's firmware. Until then, settings are read-only.",
+  "@compatUpdateFirmware": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "compatUpdateApp": "This board needs a newer version of the app (protocol {version}). Update the ePager app. Until then, settings are read-only.",
+  "@compatUpdateApp": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "compatUnknown": "This board's version could not be read. Settings are read-only.",
+  "compatBoardNewer": "The board's firmware is newer than this app. Some features may not be shown.",
+  "notConnectedHint": "Connect to the board to see and change this.",
+  "battery": "Battery",
+  "unknown": "Unknown",
+  "externalPower": "External power",
+  "powerYes": "Connected",
+  "powerNo": "Not connected",
+  "notifCount": "Notifications on the board",
+  "bondedCount": "Paired phones",
+  "pairingMode": "Pairing mode",
+  "on": "On",
+  "off": "Off",
+  "otaState": "Firmware update",
+  "otaNone": "None pending",
+  "otaPendingVerify": "New firmware is being checked",
+  "otaRolledBack": "Last update was rolled back",
+  "otaUpdated": "Updated",
+  "uptime": "Running for",
+  "firmwareVersion": "Firmware",
+  "contractVersion": "Protocol",
+  "model": "Model",
+  "variantPaper": "Paper",
+  "variantLcd": "LCD",
+  "variantUnknown": "Unknown model",
+  "display": "Display",
+  "displayDesc": "{width}×{height}, {kind}",
+  "@displayDesc": {
+    "placeholders": {
+      "width": {
+        "type": "int"
+      },
+      "height": {
+        "type": "int"
+      },
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "displayEpaper": "e-paper",
+  "displayLcd": "colour LCD",
+  "notifAndroidTitle": "Notifications from this phone",
+  "notifAndroidNotSetUp": "Use Notification forwarding from the Boards screen to grant access, choose apps and enable background forwarding.",
+  "notifIosTitle": "Notifications from iOS",
+  "notifIosBody": "The board receives notifications from iOS directly; this app does not send them. After pairing, allow the board to show notifications in the iPhone's Bluetooth settings.",
+  "notifUnsupported": "This board cannot show notifications from this phone.",
+  "sectionNotifications": "Notifications",
+  "sectionQuietHours": "Quiet hours",
+  "sectionDisplay": "Display",
+  "sectionWeather": "Weather",
+  "sectionGeneral": "General",
+  "sectionOther": "Other",
+  "keyDefaultAppPolicy": "Apps without a rule",
+  "keyCategoryMask": "Categories",
+  "keyMinPriority": "Minimum priority",
+  "keyShowSilent": "Show silent notifications",
+  "keyShowBody": "Show message text",
+  "keyShowBodyHint": "Off: title only",
+  "keyMaskNumbers": "Hide long numbers",
+  "keyMaskNumbersHint": "Shows numbers of 4 or more digits as **** on every notification",
+  "keyQuietEnabled": "Use quiet hours",
+  "keyQuietEnabledHint": "No notifications are shown during this time",
+  "keyQuietStart": "Start",
+  "keyQuietEnd": "End",
+  "keyOrientation": "Rotation",
+  "keyFullRefreshEvery": "Full refresh every",
+  "keyWeatherEnabled": "Show weather",
+  "keyWeatherCity": "Location",
+  "keyWeatherCityHint": "Leave empty to locate by the network's IP address",
+  "keyWeatherInterval": "Update weather every",
+  "minutesValue": "{count, plural, =1{1 minute} other{{count} minutes}}",
+  "@minutesValue": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "fullRefreshValue": "{count, plural, =1{update} other{{count} updates}}",
+  "@fullRefreshValue": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "keyLanguage": "Board language",
+  "keyClock24h": "24-hour clock",
+  "keyTempUnit": "Temperature unit",
+  "keyUpdateAutoCheck": "Check for firmware updates daily",
+  "keyUpdateAutoCheckHint": "The board checks over Wi-Fi once a day and always asks before installing",
+  "degrees": "{degrees}°",
+  "@degrees": {
+    "placeholders": {
+      "degrees": {
+        "type": "int"
+      }
+    }
+  },
+  "defaultPolicyAllow": "Show",
+  "defaultPolicyBlock": "Hide",
+  "appPolicyDefault": "Default",
+  "appPolicyAllow": "Always show",
+  "appPolicyBlock": "Never show",
+  "priorityLow": "Low",
+  "priorityNormal": "Normal",
+  "priorityHigh": "High",
+  "priorityUrgent": "Urgent",
+  "tempCelsius": "Celsius (°C)",
+  "tempFahrenheit": "Fahrenheit (°F)",
+  "categoryOther": "Other",
+  "categoryIncomingCall": "Incoming calls",
+  "categoryMissedCall": "Missed calls",
+  "categoryVoicemail": "Voicemail",
+  "categorySocial": "Social",
+  "categorySchedule": "Calendar",
+  "categoryEmail": "Email",
+  "categoryNews": "News",
+  "categoryHealthAndFitness": "Health and fitness",
+  "categoryBusinessAndFinance": "Business and finance",
+  "categoryLocation": "Location",
+  "categoryEntertainment": "Entertainment",
+  "categoriesSummary": "{count} of {total}",
+  "@categoriesSummary": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "resetSettings": "Reset to defaults",
+  "resetConfirmTitle": "Reset all settings?",
+  "resetConfirmBody": "Every setting on the board goes back to its default.",
+  "reset": "Reset",
+  "writeConflict": "The board's settings changed meanwhile. They were reloaded; please try again.",
+  "writeFailed": "The board refused the change ({status}).",
+  "@writeFailed": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "writeFailedLink": "Could not reach the board.",
+  "numberRange": "A number from {min} to {max}",
+  "@numberRange": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "appsHint": "Choose which apps the board shows. \"Default\" follows the setting \"Apps without a rule\".",
+  "appsEmpty": "No apps yet. An app appears here after the board receives its first notification.",
+  "appsForgetAll": "Forget all apps",
+  "appsForgetAllConfirm": "Forget all apps? Their rules are removed from the board.",
+  "appsSendIcons": "Send app icons",
+  "appsSendingIcons": "Sending app icons…",
+  "appsIconsFailed": "App icons could not be sent ({reason}).",
+  "@appsIconsFailed": {"placeholders": {"reason": {"type": "String"}}},
+  "appIconOnBoard": "Icon on the board",
+  "appIconMissing": "No icon on the board yet",
+  "appSourceAndroid": "Android",
+  "appSourceIos": "iPhone",
+  "forwardingTitle": "Notification forwarding",
+  "forwardingPrivacy": "Notification content stays on this phone and your board. ePager does not send it to a server or write it to logs.",
+  "forwardingBluetooth": "Connect a board",
+  "forwardingBluetoothBody": "Scanning asks for the Bluetooth permissions ePager needs.",
+  "forwardingNotificationAccess": "Notification access",
+  "forwardingNotificationAccessBody": "Allow ePager to read notifications so it can forward them.",
+  "forwardingServiceNotification": "Background-service notification",
+  "forwardingServiceNotificationBody": "Android shows a persistent status while ePager keeps the board connected.",
+  "forwardingCompanion": "Companion device",
+  "forwardingCompanionBody": "Associate the board so Android can wake ePager when it is nearby.",
+  "forwardingBattery": "Battery optimisation",
+  "forwardingBatteryBody": "If your phone stops ePager in the background, allow unrestricted battery use in system settings.",
+  "forwardingBackground": "Forward in the background",
+  "forwardingBackgroundBody": "Keeps one board connection alive with a visible Android foreground service.",
+  "forwardingConnection": "Board connection",
+  "forwardingSendTest": "Send a test notification",
+  "forwardingTestTitle": "Title",
+  "forwardingTestBody": "Text",
+  "forwardingSend": "Send",
+  "forwardingTestShown": "The board showed the test.",
+  "forwardingTestFiltered": "The board received the test but its board-side filters hid it.",
+  "forwardingAppsHint": "Phone-side filter: disabled apps never leave this phone.",
+  "forwardingMaskNumbers": "Hide numbers of 4+ digits",
+  "forwardingMaskNumbersOn": "Numbers are replaced with **** before leaving this phone",
+  "forwardingError": "That step could not be completed. Check Android settings and try again.",
+  "optional": "Optional",
+  "connectError": "Could not connect: {error}",
+  "@connectError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "noBoardsTitle": "No boards yet",
+  "developer": "Developer",
+  "statusAbout": "About this board",
+  "forwardingEntryBody": "Choose which phone notifications reach your board.",
+  "forwardingSetUp": "Set up",
+  "forwardingSetup": "Setup",
+  "forwardingStepsDone": "{done} of {total} done",
+  "@forwardingStepsDone": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "forwardingSectionService": "Forwarding",
+  "forwardingSectionApps": "Apps on this phone",
+  "appsSearch": "Search apps",
+  "appsNoMatch": "No apps match your search."
+}

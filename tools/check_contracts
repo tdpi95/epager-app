@@ -1,0 +1,48 @@
+#!/bin/sh
+# Fails unless the firmware checkout is exactly at the commit pinned in contracts.lock and its
+# contracts/ directory has no local changes.
+#
+# Firmware location: $EPAGER_FIRMWARE_DIR, default <app repo>/../epager-firmware.
+# Exit codes: 0 OK, 1 check failed, 2 lock file missing or invalid.
+set -eu
+
+app_root=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+lock="$app_root/contracts.lock"
+fw_dir=${EPAGER_FIRMWARE_DIR:-"$app_root/../epager-firmware"}
+
+fail() { echo "check_contracts: FAIL: $*" >&2; exit 1; }
+bad_lock() { echo "check_contracts: ERROR: $*" >&2; exit 2; }
+lock_get() { sed -n "s/^$1=//p" "$lock" | head -n 1; }
+
+[ -f "$lock" ] || bad_lock "no lock file at $lock"
+pin_commit=$(lock_get firmware_commit)
+pin_version=$(lock_get contract_version)
+echo "$pin_commit" | grep -Eq '^[0-9a-f]{40}$' || bad_lock "firmware_commit in $lock is not a full commit hash"
+[ -n "$pin_version" ] || bad_lock "contract_version missing in $lock"
+
+[ -d "$fw_dir" ] || fail "firmware repo not found at $fw_dir (set EPAGER_FIRMWARE_DIR)"
+fw_dir=$(CDPATH= cd -- "$fw_dir" && pwd)
+fw_top=$(git -C "$fw_dir" rev-parse --show-toplevel 2>/dev/null) || fail "$fw_dir is not a git repository"
+[ "$fw_top" = "$fw_dir" ] || fail "$fw_dir is inside another git repository ($fw_top), not a firmware checkout"
+
+head=$(git -C "$fw_dir" rev-parse HEAD)
+if [ "$head" != "$pin_commit" ]; then
+  fail "firmware is at $head, not at the pinned commit $pin_commit.
+  Check out the pin:  git -C $fw_dir checkout $pin_commit
+  or, after reviewing the contract change, bump the pin:  tools/bump_contract"
+fi
+
+changes=$(git -C "$fw_dir" status --porcelain --untracked-files=all -- contracts)
+[ -z "$changes" ] || fail "local changes under $fw_dir/contracts:
+$changes"
+
+[ -f "$fw_dir/contracts/CONTRACT_VERSION" ] || fail "no contracts/CONTRACT_VERSION in $fw_dir"
+fw_version=$(tr -d ' \r\n' < "$fw_dir/contracts/CONTRACT_VERSION")
+[ "$fw_version" = "$pin_version" ] || fail "contracts.lock says contract $pin_version, firmware has $fw_version"
+
+# CI checks out the pin directly, without remote branches; locally, remind that it must be pushed.
+if [ "${CI:-}" != "true" ] && [ -z "$(git -C "$fw_dir" branch -r --contains "$pin_commit" 2>/dev/null)" ]; then
+  echo "check_contracts: warning: the pinned commit is on no remote branch known here; push it or CI cannot check it out" >&2
+fi
+
+echo "check_contracts: OK firmware $(echo "$pin_commit" | cut -c1-12), contract $pin_version ($fw_dir)"

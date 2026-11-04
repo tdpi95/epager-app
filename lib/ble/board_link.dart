@@ -1,0 +1,106 @@
+// Bytes-only connection to one board. BLE in the app, TCP to the fake board (protocol.md §10).
+// No protocol here: values are exactly what the GATT characteristic carries (segments included).
+import 'dart:typed_data';
+
+import '../protocol/protocol.dart';
+
+class LinkNotification {
+  const LinkNotification(this.char, this.value);
+
+  final BoardChar char;
+  final Uint8List value;
+}
+
+/// The link went away (either side), or an operation was attempted on a closed link.
+class LinkClosedException implements Exception {
+  const LinkClosedException([this.reason = 'link closed']);
+
+  final String reason;
+
+  @override
+  String toString() => 'LinkClosedException: $reason';
+}
+
+abstract interface class BoardLink {
+  /// ATT MTU in effect. Segments are at most `maxSegmentForMtu(mtu)` bytes.
+  int get mtu;
+
+  /// Short description for the UI and logs (address or host:port), never notification content.
+  String get description;
+
+  Future<Uint8List> read(BoardChar char);
+
+  Future<void> write(BoardChar char, Uint8List value, {bool withoutResponse = false});
+
+  /// Notifications of every characteristic, in arrival order. Broadcast stream.
+  Stream<LinkNotification> get notifications;
+
+  /// Completes when the link is closed, by either side.
+  Future<void> get closed;
+
+  bool get isClosed;
+
+  Future<void> close();
+}
+
+/// Where a board can be reached; persisted for known boards.
+sealed class BoardEndpoint {
+  const BoardEndpoint();
+
+  /// Stable key for persistence and equality.
+  String get key;
+
+  Map<String, Object> toJson();
+
+  static BoardEndpoint? fromJson(Map<String, Object?> json) => switch (json['kind']) {
+    'ble' => BleEndpoint(json['id']! as String),
+    'tcp' => TcpEndpoint(json['host']! as String, json['port']! as int),
+    _ => null,
+  };
+
+  @override
+  bool operator ==(Object other) => other is BoardEndpoint && other.key == key;
+
+  @override
+  int get hashCode => key.hashCode;
+}
+
+class BleEndpoint extends BoardEndpoint {
+  const BleEndpoint(this.deviceId);
+
+  /// Platform device id (Android: the MAC address).
+  final String deviceId;
+
+  @override
+  String get key => 'ble:$deviceId';
+
+  @override
+  Map<String, Object> toJson() => {'kind': 'ble', 'id': deviceId};
+}
+
+/// The fake board's development transport; debug builds only.
+class TcpEndpoint extends BoardEndpoint {
+  const TcpEndpoint(this.host, this.port);
+
+  final String host;
+  final int port;
+
+  @override
+  String get key => 'tcp:$host:$port';
+
+  @override
+  Map<String, Object> toJson() => {'kind': 'tcp', 'host': host, 'port': port};
+}
+
+/// Opens links; replaced by fakes in tests.
+abstract interface class LinkConnector {
+  Future<BoardLink> connect(BoardEndpoint endpoint);
+}
+
+/// Optional signal from a connector that its transport became available again.
+///
+/// Controllers use this to retry immediately instead of waiting for their reconnect timer. The
+/// signal does not imply that the board itself is reachable.
+abstract interface class ReconnectSignalSource {
+  Stream<void> get reconnectSignals;
+}

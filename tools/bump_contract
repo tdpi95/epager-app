@@ -1,0 +1,81 @@
+#!/bin/sh
+# Moves the contract pin in contracts.lock to another firmware commit after showing what changed:
+# the CONTRACT_VERSION change, the changed contract files and the CHANGELOG diff.
+# Reads the firmware repo through git objects only; it never changes the firmware checkout.
+#
+# Usage: tools/bump_contract [--yes] [REF]   (REF defaults to the firmware's HEAD)
+# Firmware location: $EPAGER_FIRMWARE_DIR, default <app repo>/../epager-firmware.
+set -eu
+
+app_root=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+lock="$app_root/contracts.lock"
+fw_dir=${EPAGER_FIRMWARE_DIR:-"$app_root/../epager-firmware"}
+
+die() { echo "bump_contract: $*" >&2; exit 1; }
+lock_get() { sed -n "s/^$1=//p" "$lock" | head -n 1; }
+
+yes=false
+ref=HEAD
+for arg in "$@"; do
+  case "$arg" in
+    --yes|-y) yes=true ;;
+    -h|--help) sed -n '2,8p' "$0"; exit 0 ;;
+    -*) die "unknown option $arg" ;;
+    *) ref=$arg ;;
+  esac
+done
+
+[ -f "$lock" ] || die "no lock file at $lock"
+[ -d "$fw_dir" ] || die "firmware repo not found at $fw_dir (set EPAGER_FIRMWARE_DIR)"
+git -C "$fw_dir" rev-parse --git-dir >/dev/null 2>&1 || die "$fw_dir is not a git repository"
+
+old_commit=$(lock_get firmware_commit)
+old_version=$(lock_get contract_version)
+new_commit=$(git -C "$fw_dir" rev-parse --verify --quiet "$ref^{commit}") || die "unknown firmware ref '$ref'"
+new_version=$(git -C "$fw_dir" show "$new_commit:contracts/CONTRACT_VERSION" 2>/dev/null | tr -d ' \r\n')
+[ -n "$new_version" ] || die "no contracts/CONTRACT_VERSION at $new_commit"
+
+if [ "$new_commit" = "$old_commit" ]; then
+  echo "bump_contract: already pinned to $new_commit (contract $new_version)"
+  exit 0
+fi
+
+echo "Firmware: $old_commit -> $new_commit"
+echo "Contract: $old_version -> $new_version"
+
+# protocol.md §9: breaking = major change, or a minor change while the major is 0.
+old_major=${old_version%%.*}; new_major=${new_version%%.*}
+old_minor=$(echo "$old_version" | cut -d. -f2); new_minor=$(echo "$new_version" | cut -d. -f2)
+if [ "$old_major" != "$new_major" ] || { [ "$new_major" = 0 ] && [ "$old_minor" != "$new_minor" ]; }; then
+  echo "NOTE: this version change MAY be breaking (protocol.md §9); read the CHANGELOG for BREAKING entries."
+fi
+echo
+
+if git -C "$fw_dir" cat-file -e "$old_commit^{commit}" 2>/dev/null; then
+  echo "Changed contract files:"
+  git -C "$fw_dir" --no-pager diff --stat "$old_commit" "$new_commit" -- contracts
+  echo
+  echo "CHANGELOG diff:"
+  git -C "$fw_dir" --no-pager diff "$old_commit" "$new_commit" -- contracts/CHANGELOG.md
+else
+  echo "The old pin $old_commit is not in $fw_dir; full CHANGELOG at the new pin:"
+  git -C "$fw_dir" --no-pager show "$new_commit:contracts/CHANGELOG.md"
+fi
+echo
+
+if [ "$yes" != true ]; then
+  [ -t 0 ] || die "not a terminal: review the diff above and rerun with --yes"
+  printf 'Update contracts.lock to %s (contract %s)? [y/N] ' "$new_commit" "$new_version"
+  read -r answer
+  case "$answer" in y|Y|yes) ;; *) die "not changed" ;; esac
+fi
+
+tmp="$lock.tmp.$$"
+sed -e "s/^firmware_commit=.*/firmware_commit=$new_commit/" \
+    -e "s/^contract_version=.*/contract_version=$new_version/" "$lock" > "$tmp"
+mv "$tmp" "$lock"
+
+echo "bump_contract: contracts.lock now pins $new_commit (contract $new_version). Next:"
+echo "  1. make sure the firmware checkout is at that commit (tools/check_contracts)"
+echo "  2. regenerate the protocol tables: dart run tools/codegen/gen_registry.dart (from M2)"
+echo "  3. flutter test (all contract vectors), fix, and commit the lock with the code changes"

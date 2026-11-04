@@ -1,0 +1,193 @@
+import 'dart:async';
+
+import 'package:epager_app/app.dart';
+import 'package:epager_app/app_providers.dart';
+import 'package:epager_app/ble/ble_link.dart';
+import 'package:epager_app/ble/board_link.dart';
+import 'package:epager_app/features/devices/known_boards.dart';
+import 'package:epager_app/features/forwarding/notification_forwarder.dart';
+import 'package:epager_app/l10n/app_localizations.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import '../support/fake_notification_platform.dart';
+import '../support/memory_board.dart';
+
+final l = lookupAppLocalizations(const Locale('en'));
+
+class FakeScanner implements BoardScanner {
+  // ignore: close_sinks, lives as long as the test
+  final results = StreamController<DiscoveredBoard>.broadcast();
+  bool permitted = true;
+  final List<BoardEndpoint> unpaired = [];
+
+  @override
+  Future<bool> ensurePermissions() async => permitted;
+
+  @override
+  Stream<DiscoveredBoard> start() => results.stream;
+
+  @override
+  Future<void> stop() async {}
+
+  @override
+  Future<void> unpair(BoardEndpoint endpoint) async => unpaired.add(endpoint);
+}
+
+Future<(FakeScanner, MemoryKnownBoardStore)> pumpApp(
+  WidgetTester tester, {
+  List<KnownBoard> known = const [],
+  bool developer = false,
+  LinkConnector? connector,
+  NotificationForwarder? forwarder,
+}) async {
+  final scanner = FakeScanner();
+  final store = MemoryKnownBoardStore(known);
+  final notifications = FakeNotificationPlatform();
+  await tester.pumpWidget(
+    ProviderScope(
+      overrides: [
+        boardScannerProvider.overrideWithValue(scanner),
+        knownBoardsProvider.overrideWithValue(KnownBoards(store)),
+        developerFeaturesProvider.overrideWithValue(developer),
+        notificationPlatformProvider.overrideWithValue(notifications),
+        forwardingFilterStoreProvider.overrideWithValue(MemoryForwardingFilterStore()),
+        if (connector != null) linkConnectorProvider.overrideWithValue(connector),
+        if (forwarder != null) notificationForwarderProvider.overrideWithValue(forwarder),
+      ],
+      child: const EpagerApp(),
+    ),
+  );
+  await tester.pumpAndSettle();
+  return (scanner, store);
+}
+
+void main() {
+  testWidgets('first start: no boards, no fake board in release builds', (tester) async {
+    await pumpApp(tester);
+    expect(find.text(l.devicesTitle), findsOneWidget);
+    expect(find.text(l.noBoards), findsOneWidget);
+    expect(find.text(l.fakeBoard), findsNothing);
+  });
+
+  testWidgets('developer builds offer the fake board over TCP', (tester) async {
+    await pumpApp(tester, developer: true);
+    expect(find.text(l.fakeBoard), findsOneWidget);
+    expect(find.text('10.0.2.2'), findsOneWidget);
+  });
+
+  testWidgets('scan lists boards that are not known yet', (tester) async {
+    final (scanner, _) = await pumpApp(
+      tester,
+      known: const [KnownBoard(endpoint: BleEndpoint('AA'), name: 'ePager-00AA', variant: 1)],
+    );
+    expect(find.text('ePager-00AA'), findsOneWidget);
+    await tester.tap(find.text(l.scan));
+    await tester.pump();
+    expect(find.text(l.scanning), findsOneWidget);
+    scanner.results
+      ..add(const DiscoveredBoard(endpoint: BleEndpoint('AA'), name: 'ePager-00AA'))
+      ..add(const DiscoveredBoard(endpoint: BleEndpoint('BB'), name: 'ePager-00BB', rssi: -60));
+    await tester.pump();
+    expect(find.text('ePager-00AA'), findsOneWidget, reason: 'known boards are not repeated');
+    expect(find.text('ePager-00BB'), findsOneWidget);
+    expect(find.text('-60 dBm'), findsOneWidget);
+    await tester.tap(find.text(l.stopScan));
+    await tester.pump();
+  });
+
+  testWidgets('denied Bluetooth permission is explained', (tester) async {
+    final (scanner, _) = await pumpApp(tester);
+    scanner.permitted = false;
+    await tester.tap(find.text(l.scan));
+    await tester.pump();
+    expect(find.text(l.bluetoothPermissionDenied), findsOneWidget);
+  });
+
+  testWidgets('forget removes the board and its bond', (tester) async {
+    final (scanner, store) = await pumpApp(
+      tester,
+      known: const [KnownBoard(endpoint: BleEndpoint('AA'), name: 'ePager-00AA')],
+    );
+    await tester.tap(find.byType(PopupMenuButton<void>));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(l.forget));
+    await tester.pumpAndSettle();
+    expect(find.text(l.forgetBoardTitle('ePager-00AA')), findsOneWidget);
+    await tester.tap(find.widgetWithText(TextButton, l.forget));
+    await tester.pumpAndSettle();
+    expect(find.text('ePager-00AA'), findsNothing);
+    expect(store.boards, isEmpty);
+    expect(scanner.unpaired, [const BleEndpoint('AA')]);
+  });
+
+  testWidgets('rename stores a local nickname and clearing it restores the board name', (
+    tester,
+  ) async {
+    final board = MemoryBoard(capabilities: capabilitiesValue(), config: defaultConfig('paper'));
+    final (_, store) = await pumpApp(
+      tester,
+      known: const [KnownBoard(endpoint: BleEndpoint('AA'), name: 'ePager-00AA')],
+      connector: MemoryConnector(board),
+    );
+
+    await tester.tap(find.byType(PopupMenuButton<void>));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(l.rename));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'Kitchen');
+    await tester.tap(find.widgetWithText(TextButton, l.save));
+    await tester.pumpAndSettle();
+    expect(find.text('Kitchen'), findsOneWidget);
+    expect(store.boards.single.name, 'ePager-00AA');
+    expect(store.boards.single.nickname, 'Kitchen');
+
+    await tester.tap(find.text('Kitchen'));
+    await tester.pumpAndSettle();
+    expect(find.text('Kitchen'), findsOneWidget, reason: 'nickname is also the detail title');
+    expect(store.boards.single.nickname, 'Kitchen', reason: 'Capabilities refresh preserves it');
+    await tester.tap(find.byTooltip('Back'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byType(PopupMenuButton<void>));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(l.rename));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), '');
+    await tester.tap(find.widgetWithText(TextButton, l.save));
+    await tester.pumpAndSettle();
+    expect(find.text('ePager-TEST'), findsOneWidget);
+    expect(store.boards.single.nickname, isNull);
+  });
+
+  testWidgets('leaving board details keeps the foreground connection for forwarding', (
+    tester,
+  ) async {
+    final platform = FakeNotificationPlatform();
+    final forwarder = NotificationForwarder(
+      platform: platform,
+      filters: MemoryForwardingFilterStore(),
+    );
+    addTearDown(platform.close);
+    addTearDown(forwarder.dispose);
+    final board = MemoryBoard(capabilities: capabilitiesValue(), config: defaultConfig('paper'));
+    await pumpApp(
+      tester,
+      known: const [KnownBoard(endpoint: BleEndpoint('AA'), name: 'ePager-00AA')],
+      connector: MemoryConnector(board),
+      forwarder: forwarder,
+    );
+
+    await tester.tap(find.text('ePager-00AA'));
+    await tester.pumpAndSettle();
+    expect(find.text(l.phaseDisconnected), findsNothing);
+
+    await tester.tap(find.byTooltip('Back'));
+    await tester.pumpAndSettle();
+    expect(board.isClosed, isFalse);
+
+    await forwarder.sendTestNotification();
+    expect(board.notificationPosts, hasLength(1));
+  });
+}

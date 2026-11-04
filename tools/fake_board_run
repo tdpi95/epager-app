@@ -1,0 +1,26 @@
+#!/bin/sh
+# Starts the pinned firmware's fake board (the real C core) for manual testing of the app over TCP
+# (contracts/protocol.md §10). Extra arguments go to fake_board (e.g. --view, --mtu 23, --ble).
+#
+#   tools/fake_board_run                 core only, 127.0.0.1:47800, console on stdin
+#   tools/fake_board_run --view          with the simulated ePager screen (Tk window)
+#
+# Android emulator: the app's "Fake board (TCP)" entry uses 10.0.2.2:47800 (the host's loopback).
+# Phone over USB: run `adb reverse tcp:47800 tcp:47800` and set the address to 127.0.0.1:47800.
+# The integration tests start their own boards; this script is not needed for `flutter test`.
+set -eu
+
+fw="${EPAGER_FIRMWARE_DIR:-$(dirname "$0")/../../epager-firmware}"
+python="$fw/tools/.venv/bin/python"
+if [ ! -x "$python" ]; then
+  echo "fake_board_run: $python not found; create the firmware tools venv (docs/setup.md)" >&2
+  exit 2
+fi
+"$(dirname "$0")/check_contracts" >&2 || {
+  echo "fake_board_run: firmware is not at the pinned contract; the fake board may disagree with the app" >&2
+}
+
+case " $* " in
+  *" --view "*|*" --ble "*) exec "$python" "$fw/tools/fake_board" "$@" ;;
+  *) exec "$python" "$fw/tools/fake_board" --no-screen "$@" ;;
+esac

@@ -1,0 +1,6 @@
+# ePager contract pin: the firmware commit and CONTRACT_VERSION this app is built against.
+# Checked by tools/check_contracts. Change it only with tools/bump_contract, after reviewing the
+# contract change in the firmware repo.
+firmware_repo=tdpi95/epager-firmware
+firmware_commit=ac08fed7cbefc9e6cb5d366049ce51b405ee5a90
+contract_version=0.15.0

@@ -1,0 +1,604 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Vietnamese (`vi`).
+class AppLocalizationsVi extends AppLocalizations {
+  AppLocalizationsVi([String locale = 'vi']) : super(locale);
+
+  @override
+  String get appTitle => 'ePager';
+
+  @override
+  String get devicesTitle => 'Thiết bị';
+
+  @override
+  String get knownBoards => 'Thiết bị của bạn';
+
+  @override
+  String get nearbyBoards => 'Ở gần';
+
+  @override
+  String get scan => 'Tìm';
+
+  @override
+  String get stopScan => 'Dừng';
+
+  @override
+  String get scanning => 'Đang tìm thiết bị…';
+
+  @override
+  String get noBoards => 'Hãy để thiết bị gần điện thoại rồi nhấn Tìm.';
+
+  @override
+  String get noNearbyBoards => 'Không tìm thấy thiết bị mới.';
+
+  @override
+  String get bluetoothPermissionDenied => 'Cần quyền Bluetooth để tìm thiết bị.';
+
+  @override
+  String get scanFailed => 'Không tìm được. Bluetooth đã bật chưa?';
+
+  @override
+  String get fakeBoard => 'Thiết bị giả lập (TCP)';
+
+  @override
+  String get fakeBoardAddress => 'Địa chỉ thiết bị giả lập';
+
+  @override
+  String get fakeBoardAddressHint => 'host:port';
+
+  @override
+  String get rename => 'Đổi tên';
+
+  @override
+  String get renameBoardTitle => 'Đổi tên thiết bị';
+
+  @override
+  String get boardNickname => 'Tên trong ứng dụng này';
+
+  @override
+  String boardNicknameHint(String name) {
+    return 'Để trống để dùng tên $name.';
+  }
+
+  @override
+  String get forget => 'Quên';
+
+  @override
+  String forgetBoardTitle(String name) {
+    return 'Quên $name?';
+  }
+
+  @override
+  String get forgetBoardBody =>
+      'Thiết bị và thông tin ghép đôi sẽ bị xóa khỏi điện thoại này. Để ghép đôi lại, hãy chuyển thiết bị sang chế độ ghép đôi.';
+
+  @override
+  String get cancel => 'Hủy';
+
+  @override
+  String get ok => 'OK';
+
+  @override
+  String get save => 'Lưu';
+
+  @override
+  String get tabStatus => 'Trạng thái';
+
+  @override
+  String get tabSettings => 'Cài đặt';
+
+  @override
+  String get tabApps => 'Ứng dụng';
+
+  @override
+  String get phaseConnecting => 'Đang kết nối…';
+
+  @override
+  String get phaseConnected => 'Đã kết nối';
+
+  @override
+  String get phaseDisconnected => 'Đã ngắt kết nối';
+
+  @override
+  String get phaseFailed => 'Kết nối thất bại';
+
+  @override
+  String get reconnect => 'Kết nối lại';
+
+  @override
+  String get disconnect => 'Ngắt kết nối';
+
+  @override
+  String compatUpdateFirmware(String version) {
+    return 'Firmware của thiết bị quá cũ so với ứng dụng này (giao thức $version). Hãy cập nhật firmware. Trong lúc chờ, cài đặt chỉ xem được.';
+  }
+
+  @override
+  String compatUpdateApp(String version) {
+    return 'Thiết bị cần phiên bản ứng dụng mới hơn (giao thức $version). Hãy cập nhật ứng dụng ePager. Trong lúc chờ, cài đặt chỉ xem được.';
+  }
+
+  @override
+  String get compatUnknown => 'Không đọc được phiên bản của thiết bị. Cài đặt chỉ xem được.';
+
+  @override
+  String get compatBoardNewer =>
+      'Firmware của thiết bị mới hơn ứng dụng này. Một số tính năng có thể không hiển thị.';
+
+  @override
+  String get notConnectedHint => 'Hãy kết nối với thiết bị để xem và thay đổi mục này.';
+
+  @override
+  String get battery => 'Pin';
+
+  @override
+  String get unknown => 'Không rõ';
+
+  @override
+  String get externalPower => 'Nguồn ngoài';
+
+  @override
+  String get powerYes => 'Đang cắm';
+
+  @override
+  String get powerNo => 'Không cắm';
+
+  @override
+  String get notifCount => 'Thông báo trên thiết bị';
+
+  @override
+  String get bondedCount => 'Điện thoại đã ghép đôi';
+
+  @override
+  String get pairingMode => 'Chế độ ghép đôi';
+
+  @override
+  String get on => 'Bật';
+
+  @override
+  String get off => 'Tắt';
+
+  @override
+  String get otaState => 'Cập nhật firmware';
+
+  @override
+  String get otaNone => 'Không có';
+
+  @override
+  String get otaPendingVerify => 'Đang kiểm tra firmware mới';
+
+  @override
+  String get otaRolledBack => 'Lần cập nhật trước đã bị hoàn tác';
+
+  @override
+  String get otaUpdated => 'Đã cập nhật';
+
+  @override
+  String get uptime => 'Thời gian chạy';
+
+  @override
+  String get firmwareVersion => 'Firmware';
+
+  @override
+  String get contractVersion => 'Giao thức';
+
+  @override
+  String get model => 'Mẫu';
+
+  @override
+  String get variantPaper => 'Paper';
+
+  @override
+  String get variantLcd => 'LCD';
+
+  @override
+  String get variantUnknown => 'Mẫu không rõ';
+
+  @override
+  String get display => 'Màn hình';
+
+  @override
+  String displayDesc(int width, int height, String kind) {
+    return '$width×$height, $kind';
+  }
+
+  @override
+  String get displayEpaper => 'giấy điện tử';
+
+  @override
+  String get displayLcd => 'LCD màu';
+
+  @override
+  String get notifAndroidTitle => 'Thông báo từ điện thoại này';
+
+  @override
+  String get notifAndroidNotSetUp =>
+      'Mở Chuyển tiếp thông báo từ màn hình Bo mạch để cấp quyền, chọn ứng dụng và bật chuyển tiếp trong nền.';
+
+  @override
+  String get notifIosTitle => 'Thông báo từ iOS';
+
+  @override
+  String get notifIosBody =>
+      'Thiết bị nhận thông báo trực tiếp từ iOS; ứng dụng này không gửi thông báo. Sau khi ghép đôi, hãy cho phép thiết bị hiển thị thông báo trong cài đặt Bluetooth của iPhone.';
+
+  @override
+  String get notifUnsupported => 'Thiết bị này không hiển thị được thông báo từ điện thoại này.';
+
+  @override
+  String get sectionNotifications => 'Thông báo';
+
+  @override
+  String get sectionQuietHours => 'Giờ yên lặng';
+
+  @override
+  String get sectionDisplay => 'Màn hình';
+
+  @override
+  String get sectionWeather => 'Thời tiết';
+
+  @override
+  String get sectionGeneral => 'Chung';
+
+  @override
+  String get sectionOther => 'Khác';
+
+  @override
+  String get keyDefaultAppPolicy => 'Ứng dụng chưa có quy tắc';
+
+  @override
+  String get keyCategoryMask => 'Loại thông báo';
+
+  @override
+  String get keyMinPriority => 'Mức ưu tiên tối thiểu';
+
+  @override
+  String get keyShowSilent => 'Hiện thông báo im lặng';
+
+  @override
+  String get keyShowBody => 'Hiện nội dung tin nhắn';
+
+  @override
+  String get keyShowBodyHint => 'Tắt: chỉ hiện tiêu đề';
+
+  @override
+  String get keyMaskNumbers => 'Ẩn số dài';
+
+  @override
+  String get keyMaskNumbersHint => 'Hiện các số từ 4 chữ số trở lên thành **** trên mọi thông báo';
+
+  @override
+  String get keyQuietEnabled => 'Bật giờ yên lặng';
+
+  @override
+  String get keyQuietEnabledHint => 'Không hiện thông báo trong khoảng thời gian này';
+
+  @override
+  String get keyQuietStart => 'Bắt đầu';
+
+  @override
+  String get keyQuietEnd => 'Kết thúc';
+
+  @override
+  String get keyOrientation => 'Xoay màn hình';
+
+  @override
+  String get keyFullRefreshEvery => 'Làm mới toàn bộ sau mỗi';
+
+  @override
+  String get keyWeatherEnabled => 'Hiển thị thời tiết';
+
+  @override
+  String get keyWeatherCity => 'Địa điểm';
+
+  @override
+  String get keyWeatherCityHint => 'Để trống để xác định theo địa chỉ IP của mạng';
+
+  @override
+  String get keyWeatherInterval => 'Cập nhật thời tiết mỗi';
+
+  @override
+  String minutesValue(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count phút');
+    return '$_temp0';
+  }
+
+  @override
+  String fullRefreshValue(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count lần cập nhật');
+    return '$_temp0';
+  }
+
+  @override
+  String get keyLanguage => 'Ngôn ngữ của thiết bị';
+
+  @override
+  String get keyClock24h => 'Đồng hồ 24 giờ';
+
+  @override
+  String get keyTempUnit => 'Đơn vị nhiệt độ';
+
+  @override
+  String get keyUpdateAutoCheck => 'Kiểm tra cập nhật firmware hằng ngày';
+
+  @override
+  String get keyUpdateAutoCheckHint =>
+      'Thiết bị kiểm tra qua Wi-Fi mỗi ngày một lần và luôn hỏi trước khi cài đặt';
+
+  @override
+  String degrees(int degrees) {
+    return '$degrees°';
+  }
+
+  @override
+  String get defaultPolicyAllow => 'Hiện';
+
+  @override
+  String get defaultPolicyBlock => 'Ẩn';
+
+  @override
+  String get appPolicyDefault => 'Mặc định';
+
+  @override
+  String get appPolicyAllow => 'Luôn hiện';
+
+  @override
+  String get appPolicyBlock => 'Không bao giờ hiện';
+
+  @override
+  String get priorityLow => 'Thấp';
+
+  @override
+  String get priorityNormal => 'Bình thường';
+
+  @override
+  String get priorityHigh => 'Cao';
+
+  @override
+  String get priorityUrgent => 'Khẩn cấp';
+
+  @override
+  String get tempCelsius => 'Độ C (°C)';
+
+  @override
+  String get tempFahrenheit => 'Độ F (°F)';
+
+  @override
+  String get categoryOther => 'Khác';
+
+  @override
+  String get categoryIncomingCall => 'Cuộc gọi đến';
+
+  @override
+  String get categoryMissedCall => 'Cuộc gọi nhỡ';
+
+  @override
+  String get categoryVoicemail => 'Thư thoại';
+
+  @override
+  String get categorySocial => 'Mạng xã hội';
+
+  @override
+  String get categorySchedule => 'Lịch';
+
+  @override
+  String get categoryEmail => 'Email';
+
+  @override
+  String get categoryNews => 'Tin tức';
+
+  @override
+  String get categoryHealthAndFitness => 'Sức khỏe và thể dục';
+
+  @override
+  String get categoryBusinessAndFinance => 'Kinh doanh và tài chính';
+
+  @override
+  String get categoryLocation => 'Vị trí';
+
+  @override
+  String get categoryEntertainment => 'Giải trí';
+
+  @override
+  String categoriesSummary(int count, int total) {
+    return '$count/$total';
+  }
+
+  @override
+  String get resetSettings => 'Khôi phục mặc định';
+
+  @override
+  String get resetConfirmTitle => 'Khôi phục tất cả cài đặt?';
+
+  @override
+  String get resetConfirmBody => 'Mọi cài đặt trên thiết bị sẽ trở về giá trị mặc định.';
+
+  @override
+  String get reset => 'Khôi phục';
+
+  @override
+  String get writeConflict => 'Cài đặt của thiết bị vừa thay đổi. Đã tải lại; hãy thử lại.';
+
+  @override
+  String writeFailed(String status) {
+    return 'Thiết bị từ chối thay đổi ($status).';
+  }
+
+  @override
+  String get writeFailedLink => 'Không liên lạc được với thiết bị.';
+
+  @override
+  String numberRange(int min, int max) {
+    return 'Một số từ $min đến $max';
+  }
+
+  @override
+  String get appsHint =>
+      'Chọn ứng dụng nào được hiện trên thiết bị. \"Mặc định\" theo cài đặt \"Ứng dụng chưa có quy tắc\".';
+
+  @override
+  String get appsEmpty =>
+      'Chưa có ứng dụng nào. Ứng dụng sẽ xuất hiện ở đây sau khi thiết bị nhận thông báo đầu tiên của nó.';
+
+  @override
+  String get appsForgetAll => 'Quên tất cả ứng dụng';
+
+  @override
+  String get appsForgetAllConfirm =>
+      'Quên tất cả ứng dụng? Quy tắc của chúng sẽ bị xóa khỏi thiết bị.';
+
+  @override
+  String get appsSendIcons => 'Gửi biểu tượng ứng dụng';
+
+  @override
+  String get appsSendingIcons => 'Đang gửi biểu tượng ứng dụng…';
+
+  @override
+  String appsIconsFailed(String reason) {
+    return 'Không gửi được biểu tượng ứng dụng ($reason).';
+  }
+
+  @override
+  String get appIconOnBoard => 'Biểu tượng đã có trên thiết bị';
+
+  @override
+  String get appIconMissing => 'Chưa có biểu tượng trên thiết bị';
+
+  @override
+  String get appSourceAndroid => 'Android';
+
+  @override
+  String get appSourceIos => 'iPhone';
+
+  @override
+  String get forwardingTitle => 'Chuyển tiếp thông báo';
+
+  @override
+  String get forwardingPrivacy =>
+      'Nội dung thông báo chỉ ở trên điện thoại này và bo mạch. ePager không gửi nội dung lên máy chủ hoặc ghi vào nhật ký.';
+
+  @override
+  String get forwardingBluetooth => 'Kết nối bo mạch';
+
+  @override
+  String get forwardingBluetoothBody => 'Khi quét, ePager sẽ xin các quyền Bluetooth cần thiết.';
+
+  @override
+  String get forwardingNotificationAccess => 'Quyền truy cập thông báo';
+
+  @override
+  String get forwardingNotificationAccessBody =>
+      'Cho phép ePager đọc thông báo để chuyển tiếp đến bo mạch.';
+
+  @override
+  String get forwardingServiceNotification => 'Thông báo dịch vụ nền';
+
+  @override
+  String get forwardingServiceNotificationBody =>
+      'Android hiển thị trạng thái cố định khi ePager duy trì kết nối bo mạch.';
+
+  @override
+  String get forwardingCompanion => 'Thiết bị đồng hành';
+
+  @override
+  String get forwardingCompanionBody =>
+      'Liên kết bo mạch để Android có thể đánh thức ePager khi bo mạch ở gần.';
+
+  @override
+  String get forwardingBattery => 'Tối ưu hoá pin';
+
+  @override
+  String get forwardingBatteryBody =>
+      'Nếu điện thoại dừng ePager ở nền, hãy cho phép dùng pin không hạn chế trong cài đặt hệ thống.';
+
+  @override
+  String get forwardingBackground => 'Chuyển tiếp trong nền';
+
+  @override
+  String get forwardingBackgroundBody =>
+      'Duy trì một kết nối bo mạch bằng dịch vụ nền trước có hiển thị của Android.';
+
+  @override
+  String get forwardingConnection => 'Kết nối bo mạch';
+
+  @override
+  String get forwardingSendTest => 'Gửi thông báo thử';
+
+  @override
+  String get forwardingTestTitle => 'Tiêu đề';
+
+  @override
+  String get forwardingTestBody => 'Nội dung';
+
+  @override
+  String get forwardingSend => 'Gửi';
+
+  @override
+  String get forwardingTestShown => 'Bo mạch đã hiển thị thông báo thử.';
+
+  @override
+  String get forwardingTestFiltered =>
+      'Bo mạch đã nhận nhưng bộ lọc trên bo mạch đã ẩn thông báo thử.';
+
+  @override
+  String get forwardingAppsHint =>
+      'Bộ lọc trên điện thoại: thông báo từ ứng dụng bị tắt sẽ không rời khỏi điện thoại.';
+
+  @override
+  String get forwardingMaskNumbers => 'Ẩn số từ 4 chữ số';
+
+  @override
+  String get forwardingMaskNumbersOn => 'Số được thay bằng **** trước khi rời khỏi điện thoại';
+
+  @override
+  String get forwardingError =>
+      'Không thể hoàn thành bước này. Hãy kiểm tra cài đặt Android và thử lại.';
+
+  @override
+  String get optional => 'Không bắt buộc';
+
+  @override
+  String connectError(String error) {
+    return 'Không kết nối được: $error';
+  }
+
+  @override
+  String get noBoardsTitle => 'Chưa có thiết bị nào';
+
+  @override
+  String get developer => 'Nhà phát triển';
+
+  @override
+  String get statusAbout => 'Thông tin thiết bị';
+
+  @override
+  String get forwardingEntryBody => 'Chọn thông báo nào từ điện thoại được gửi tới thiết bị.';
+
+  @override
+  String get forwardingSetUp => 'Thiết lập';
+
+  @override
+  String get forwardingSetup => 'Thiết lập';
+
+  @override
+  String forwardingStepsDone(int done, int total) {
+    return 'Đã xong $done/$total';
+  }
+
+  @override
+  String get forwardingSectionService => 'Chuyển tiếp';
+
+  @override
+  String get forwardingSectionApps => 'Ứng dụng trên điện thoại';
+
+  @override
+  String get appsSearch => 'Tìm ứng dụng';
+
+  @override
+  String get appsNoMatch => 'Không có ứng dụng nào phù hợp.';
+}

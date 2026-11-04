@@ -1,0 +1,83 @@
+# Milestones
+
+Status values: `planned` · `in progress` · `done` · `blocked`. One milestone at a time; each ends with a notes file `docs/milestone-notes/M<n>.md` (linked in the table) and a stop for review. "Fake board" = the firmware repo's `tools/fake_board` over TCP at the pinned commit.
+
+| # | Milestone | Status | Notes |
+| --- | --- | --- | --- |
+| M0 | Plan (AGENTS.md, PLAN.md, MILESTONES.md) | done (approved 2026-10-12) | [M0.md](milestone-notes/M0.md) |
+| M1 | Repo setup, contracts.lock, check_contracts, CI | done (CI not run yet: no remote) | [M1.md](milestone-notes/M1.md) |
+| M2 | Dart protocol layer + all contract vectors | done | [M2.md](milestone-notes/M2.md) |
+| M3 | Fake-board integration, settings UI, config, seen apps | done, awaiting review (BLE not run on hardware) | [M3.md](milestone-notes/M3.md) |
+| M4 | Asset conversion and upload (resume, progress) | in progress: transfer engine and app-icon upload done (2026-10-17); backgrounds, upload UI, asset list/delete, ETA still planned | [M4.md](milestone-notes/M4.md) |
+| M5 | Android forwarding, onboarding, foreground service, reconnect | done, awaiting review (core BLE path exercised on Android 16) | [M5.md](milestone-notes/M5.md) |
+| M6 | OTA over BLE | planned |  |
+| M7 | Throughput benchmark + hardware verification notes | planned |  |
+| M8 | iOS | blocked: needs a Mac |  |
+
+M1-M7 are **Android only** (iOS deferred, PLAN §1). Their Dart code stays platform-neutral.
+
+---
+
+## M1: Repo setup, contract pin, CI
+
+- **Goal:** a buildable Flutter skeleton that refuses to build against the wrong contract.
+- **Depends on:** plan approval; app ID prefix (PLAN §8 Q5). CI only runs once the repo has a GitHub remote and firmware checkout credentials (Q3), and the pinned firmware commit is pushed.
+- **Deliverables:** `git init`; Flutter project (`epager_app`, Android only, minSdk 26, ID prefix from Q5); `analysis_options.yaml`; `contracts.lock` (firmware commit, CONTRACT_VERSION, firmware remote); `tools/check_contracts` (honours `EPAGER_FIRMWARE_DIR`, default `../epager-firmware`); `tools/bump_contract <ref>` (shows `contracts/CHANGELOG.md` diff old→new pin and the new version, asks for confirmation, rewrites the lock); CI workflow: checkout app, checkout firmware at the pinned commit into the sibling path, `check_contracts`, `flutter analyze`, `dart format` check, `flutter test`, `flutter build apk --debug`; `docs/setup.md`; `README.md`.
+- **Acceptance:** `check_contracts` passes at the pin and fails (non-zero, clear message) when the firmware is at another commit, when `contracts/` has local edits, when the directory is missing, and when the lock's CONTRACT_VERSION ≠ the file; CI green on an empty test; debug APK builds.
+- **Tests:** tests for `check_contracts`/`bump_contract` against temporary git repos (Dart, run by `flutter test`); one trivial widget test.
+
+## M2: Dart protocol layer
+
+- **Goal:** a pure-Dart codec that passes every `app+board` vector.
+- **Depends on:** M1.
+- **Deliverables:** `tools/codegen/gen_registry.dart` → `lib/protocol/generated/registry.g.dart` (+ drift test); segments (split/reassemble per §2.1); header + TLV codec with §2.4 validation order, unknown-tag skipping, enum fallbacks; typed views (Capabilities, DeviceStatus, config entries, apps, assets, transfer); config value codec per key type; CRC-32 (incremental); SHA-256 via `crypto`; `app_icon_id`; mono1 icon encoder; transfer-scenario replayer.
+- **Acceptance:** 100 % of cases in `messages.json` (121), `segments.json` (5 split + 15 reassemble), `config_values.json` (44), `crc32.json` (5), `app_icons.json` (7 ids + 2 icons), `transfer.json` (29 scenarios, app side byte-exact) pass; the suite fails if any vector file's `contract_version` ≠ the lock or an `app+board` file is not loaded; codegen drift test passes.
+- **Tests:** the vector suite; unit tests for edge cases not covered by vectors (unknown enum values, forward-compat unknown messages/keys).
+
+## M3: Fake board, capabilities-driven settings, config, seen apps
+
+- **Goal:** the app works end to end against the fake board without hardware.
+- **Depends on:** M2; fake board runnable from the pinned firmware (`--no-screen`).
+- **Deliverables:** `BoardLink` with `TcpLink` and `BleLink` (universal_ble); `BoardSession` (capabilities first, compat gate, req_id matching, events, reconnect hooks); devices screen (scan "epager-XXXX" / service UUID, pair, connect, forget; "fake board (TCP)" entry in debug builds); status (battery, power, notif count, OTA state); settings built from Capabilities + `CONFIG_GET` (filters, quiet hours, display, language, clock/temp unit), `CONFIG_SET` with `expected_revision` and conflict handling, `CONFIG_CHANGED` refresh, reset; time sync on connect; seen apps list with paging, allow/block/default, forget; app-icon reconciliation hook (upload itself in M4); `tools/fake_board_run` helper; `PlatformFeatures` (forwarding UI only where supported; iOS explainer text, widget-tested with a fake iOS platform).
+- **Acceptance:** integration tests pass against the fake board: config round trip incl. revision conflict, unknown-key handling, apps policy change emits `CONFIG_CHANGED`, time sync updates `time.tz_offset_min`; widget tests show/hide sections for Paper, synthetic LCD, older minor, different major ("update firmware/app" banner, writes disabled); BLE path compiles and is exercised manually against `fake_board --ble` if a phone is available (else listed as not verified).
+- **Tests:** integration (TCP), widget, unit for the settings schema builder.
+
+## M4: Assets
+
+- **Goal:** convert and upload images and app icons with progress and resume.
+- **Depends on:** M3.
+- **Deliverables:** converters (mono1 with threshold/Floyd-Steinberg, rgb565 when defined, ESPA container) driven by `asset_support`/display; transfer engine (window, chunk size from `max_chunk` and link MTU, resume with `prefix_crc32` check and restart, abort, retry after disconnect); upload UI with preview, size, measured rate/ETA, progress, cancel; asset list/delete, storage info; app-icon upload (Android small icon via Kotlin → Dart) on `APP_SEEN` and reconciliation.
+- **Acceptance:** golden-byte tests for converters (including the `app_icons.json` icons); integration: upload a background, kill the TCP link mid-way, reconnect, resume from the acked/journaled offset and install; restart on `prefix_crc32` mismatch; `NO_SPACE`/`TOO_LARGE`/`IMAGE_INVALID` shown as clear messages; no ETA shown before a rate has been measured.
+- **Tests:** unit, golden, integration (TCP).
+
+## M5: Android forwarding and onboarding
+
+- **Goal:** Android forwards notifications reliably in the background.
+- **Depends on:** M3 (M4 for icons).
+- **Deliverables:** spike first (background engine + BLE plugin without an Activity; record result); Kotlin `NotificationListenerService`, foreground service (`connectedDevice`), cached FlutterEngine, CDM association + presence, battery-optimisation guidance; onboarding flow (Bluetooth permissions, notification access, POST_NOTIFICATIONS, CDM, battery); forwarding pipeline (filters, truncation, key hashing, category/priority/flags mapping, remove/clear, re-sync on reconnect); per-app forwarding filter UI; send-test-notification; connection status; auto-reconnect; redacting logger.
+- **Acceptance:** unit tests for mapping/truncation/filters; integration: notifications posted via the Dart pipeline reach the fake board (console shows the NotificationEvent; `NOTIF_POST_RSP.shown` matches board filters); Android instrumentation or manual test of the listener on an emulator; hardware items H4/H5 listed with procedures; no notification content in logs (test greps log output).
+- **Tests:** unit, integration (TCP), Kotlin unit tests where logic lives in Kotlin.
+
+## M6: OTA
+
+- **Goal:** safe firmware update over BLE.
+- **Depends on:** M4 (transfer engine); a public releases location (PLAN §8 Q6) and the release layout in the contract (CR-6).
+- **Deliverables:** `FirmwareSource` for GitHub Releases (REST API on demand, manifest, HTTPS download, size + SHA-256 check, pre-releases only in developer mode) and a local-file source for developer mode; image check (ESP app image header, Secure Boot V2 signature block present) with developer-mode override; version display (running vs available, semver); phone + board battery gates; OTA screen (progress, measured ETA, keep-app-open warning, failure messages per status code); reboot, reconnect, `ota_state` follow-up (updated / rolled back).
+- **Acceptance:** GitHub source unit-tested against recorded API responses (no network in tests), wrong SHA-256/size refused; integration against the fake board: install path, `VERSION_REJECTED`, `LOW_BATTERY` (start and finish), `SIGNATURE_INVALID`/`IMAGE_INVALID`, disconnect + resume, rollback reported (fake board console states); unsigned image blocked unless developer mode is on; incompatible-major board can still be updated. Hardware H6 listed.
+- **Tests:** unit (image check, semver, gates), integration (TCP), widget (messages).
+
+## M7: Benchmark and hardware verification
+
+- **Goal:** measured numbers instead of guesses.
+- **Depends on:** M3 (M6 for OTA timing).
+- **Deliverables:** benchmark screen: MTU, PING round-trip latency, PING echo throughput, one-way upload throughput via a transfer that is aborted at the end (no install), KB/s, shareable text report; `docs/hw-results.md` template; the measured rate feeds ETA defaults per device (stored locally); hardware verification notes formatted for the firmware's `docs/hw-checklist.md` (handed to the user).
+- **Acceptance:** benchmark runs against the fake board over TCP and BLE (laptop) and reports KB/s; hardware items H1-H7 have procedures and, where hardware was available, results.
+- **Tests:** unit for the rate calculator; integration smoke against the fake board.
+
+## M8: iOS (blocked until a Mac is available)
+
+- **Goal:** the same app on iOS, without notification forwarding (ANCS does that).
+- **Depends on:** a Mac with Xcode; Apple developer team; M3-M7.
+- **Deliverables:** `flutter create --platforms=ios .`; Info.plist (`NSBluetoothAlwaysUsageDescription`), bundle ID; iOS onboarding (Bluetooth permission, pairing with the board's passkey, the verified steps to enable notification sharing); fixes for iOS BLE differences (OS-managed MTU, OS-driven pairing); CI job on a macOS runner (if wanted); hardware tests H1-H3, H6-H7 on an iPhone.
+- **Acceptance:** builds and runs on an iPhone; settings, apps, assets, OTA and benchmark work against the fake board (`--ble`) and the real board; no screen offers notification forwarding; ANCS steps in the app match what was observed on the device.
+- **Tests:** existing suites on macOS; widget tests for iOS onboarding; hardware results in the notes.
