@@ -132,6 +132,31 @@ void main() {
       expect(caps.supportFor(AssetType.font), isEmpty);
     });
 
+    test('no clock faces and no builtin_face before 0.15.0/0.16.0', () {
+      final caps = Capabilities.parse(_capabilities(variant: Variant.paper));
+      expect(caps.hasClockFaces, isFalse);
+      expect(caps.builtinFaces, isEmpty);
+    });
+
+    test('builtin_face: the built-in faces in the board order (since 0.16.0)', () {
+      final m = _decode(_capabilities(variant: Variant.lcd));
+      final bytes = encodeMessage(
+        Message(
+          MsgType.capabilities,
+          fields: {
+            ...m.fields,
+            'asset_support': [
+              {'asset_type': AssetType.clockFace, 'format': AssetFormat.clockFaceV1, 'max_size': 1},
+            ],
+            'builtin_face': ['epager.night', 'epager.big'],
+          },
+        ),
+      );
+      final caps = Capabilities.parse(bytes);
+      expect(caps.hasClockFaces, isTrue);
+      expect(caps.builtinFaces, ['epager.night', 'epager.big']);
+    });
+
     test('Capabilities.parse rejects other messages', () {
       expect(() => Capabilities.parse(encodeMessage(Message(MsgType.ping))), throwsFormatException);
     });

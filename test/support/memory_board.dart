@@ -27,6 +27,10 @@ Uint8List capabilitiesValue({
   int width = 200,
   int height = 200,
   String name = 'ePager-TEST',
+
+  /// Non-null: the board shows clock faces (a `clock_face` asset_support entry) and lists these
+  /// built-in faces (`builtin_face`, omitted when empty).
+  List<String>? builtinFaces,
 }) {
   final bytes = encodeMessage(
     Message(
@@ -56,9 +60,16 @@ Uint8List capabilitiesValue({
             'width': 24,
             'height': 24,
           },
+          if (builtinFaces != null)
+            {
+              'asset_type': AssetType.clockFace,
+              'format': AssetFormat.clockFaceV1,
+              'max_size': 65536,
+            },
         ],
         'max_mtu': 517,
         'config_revision': 1,
+        if (builtinFaces != null && builtinFaces.isNotEmpty) 'builtin_face': builtinFaces,
       },
     ),
   );

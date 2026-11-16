@@ -145,8 +145,14 @@ Answered 2026-10-12:
 - Q12 App UI in **English and Vietnamese** (gen-l10n, `lib/l10n/`).
 - Q13 Clock faces (contract 0.15.0): `clock_faces.json` is an `app+board` vector file, so installing
   and customising faces in the app needs a face parser/evaluator and a gallery client. **Not
-  scheduled; needs a milestone.** Until then the pin is at 0.15.0, the `bytes` config type is
-  supported (a hex `String` in Dart), and `ui.clock_face_id` / `ui.clock_face_opts` are hidden.
+  scheduled; needs a milestone.** The `bytes` config type is supported (a hex `String` in Dart).
+  Since the 0.18.0 pin (2026-11-16, user request "built-in faces only, gallery later"): Settings has
+  a **Clock face selector** (`ui.clock_face_id`) on boards whose `asset_support` lists `clock_face`,
+  offering Classic (`""`), the ids `CAPABILITIES.builtin_face` lists (0.16.0) and the face in use if
+  it is none of those. Names come from the pinned firmware's `components/ui_common/faces/*/face.json`
+  (`tools/codegen/gen_builtin_faces.dart` → `lib/features/clock_faces/builtin_faces.g.dart`, drift
+  checked by `flutter test`); an unknown id shows as itself. Still not done: face options
+  (`ui.clock_face_opts` stays hidden), installing faces, the gallery, `clock_faces.json`.
 
 ## 9. What cannot be verified without hardware
 
@@ -154,7 +160,7 @@ Answered 2026-10-12:
 - H2-H3 are iOS items, run in M8.
 - H2 iOS: the app connecting while the system ANCS link is up; whether bonding from the app or from iOS Settings comes first; reconnection after the app is killed.
 - H3 iOS: exact steps and wording to enable notification sharing for the accessory (ANCS).
-- H4 Android: passkey pairing dialog (DisplayOnly board), CDM association dialog, presence events, background forwarding with the screen off for hours, OEM battery optimisations (test at least one Samsung/Xiaomi-class device), reconnect after board reboot and after OTA.
+- H4 Android: passkey pairing dialog (DisplayOnly board), CDM association dialog, presence events, background forwarding with the screen off for hours, OEM battery optimisations (test at least one Samsung/Xiaomi-class device), reconnect after board reboot, after OTA and when quiet hours end with `quiet.radio_off` (0.17.0; the app shows a quiet-hours note instead of an error while the window holds).
 - H5 Android small-icon rendering on the real 24x24 panel (firmware hw-checklist item 6). Also on the LCD: the launcher icon as 32x32 `rgb565a8` (adaptive icons come with the system mask; check that they look right with alpha kept) and the Paper's small icons from apps whose small icon is not a proper alpha silhouette (they come out as a black square).
 - H6 OTA end to end with a signed image: reboot, `pending_verify` → `updated`, rollback path.
 - H7 Scan filter on the service UUID in the scan response (firmware D7) on Android and iOS.

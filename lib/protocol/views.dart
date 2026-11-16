@@ -56,7 +56,8 @@ class Capabilities {
           AssetSupport.fromFields((a as Map).cast()),
       ],
       maxMtu = m.fields['max_mtu'] as int?,
-      configRevision = m.fields['config_revision'] as int?;
+      configRevision = m.fields['config_revision'] as int?,
+      builtinFaces = [...?(m.fields['builtin_face'] as List?)?.cast<String>()];
 
   /// Parses the raw read value (a whole message, no segment header). Throws [FormatException] if it
   /// is not a valid CAPABILITIES message.
@@ -84,6 +85,13 @@ class Capabilities {
   final List<AssetSupport> assetSupport;
   final int? maxMtu;
   final int? configRevision;
+
+  /// Ids of the built-in clock faces other than Classic, in display order (since 0.16.0; empty on
+  /// an older board, which then offers Classic only).
+  final List<String> builtinFaces;
+
+  /// The board shows installable clock faces (`asset_support` lists `clock_face`, since 0.15.0).
+  bool get hasClockFaces => assetSupport.any((a) => a.assetType == AssetType.clockFace);
 
   String get variantName => enumSpecs['variant']!.nameOf(variant);
 

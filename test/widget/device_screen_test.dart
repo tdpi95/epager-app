@@ -21,11 +21,13 @@ Future<MemoryBoard> pumpDevice(
   bool iOS = false,
   Locale locale = const Locale('en'),
   AppIconUploader? iconUploader,
+  DateTime Function()? clock,
 }) async {
   final controller = BoardController(
     endpoint: const TcpEndpoint('memory', 1),
     connector: MemoryConnector(board),
     iconUploader: iconUploader,
+    clock: clock,
     reconnectDelays: const [],
   );
   await tester.pumpWidget(
@@ -232,6 +234,63 @@ void main() {
     await settle(tester);
     expect(find.text(l.writeConflict), findsOneWidget);
     expect(board.config[ConfigKey.displayShowBody], isFalse);
+    await unmount(tester);
+  });
+
+  testWidgets('clock face: built-in faces by name; choosing one writes ui.clock_face_id', (
+    tester,
+  ) async {
+    final board = MemoryBoard(
+      capabilities: capabilitiesValue(builtinFaces: ['epager.big', 'epager.minimal']),
+      config: defaultConfig('paper'),
+    );
+    await pumpDevice(tester, board: board);
+    await openTab(tester, l.tabSettings);
+    expect(find.text(l.sectionClockFace), findsOneWidget);
+    expect(find.text(l.keyClockFace), findsOneWidget);
+    await tester.tap(find.text(l.clockFaceClassic));
+    await settle(tester);
+    expect(find.text('Big'), findsOneWidget);
+    await tester.tap(find.text('Minimal'));
+    await settle(tester);
+    expect(board.config[ConfigKey.uiClockFaceId], 'epager.minimal');
+    expect(find.text('Minimal'), findsOneWidget);
+    await unmount(tester);
+  });
+
+  testWidgets('clock face: no selector on a board without clock faces', (tester) async {
+    await pumpDevice(tester, board: paper());
+    await openTab(tester, l.tabSettings);
+    expect(find.text(l.keyClockFace), findsNothing);
+    await unmount(tester);
+  });
+
+  testWidgets('clock face: Vietnamese names; an unknown face shows its id', (tester) async {
+    final vi = lookupAppLocalizations(const Locale('vi'));
+    final board = MemoryBoard(
+      capabilities: capabilitiesValue(builtinFaces: ['epager.big', 'vendor.future']),
+      config: {...defaultConfig('paper'), ConfigKey.uiClockFaceId: 'epager.big'},
+    );
+    await pumpDevice(tester, board: board, locale: const Locale('vi'));
+    await openTab(tester, vi.tabSettings);
+    await tester.tap(find.text('Số lớn'));
+    await settle(tester);
+    expect(find.text(vi.clockFaceClassic), findsOneWidget);
+    expect(find.text('vendor.future'), findsOneWidget);
+    await unmount(tester);
+  });
+
+  testWidgets('quiet hours with Bluetooth off: a dropped link is not an error', (tester) async {
+    final board = MemoryBoard(
+      capabilities: capabilitiesValue(),
+      config: {...defaultConfig('paper'), ConfigKey.quietEnabled: true}, // 22:00-07:00, radio off
+    );
+    await pumpDevice(tester, board: board, clock: () => DateTime.utc(2026, 11, 16, 23));
+    await board.close();
+    await settle(tester);
+    expect(find.byKey(const ValueKey('quiet-radio-off')), findsOneWidget);
+    expect(find.text(l.quietRadioOffNote('7:00 AM')), findsOneWidget);
+    expect(find.text(l.phaseDisconnected), findsNothing);
     await unmount(tester);
   });
 

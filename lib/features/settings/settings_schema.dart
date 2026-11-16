@@ -3,7 +3,7 @@
 // Pure Dart; labels are added by the UI.
 import '../../protocol/protocol.dart';
 
-enum SettingsSectionId { notifications, quietHours, display, weather, general, other }
+enum SettingsSectionId { clockFace, notifications, quietHours, display, weather, general, other }
 
 sealed class SettingEditor {
   const SettingEditor();
@@ -47,6 +47,13 @@ class TextEditor extends SettingEditor {
   const TextEditor(this.maxLen);
 
   final int? maxLen;
+}
+
+/// `ui.clock_face_id`: one of [faces], ids in display order; `""` is the built-in Classic face.
+class ClockFaceEditor extends SettingEditor {
+  const ClockFaceEditor(this.faces);
+
+  final List<String> faces;
 }
 
 class SettingItem {
@@ -125,6 +132,11 @@ final Map<int, _Rule> _rules = {
     editor: const TimeOfDayEditor(),
     when: _showsNotifications,
   ),
+  ConfigKey.quietRadioOff: (
+    section: SettingsSectionId.quietHours,
+    editor: null,
+    when: _showsNotifications,
+  ),
   ConfigKey.displayOrientation: (
     section: SettingsSectionId.display,
     editor: const ChoiceEditor([0, 1, 2, 3]),
@@ -149,10 +161,11 @@ final Map<int, _Rule> _rules = {
   ConfigKey.updateAutoCheck: (section: SettingsSectionId.general, editor: null, when: null),
 };
 
-/// Keys never shown as settings: the time zone is set by TIME_SYNC on every connection; theme and
-/// font and background ids select uploaded assets (pickers with the asset UI, M4; the background
-/// one only when Capabilities lists `asset_support` for `background`). The clock-face id and its
-/// option bytes (a `bytes` value no generic editor can edit) wait for the clock-face UI.
+/// Keys never shown as generic settings: the time zone is set by TIME_SYNC on every connection;
+/// theme and font and background ids select uploaded assets (pickers with the asset UI, M4; the
+/// background one only when Capabilities lists `asset_support` for `background`). The clock-face id
+/// has its own editor ([_clockFace]); its option bytes (a `bytes` value no generic editor can edit)
+/// wait for the face options editor.
 const Set<int> _hidden = {
   ConfigKey.timeTzOffsetMin,
   ConfigKey.uiThemeId,
@@ -180,6 +193,15 @@ SettingEditor _genericEditor(ConfigKeySpec spec) {
   return NumberEditor(spec.min ?? lo, spec.max ?? hi);
 }
 
+/// The faces offered for `ui.clock_face_id`: Classic, the built-in faces the board lists, and the
+/// current value when it is none of those (an installed face; the gallery comes later), so the
+/// selection is always shown.
+ClockFaceEditor _clockFace(Capabilities caps, Object current) => ClockFaceEditor([
+  '',
+  ...caps.builtinFaces.where((id) => id.isNotEmpty),
+  if (current is String && current.isNotEmpty && !caps.builtinFaces.contains(current)) current,
+]);
+
 /// Sections in display order; empty sections are left out. [values] are the board's typed values.
 List<SettingsSection> buildSettingsSchema(Capabilities caps, Map<int, Object> values) {
   final bySection = <SettingsSectionId, List<SettingItem>>{};
@@ -187,6 +209,12 @@ List<SettingsSection> buildSettingsSchema(Capabilities caps, Map<int, Object> va
       (bySection[section] ??= []).add(
         SettingItem(spec: spec, value: values[spec.id]!, editor: editor),
       );
+
+  final faceSpec = configKeySpecs[ConfigKey.uiClockFaceId];
+  final face = values[ConfigKey.uiClockFaceId];
+  if (faceSpec != null && face != null && caps.hasClockFaces) {
+    add(SettingsSectionId.clockFace, faceSpec, _clockFace(caps, face));
+  }
 
   for (final MapEntry(key: key, value: rule) in _rules.entries) {
     final spec = configKeySpecs[key];

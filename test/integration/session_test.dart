@@ -63,6 +63,24 @@ void main() {
     expect(after.revision, before.revision + 1);
   });
 
+  test('clock faces: selecting a built-in face by id (0.16.0)', () async {
+    final caps = session.capabilities!;
+    expect(caps.hasClockFaces, isTrue);
+    // --no-screen is the core library without the face renderer: it lists no built-in faces. The
+    // board does not check that a face exists when the id is set (protocol.md §5).
+    expect(caps.builtinFaces, isEmpty);
+    final before = await session.configGet();
+    expect(before.values[ConfigKey.uiClockFaceId], '');
+    expect(before.values[ConfigKey.quietRadioOff], isTrue);
+
+    const face = 'epager.big';
+    final result = await session.configSet({
+      ConfigKey.uiClockFaceId: face,
+    }, expectedRevision: before.revision);
+    expect(result.keyStatus, {ConfigKey.uiClockFaceId: StatusCode.ok});
+    expect((await session.configGet()).values[ConfigKey.uiClockFaceId], face);
+  });
+
   test('stale expected_revision is a conflict and commits nothing', () async {
     final before = await session.configGet();
     await session.configSet({ConfigKey.displayShowBody: false});

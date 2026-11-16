@@ -183,13 +183,29 @@ class ConnectionBar extends StatelessWidget {
     if (phase == ConnectionPhase.connected || phase == ConnectionPhase.connecting) {
       return const SizedBox.shrink();
     }
+    final scheme = Theme.of(context).colorScheme;
+    if (controller.quietHoursRadioOff) {
+      final end = controller.config[ConfigKey.quietEndMin]! as int;
+      final time = MaterialLocalizations.of(context).formatTimeOfDay(
+        TimeOfDay(hour: end ~/ 60, minute: end % 60),
+        alwaysUse24HourFormat: MediaQuery.alwaysUse24HourFormatOf(context),
+      );
+      return NoteCard(
+        key: const ValueKey('quiet-radio-off'),
+        icon: Icons.bedtime_outlined,
+        text: l.quietRadioOffNote(time),
+        background: scheme.secondaryContainer,
+        foreground: scheme.onSecondaryContainer,
+        maxLines: 3,
+        action: TextButton(onPressed: controller.connect, child: Text(l.reconnect)),
+      );
+    }
     final error = controller.lastError;
     final text = switch (phase) {
       ConnectionPhase.failed when error != null => l.connectError('$error'),
       ConnectionPhase.failed => l.phaseFailed,
       _ => l.phaseDisconnected,
     };
-    final scheme = Theme.of(context).colorScheme;
     return NoteCard(
       icon: Icons.link_off,
       text: text,

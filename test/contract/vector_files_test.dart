@@ -63,4 +63,13 @@ void main() {
     ]);
     expect(result.exitCode, 0, reason: '${result.stdout}${result.stderr}');
   });
+
+  test('the built-in face names are from the pinned firmware', () {
+    final result = Process.runSync(dartExecutable, [
+      'run',
+      'tools/codegen/gen_builtin_faces.dart',
+      '--check',
+    ]);
+    expect(result.exitCode, 0, reason: '${result.stdout}${result.stderr}');
+  });
 }

@@ -105,6 +105,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get phaseDisconnected => 'Disconnected';
 
   @override
+  String quietRadioOffNote(String time) {
+    return 'Quiet hours: the board\'s Bluetooth is off until $time. Press a key on the board to connect now.';
+  }
+
+  @override
   String get phaseFailed => 'Connection failed';
 
   @override
@@ -237,6 +242,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sectionQuietHours => 'Quiet hours';
 
   @override
+  String get sectionClockFace => 'Clock';
+
+  @override
   String get sectionDisplay => 'Display';
 
   @override
@@ -284,6 +292,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get keyQuietEnd => 'End';
+
+  @override
+  String get keyQuietRadioOff => 'Turn Bluetooth off';
+
+  @override
+  String get keyQuietRadioOffHint =>
+      'Saves battery. The board is not connected during quiet hours; it connects again when they end or when you press a key on it';
+
+  @override
+  String get keyClockFace => 'Clock face';
+
+  @override
+  String get clockFaceClassic => 'Classic';
 
   @override
   String get keyOrientation => 'Rotation';

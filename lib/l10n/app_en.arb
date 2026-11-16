@@ -44,6 +44,14 @@
   "phaseConnecting": "Connecting…",
   "phaseConnected": "Connected",
   "phaseDisconnected": "Disconnected",
+  "quietRadioOffNote": "Quiet hours: the board's Bluetooth is off until {time}. Press a key on the board to connect now.",
+  "@quietRadioOffNote": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "phaseFailed": "Connection failed",
   "reconnect": "Reconnect",
   "disconnect": "Disconnect",
@@ -112,6 +120,7 @@
   "notifUnsupported": "This board cannot show notifications from this phone.",
   "sectionNotifications": "Notifications",
   "sectionQuietHours": "Quiet hours",
+  "sectionClockFace": "Clock",
   "sectionDisplay": "Display",
   "sectionWeather": "Weather",
   "sectionGeneral": "General",
@@ -128,6 +137,10 @@
   "keyQuietEnabledHint": "No notifications are shown during this time",
   "keyQuietStart": "Start",
   "keyQuietEnd": "End",
+  "keyQuietRadioOff": "Turn Bluetooth off",
+  "keyQuietRadioOffHint": "Saves battery. The board is not connected during quiet hours; it connects again when they end or when you press a key on it",
+  "keyClockFace": "Clock face",
+  "clockFaceClassic": "Classic",
   "keyOrientation": "Rotation",
   "keyFullRefreshEvery": "Full refresh every",
   "keyWeatherEnabled": "Show weather",

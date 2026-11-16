@@ -273,6 +273,12 @@ abstract class AppLocalizations {
   /// **'Disconnected'**
   String get phaseDisconnected;
 
+  /// No description provided for @quietRadioOffNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Quiet hours: the board\'s Bluetooth is off until {time}. Press a key on the board to connect now.'**
+  String quietRadioOffNote(String time);
+
   /// No description provided for @phaseFailed.
   ///
   /// In en, this message translates to:
@@ -519,6 +525,12 @@ abstract class AppLocalizations {
   /// **'Quiet hours'**
   String get sectionQuietHours;
 
+  /// No description provided for @sectionClockFace.
+  ///
+  /// In en, this message translates to:
+  /// **'Clock'**
+  String get sectionClockFace;
+
   /// No description provided for @sectionDisplay.
   ///
   /// In en, this message translates to:
@@ -614,6 +626,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'End'**
   String get keyQuietEnd;
+
+  /// No description provided for @keyQuietRadioOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn Bluetooth off'**
+  String get keyQuietRadioOff;
+
+  /// No description provided for @keyQuietRadioOffHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Saves battery. The board is not connected during quiet hours; it connects again when they end or when you press a key on it'**
+  String get keyQuietRadioOffHint;
+
+  /// No description provided for @keyClockFace.
+  ///
+  /// In en, this message translates to:
+  /// **'Clock face'**
+  String get keyClockFace;
+
+  /// No description provided for @clockFaceClassic.
+  ///
+  /// In en, this message translates to:
+  /// **'Classic'**
+  String get clockFaceClassic;
 
   /// No description provided for @keyOrientation.
   ///

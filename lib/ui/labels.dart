@@ -2,6 +2,7 @@
 // the registry name, so a newer board still shows something sensible.
 import 'package:flutter/material.dart';
 
+import '../features/clock_faces/builtin_faces.g.dart';
 import '../l10n/app_localizations.dart';
 import '../protocol/protocol.dart';
 
@@ -15,6 +16,8 @@ String configKeyLabel(AppLocalizations l, ConfigKeySpec spec) => switch (spec.id
   ConfigKey.quietEnabled => l.keyQuietEnabled,
   ConfigKey.quietStartMin => l.keyQuietStart,
   ConfigKey.quietEndMin => l.keyQuietEnd,
+  ConfigKey.quietRadioOff => l.keyQuietRadioOff,
+  ConfigKey.uiClockFaceId => l.keyClockFace,
   ConfigKey.displayOrientation => l.keyOrientation,
   ConfigKey.displayFullRefreshEvery => l.keyFullRefreshEvery,
   ConfigKey.weatherEnabled => l.keyWeatherEnabled,
@@ -31,6 +34,7 @@ String? configKeyHint(AppLocalizations l, ConfigKeySpec spec) => switch (spec.id
   ConfigKey.displayShowBody => l.keyShowBodyHint,
   ConfigKey.displayMaskNumbers => l.keyMaskNumbersHint,
   ConfigKey.quietEnabled => l.keyQuietEnabledHint,
+  ConfigKey.quietRadioOff => l.keyQuietRadioOffHint,
   ConfigKey.weatherCity => l.keyWeatherCityHint,
   ConfigKey.updateAutoCheck => l.keyUpdateAutoCheckHint,
   _ => null,
@@ -46,6 +50,8 @@ IconData configKeyIcon(ConfigKeySpec spec) => switch (spec.id) {
   ConfigKey.quietEnabled => Icons.bedtime_outlined,
   ConfigKey.quietStartMin => Icons.nights_stay_outlined,
   ConfigKey.quietEndMin => Icons.wb_twilight,
+  ConfigKey.quietRadioOff => Icons.bluetooth_disabled,
+  ConfigKey.uiClockFaceId => Icons.watch_outlined,
   ConfigKey.displayOrientation => Icons.screen_rotation_outlined,
   ConfigKey.displayFullRefreshEvery => Icons.refresh,
   ConfigKey.weatherEnabled => Icons.wb_cloudy_outlined,
@@ -57,6 +63,15 @@ IconData configKeyIcon(ConfigKeySpec spec) => switch (spec.id) {
   ConfigKey.updateAutoCheck => Icons.system_update_outlined,
   _ => Icons.tune,
 };
+
+/// Name of the clock face [id]: Classic for `""`, a built-in face's name from the face sources this
+/// app ships (protocol.md §5), else the id itself.
+String clockFaceLabel(AppLocalizations l, String id) {
+  if (id.isEmpty) return l.clockFaceClassic;
+  final names = builtinFaceNames[id];
+  if (names == null) return id;
+  return l.localeName.startsWith('vi') ? names.vi : names.en;
+}
 
 /// Label of [value] of the registry enum [enumName].
 String enumLabel(AppLocalizations l, String enumName, int value) {

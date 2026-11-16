@@ -9,6 +9,7 @@ import '../../protocol/protocol.dart';
 import '../../session/board_requests.dart';
 import '../../session/board_session.dart';
 import '../apps/app_icons.dart';
+import 'quiet_hours.dart';
 
 enum ConnectionPhase { disconnected, connecting, connected, failed }
 
@@ -84,6 +85,10 @@ class BoardController extends ChangeNotifier {
   /// Typed values of the config keys the board returned (and this app knows).
   Map<int, Object> get config => _config;
   DeviceStatus? get status => _status;
+
+  /// The board is in quiet hours with Bluetooth off (from the last config read), so a missing link
+  /// is expected, not an error (protocol.md §5).
+  bool get quietHoursRadioOff => radioOffForQuietHours(_config, _clock());
 
   /// Battery Level characteristic, else DEVICE_STATUS `battery_pct`.
   int? get battery => _battery ?? _status?.batteryPct;

@@ -105,6 +105,11 @@ class AppLocalizationsVi extends AppLocalizations {
   String get phaseDisconnected => 'Đã ngắt kết nối';
 
   @override
+  String quietRadioOffNote(String time) {
+    return 'Giờ yên lặng: Bluetooth của thiết bị tắt đến $time. Bấm một phím trên thiết bị để kết nối ngay.';
+  }
+
+  @override
   String get phaseFailed => 'Kết nối thất bại';
 
   @override
@@ -237,6 +242,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get sectionQuietHours => 'Giờ yên lặng';
 
   @override
+  String get sectionClockFace => 'Đồng hồ';
+
+  @override
   String get sectionDisplay => 'Màn hình';
 
   @override
@@ -283,6 +291,19 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get keyQuietEnd => 'Kết thúc';
+
+  @override
+  String get keyQuietRadioOff => 'Tắt Bluetooth';
+
+  @override
+  String get keyQuietRadioOffHint =>
+      'Tiết kiệm pin. Thiết bị không kết nối trong giờ yên lặng; sẽ kết nối lại khi hết giờ hoặc khi bạn bấm một phím trên thiết bị';
+
+  @override
+  String get keyClockFace => 'Mặt đồng hồ';
+
+  @override
+  String get clockFaceClassic => 'Cổ điển';
 
   @override
   String get keyOrientation => 'Xoay màn hình';

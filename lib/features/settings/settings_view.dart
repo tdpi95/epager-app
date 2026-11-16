@@ -58,6 +58,7 @@ class SettingsView extends StatelessWidget {
   }
 
   static String _sectionTitle(AppLocalizations l, SettingsSectionId id) => switch (id) {
+    SettingsSectionId.clockFace => l.sectionClockFace,
     SettingsSectionId.notifications => l.sectionNotifications,
     SettingsSectionId.quietHours => l.sectionQuietHours,
     SettingsSectionId.display => l.sectionDisplay,
@@ -148,6 +149,19 @@ class SettingTile extends StatelessWidget {
             value: options.contains(value) ? value as int : null,
             options: options,
             label: label,
+            onChanged: enabled ? onChanged : null,
+          ),
+        );
+      case ClockFaceEditor(:final faces):
+        // Selecting a face uses it at once; the board restores that face's own options.
+        return ListTile(
+          leading: icon,
+          title: title,
+          enabled: enabled,
+          trailing: ChoiceMenu<String>(
+            value: value as String,
+            options: faces,
+            label: (id) => clockFaceLabel(l, id),
             onChanged: enabled ? onChanged : null,
           ),
         );

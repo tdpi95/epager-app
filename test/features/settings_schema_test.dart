@@ -4,11 +4,12 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../support/memory_board.dart';
 
-Capabilities caps({int variant = Variant.paper, int? features}) => Capabilities.parse(
-  features == null
-      ? capabilitiesValue(variant: variant)
-      : capabilitiesValue(variant: variant, features: features),
-);
+Capabilities caps({int variant = Variant.paper, int? features, List<String>? faces}) =>
+    Capabilities.parse(
+      features == null
+          ? capabilitiesValue(variant: variant, builtinFaces: faces)
+          : capabilitiesValue(variant: variant, features: features, builtinFaces: faces),
+    );
 
 Map<SettingsSectionId, List<int>> keysBySection(List<SettingsSection> s) => {
   for (final section in s) section.id: [for (final i in section.items) i.key],
@@ -30,6 +31,7 @@ void main() {
         ConfigKey.quietEnabled,
         ConfigKey.quietStartMin,
         ConfigKey.quietEndMin,
+        ConfigKey.quietRadioOff,
       ],
       SettingsSectionId.display: [ConfigKey.displayOrientation, ConfigKey.displayFullRefreshEvery],
       SettingsSectionId.general: [
@@ -106,6 +108,47 @@ void main() {
       ConfigKey.weatherCity,
       ConfigKey.weatherIntervalMin,
     ]);
+  });
+
+  test('clock face: Classic and the built-in faces the board lists, in its order', () {
+    final schema = buildSettingsSchema(
+      caps(faces: ['epager.night', 'epager.big']),
+      defaultConfig('paper'),
+    );
+    expect(schema.first.id, SettingsSectionId.clockFace);
+    final item = schema.first.items.single;
+    expect(item.key, ConfigKey.uiClockFaceId);
+    expect(
+      item.editor,
+      isA<ClockFaceEditor>().having((e) => e.faces, 'faces', ['', 'epager.night', 'epager.big']),
+    );
+  });
+
+  test('clock face: an installed face in use is offered too, so the selection shows', () {
+    final values = {...defaultConfig('paper'), ConfigKey.uiClockFaceId: 'gallery.retro'};
+    final editor =
+        buildSettingsSchema(caps(faces: ['epager.big']), values).first.items.single.editor
+            as ClockFaceEditor;
+    expect(editor.faces, ['', 'epager.big', 'gallery.retro']);
+  });
+
+  test('clock face: Classic only on a board that lists no built-in face (before 0.16.0)', () {
+    final editor =
+        buildSettingsSchema(caps(faces: []), defaultConfig('paper')).first.items.single.editor
+            as ClockFaceEditor;
+    expect(editor.faces, ['']);
+  });
+
+  test('clock face: hidden without clock_face asset support or the key', () {
+    expect(
+      keysBySection(buildSettingsSchema(caps(), defaultConfig('paper'))).keys,
+      isNot(contains(SettingsSectionId.clockFace)),
+    );
+    final older = buildSettingsSchema(
+      caps(faces: ['epager.big']),
+      defaultConfig('paper', contract: '0.14.0'),
+    );
+    expect(keysBySection(older).keys, isNot(contains(SettingsSectionId.clockFace)));
   });
 
   test('only keys the board returned are shown (older minor)', () {
