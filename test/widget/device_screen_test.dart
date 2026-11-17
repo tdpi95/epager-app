@@ -291,6 +291,7 @@ void main() {
     await settle(tester);
     expect(find.text('Big'), findsOneWidget);
     await tester.tap(find.text('Minimal'));
+    await tester.pump(const Duration(seconds: 1)); // the menu fades out
     await settle(tester);
     expect(board.config[ConfigKey.uiClockFaceId], 'epager.minimal');
     expect(find.text('Minimal'), findsOneWidget);

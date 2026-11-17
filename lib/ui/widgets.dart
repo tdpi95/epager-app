@@ -181,8 +181,8 @@ class EmptyState extends StatelessWidget {
   }
 }
 
-/// A pill showing the current choice; tapping it opens a menu of [options]. [extra] adds more
-/// menu entries after a divider (e.g. "Forget").
+/// A pill showing the current choice; tapping it opens a menu of [options] under the pill. [extra]
+/// adds more menu entries after a divider (e.g. "Forget").
 class ChoiceMenu<T> extends StatelessWidget {
   const ChoiceMenu({
     super.key,
@@ -203,7 +203,49 @@ class ChoiceMenu<T> extends StatelessWidget {
   final ValueChanged<T>? onChanged;
   final Color? background;
   final Color? foreground;
-  final List<Widget> extra;
+  final List<ChoiceMenuAction> extra;
+
+  // A popup menu (not MenuAnchor): it lines up with the pill's nearer screen edge, so a pill at
+  // the end of a row opens a menu right-aligned under it instead of one pushed to the screen edge.
+  Future<void> _open(BuildContext pill) async {
+    final button = pill.findRenderObject()! as RenderBox;
+    final overlay = Navigator.of(pill).overlay!.context.findRenderObject()! as RenderBox;
+    const gap = Offset(0, 4);
+    final under = Rect.fromPoints(
+      button.localToGlobal(button.size.bottomLeft(gap), ancestor: overlay),
+      button.localToGlobal(button.size.bottomRight(gap), ancestor: overlay),
+    );
+    final current = value;
+    final picked = await showMenu<VoidCallback>(
+      context: pill,
+      position: RelativeRect.fromRect(under, Offset.zero & overlay.size),
+      items: [
+        for (final option in options)
+          PopupMenuItem(
+            padding: _menuItemPadding,
+            value: () {
+              if (option != current) onChanged?.call(option);
+            },
+            child: _MenuRow(
+              icon: option == current ? Icons.check : null,
+              label: label(option),
+              selected: option == current,
+            ),
+          ),
+        if (extra.isNotEmpty) ...[
+          const PopupMenuDivider(),
+          for (final action in extra)
+            PopupMenuItem(
+              padding: _menuItemPadding,
+              value: action.onPressed,
+              enabled: action.onPressed != null,
+              child: _MenuRow(icon: action.icon, label: action.label),
+            ),
+        ],
+      ],
+    );
+    picked?.call();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -212,34 +254,15 @@ class ChoiceMenu<T> extends StatelessWidget {
     final enabled = onChanged != null;
     final fg = foreground ?? scheme.onSecondaryContainer;
     final current = value;
-    return MenuAnchor(
-      alignmentOffset: const Offset(0, 4),
-      menuChildren: [
-        for (final option in options)
-          MenuItemButton(
-            leadingIcon: SizedBox(
-              width: 24,
-              child: option == current ? Icon(Icons.check, color: scheme.primary) : null,
-            ),
-            onPressed: !enabled
-                ? null
-                : () {
-                    if (option != current) onChanged!(option);
-                  },
-            child: Text(label(option)),
-          ),
-        if (extra.isNotEmpty) ...[const Divider(), ...extra],
-      ],
-      builder: (context, controller, _) => Opacity(
-        opacity: enabled ? 1 : 0.5,
-        child: Material(
-          color: background ?? scheme.secondaryContainer,
-          shape: const StadiumBorder(),
-          child: InkWell(
+    return Opacity(
+      opacity: enabled ? 1 : 0.5,
+      child: Material(
+        color: background ?? scheme.secondaryContainer,
+        shape: const StadiumBorder(),
+        child: Builder(
+          builder: (pill) => InkWell(
             customBorder: const StadiumBorder(),
-            onTap: enabled
-                ? () => controller.isOpen ? controller.close() : controller.open()
-                : null,
+            onTap: enabled ? () => _open(pill) : null,
             child: Padding(
               padding: const EdgeInsets.fromLTRB(14, 8, 8, 8),
               child: Row(
@@ -264,6 +287,57 @@ class ChoiceMenu<T> extends StatelessWidget {
       ),
     );
   }
+}
+
+const _menuItemPadding = EdgeInsets.symmetric(horizontal: 6);
+
+/// One [ChoiceMenu] row; the selected choice sits on a tinted, rounded highlight.
+class _MenuRow extends StatelessWidget {
+  const _MenuRow({required this.icon, required this.label, this.selected = false});
+
+  final IconData? icon;
+  final String label;
+  final bool selected;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final fg = selected ? scheme.onSecondaryContainer : null;
+    return SizedBox(
+      width: double.infinity, // the highlight spans the menu's width
+      child: Container(
+        height: 40,
+        padding: const EdgeInsets.symmetric(horizontal: 10),
+        decoration: selected
+            ? BoxDecoration(
+                color: scheme.secondaryContainer,
+                borderRadius: const BorderRadius.all(Radius.circular(10)),
+              )
+            : null,
+        child: Row(
+          children: [
+            SizedBox(width: 18, child: icon == null ? null : Icon(icon, size: 18, color: fg)),
+            const SizedBox(width: 10),
+            Text(
+              label,
+              style: selected ? TextStyle(color: fg, fontWeight: FontWeight.w600) : null,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// A [ChoiceMenu] entry that is not a choice, such as "Forget".
+class ChoiceMenuAction {
+  const ChoiceMenuAction({required this.icon, required this.label, this.onPressed});
+
+  final IconData icon;
+  final String label;
+
+  /// Null disables the entry.
+  final VoidCallback? onPressed;
 }
 
 /// Icon for a board model.

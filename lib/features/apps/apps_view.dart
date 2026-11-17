@@ -167,10 +167,10 @@ class _AppsViewState extends State<AppsView> {
       foreground: foreground,
       onChanged: enabled ? (p) => _run(context, controller.setAppPolicy(app.appId, p)) : null,
       extra: [
-        MenuItemButton(
-          leadingIcon: const Icon(Icons.delete_outline),
+        ChoiceMenuAction(
+          icon: Icons.delete_outline,
+          label: l.forget,
           onPressed: enabled ? () => _run(context, controller.forgetApps([app.appId])) : null,
-          child: Text(l.forget),
         ),
       ],
     );
