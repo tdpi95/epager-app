@@ -492,8 +492,14 @@ abstract class AppLocalizations {
   /// No description provided for @notifAndroidNotSetUp.
   ///
   /// In en, this message translates to:
-  /// **'Use Notification forwarding from the Boards screen to grant access, choose apps and enable background forwarding.'**
+  /// **'Allow notification access, choose apps and turn on background forwarding.'**
   String get notifAndroidNotSetUp;
+
+  /// No description provided for @notifAndroidAccessOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Notification access is allowed. Turn on background forwarding so the board keeps getting notifications while ePager is closed.'**
+  String get notifAndroidAccessOnly;
 
   /// No description provided for @notifIosTitle.
   ///

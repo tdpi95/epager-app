@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -9,6 +11,7 @@ import '../../ui/labels.dart';
 import '../../ui/widgets.dart';
 import '../devices/board_controller.dart';
 import '../forwarding/forwarding_screen.dart';
+import '../forwarding/notification_platform.dart';
 
 class StatusView extends ConsumerWidget {
   const StatusView({super.key, required this.controller});
@@ -59,6 +62,9 @@ class StatusView extends ConsumerWidget {
           NotificationSourceCard(
             capabilities: caps,
             platform: platform,
+            notifications: platform.canForwardNotifications
+                ? ref.watch(notificationPlatformProvider)
+                : null,
             onSetUp: platform.canForwardNotifications
                 ? () => Navigator.of(context).push(
                     MaterialPageRoute<void>(
@@ -107,38 +113,101 @@ class StatusView extends ConsumerWidget {
 }
 
 /// Where the board's notifications come from on this platform. iOS: from iOS itself (ANCS), never
-/// from this app. Android: forwarded by this app.
-class NotificationSourceCard extends StatelessWidget {
+/// from this app. Android: forwarded by this app; the card follows the phone's forwarding setup and
+/// is hidden once forwarding is fully on.
+class NotificationSourceCard extends StatefulWidget {
   const NotificationSourceCard({
     super.key,
     required this.capabilities,
     required this.platform,
+    this.notifications,
     this.onSetUp,
   });
 
   final Capabilities capabilities;
   final PlatformFeatures platform;
 
-  /// Opens forwarding setup; only where this app forwards notifications.
-  final VoidCallback? onSetUp;
+  /// Reads the Android forwarding setup; only where this app forwards notifications.
+  final NotificationPlatform? notifications;
+
+  /// Opens forwarding setup; only where this app forwards notifications. Completes on return.
+  final Future<void> Function()? onSetUp;
+
+  @override
+  State<NotificationSourceCard> createState() => _NotificationSourceCardState();
+}
+
+class _NotificationSourceCardState extends State<NotificationSourceCard>
+    with WidgetsBindingObserver {
+  AndroidOnboardingState? _setup;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    unawaited(_refresh());
+  }
+
+  @override
+  void didUpdateWidget(NotificationSourceCard oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.notifications != widget.notifications) unawaited(_refresh());
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  // Access is granted and revoked in system settings, outside the app.
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) unawaited(_refresh());
+  }
+
+  Future<void> _refresh() async {
+    final notifications = widget.notifications;
+    if (notifications == null) return;
+    AndroidOnboardingState? setup;
+    try {
+      setup = await notifications.onboardingState();
+    } catch (_) {
+      setup = null; // unknown: show the setup hint
+    }
+    if (mounted) setState(() => _setup = setup);
+  }
+
+  Future<void> _openSetup() async {
+    await widget.onSetUp?.call();
+    await _refresh();
+  }
 
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
+    final capabilities = widget.capabilities;
+    final platform = widget.platform;
     final forwards =
         !platform.osSharesNotifications &&
         capabilities.has(Features.androidNotifications) &&
         platform.canForwardNotifications;
+    final setup = _setup;
+    final access = setup?.notificationAccess ?? false;
+    // Forwarding fully on: nothing to tell or fix, so no card.
+    if (forwards && access && (setup?.serviceEnabled ?? false)) return const SizedBox.shrink();
     final (title, body) = platform.osSharesNotifications
         ? capabilities.has(Features.ancs)
               // TODO(hw-verify): H3, the exact iOS steps and wording for notification sharing.
               ? (l.notifIosTitle, l.notifIosBody)
               : (l.notifIosTitle, l.notifUnsupported)
-        : forwards
-        ? (l.notifAndroidTitle, l.notifAndroidNotSetUp)
-        : (l.notifAndroidTitle, l.notifUnsupported);
+        : !forwards
+        ? (l.notifAndroidTitle, l.notifUnsupported)
+        : access
+        ? (l.notifAndroidTitle, l.notifAndroidAccessOnly)
+        : (l.notifAndroidTitle, l.notifAndroidNotSetUp);
     return Padding(
       key: const ValueKey('notification-source'),
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
@@ -160,11 +229,11 @@ class NotificationSourceCard extends StatelessWidget {
                 body,
                 style: theme.textTheme.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
               ),
-              if (forwards && onSetUp != null) ...[
+              if (forwards && widget.onSetUp != null) ...[
                 const SizedBox(height: 12),
                 Align(
                   alignment: AlignmentDirectional.centerEnd,
-                  child: FilledButton.tonal(onPressed: onSetUp, child: Text(l.forwardingSetUp)),
+                  child: FilledButton.tonal(onPressed: _openSetup, child: Text(l.forwardingSetUp)),
                 ),
               ],
             ],

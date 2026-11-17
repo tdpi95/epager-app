@@ -223,7 +223,11 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get notifAndroidNotSetUp =>
-      'Mở Chuyển tiếp thông báo từ màn hình Bo mạch để cấp quyền, chọn ứng dụng và bật chuyển tiếp trong nền.';
+      'Cho phép truy cập thông báo, chọn ứng dụng và bật chuyển tiếp trong nền.';
+
+  @override
+  String get notifAndroidAccessOnly =>
+      'Đã cho phép truy cập thông báo. Hãy bật chuyển tiếp trong nền để thiết bị vẫn nhận thông báo khi ePager đã đóng.';
 
   @override
   String get notifIosTitle => 'Thông báo từ iOS';

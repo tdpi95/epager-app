@@ -223,7 +223,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notifAndroidNotSetUp =>
-      'Use Notification forwarding from the Boards screen to grant access, choose apps and enable background forwarding.';
+      'Allow notification access, choose apps and turn on background forwarding.';
+
+  @override
+  String get notifAndroidAccessOnly =>
+      'Notification access is allowed. Turn on background forwarding so the board keeps getting notifications while ePager is closed.';
 
   @override
   String get notifIosTitle => 'Notifications from iOS';

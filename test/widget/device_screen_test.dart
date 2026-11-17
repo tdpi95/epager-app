@@ -3,6 +3,7 @@ import 'package:epager_app/ble/board_link.dart';
 import 'package:epager_app/features/apps/app_icons.dart';
 import 'package:epager_app/features/devices/board_controller.dart';
 import 'package:epager_app/features/devices/device_screen.dart';
+import 'package:epager_app/features/forwarding/notification_platform.dart';
 import 'package:epager_app/l10n/app_localizations.dart';
 import 'package:epager_app/platform_features.dart';
 import 'package:epager_app/protocol/protocol.dart';
@@ -11,6 +12,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../support/fake_app_icon_source.dart';
+import '../support/fake_notification_platform.dart';
 import '../support/memory_board.dart';
 
 final l = lookupAppLocalizations(const Locale('en'));
@@ -22,6 +24,7 @@ Future<MemoryBoard> pumpDevice(
   Locale locale = const Locale('en'),
   AppIconUploader? iconUploader,
   DateTime Function()? clock,
+  NotificationPlatform? notifications,
 }) async {
   final controller = BoardController(
     endpoint: const TcpEndpoint('memory', 1),
@@ -32,7 +35,10 @@ Future<MemoryBoard> pumpDevice(
   );
   await tester.pumpWidget(
     ProviderScope(
-      overrides: [platformFeaturesProvider.overrideWithValue(PlatformFeatures(isIOS: iOS))],
+      overrides: [
+        platformFeaturesProvider.overrideWithValue(PlatformFeatures(isIOS: iOS)),
+        if (notifications != null) notificationPlatformProvider.overrideWithValue(notifications),
+      ],
       child: MaterialApp(
         locale: locale,
         localizationsDelegates: AppLocalizations.localizationsDelegates,
@@ -135,6 +141,39 @@ void main() {
     expect(find.text(l.notifIosBody), findsOneWidget);
     expect(find.text(l.notifAndroidTitle), findsNothing);
     expect(find.text(l.notifAndroidNotSetUp), findsNothing);
+    await unmount(tester);
+  });
+
+  testWidgets('Android: the notification card follows the phone forwarding setup, hidden once on', (
+    tester,
+  ) async {
+    AndroidOnboardingState setup({required bool access, required bool service}) =>
+        AndroidOnboardingState(
+          notificationAccess: access,
+          postNotifications: true,
+          companionAssociated: true,
+          ignoringBatteryOptimizations: false,
+          serviceEnabled: service,
+        );
+    final notifications = FakeNotificationPlatform();
+    await pumpDevice(tester, board: paper(), notifications: notifications);
+    expect(find.text(l.notifAndroidNotSetUp), findsOneWidget);
+    expect(find.text(l.forwardingSetUp), findsOneWidget);
+
+    // Access granted in system settings, then back to the app.
+    notifications.state = setup(access: true, service: false);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    await settle(tester);
+    expect(find.text(l.notifAndroidNotSetUp), findsNothing);
+    expect(find.text(l.notifAndroidAccessOnly), findsOneWidget);
+
+    notifications.state = setup(access: true, service: true);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    await settle(tester);
+    expect(find.byKey(const ValueKey('notification-source')), findsNothing);
+    expect(find.text(l.notifAndroidTitle), findsNothing);
     await unmount(tester);
   });
 
