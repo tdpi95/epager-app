@@ -38,6 +38,22 @@ class NumberEditor extends SettingEditor {
   final int max;
 }
 
+/// A percentage on a slider, [min]..[max].
+class PercentEditor extends SettingEditor {
+  const PercentEditor(this.min, this.max);
+
+  final int min;
+  final int max;
+}
+
+/// A time span in seconds, one of [options] (ascending); 0 = never. The board's current value is
+/// offered too when it is none of them, so the selection is always shown.
+class DurationEditor extends SettingEditor {
+  const DurationEditor(this.options);
+
+  final List<int> options;
+}
+
 /// Minutes after local midnight.
 class TimeOfDayEditor extends SettingEditor {
   const TimeOfDayEditor();
@@ -143,6 +159,18 @@ final Map<int, _Rule> _rules = {
     when: null,
   ),
   ConfigKey.displayFullRefreshEvery: (section: SettingsSectionId.display, editor: null, when: null),
+  // Backlight (LCD): only boards with a backlight return these keys (protocol.md §5).
+  ConfigKey.displayBrightness: (section: SettingsSectionId.display, editor: null, when: null),
+  ConfigKey.displayIdleDimS: (
+    section: SettingsSectionId.display,
+    editor: const DurationEditor(_idleSpans),
+    when: null,
+  ),
+  ConfigKey.displayIdleOffS: (
+    section: SettingsSectionId.display,
+    editor: const DurationEditor(_idleSpans),
+    when: null,
+  ),
   ConfigKey.weatherEnabled: (section: SettingsSectionId.weather, editor: null, when: _showsWeather),
   ConfigKey.weatherCity: (section: SettingsSectionId.weather, editor: null, when: _showsWeather),
   ConfigKey.weatherIntervalMin: (
@@ -175,6 +203,9 @@ const Set<int> _hidden = {
   ConfigKey.uiClockFaceOpts,
 };
 
+/// Idle times offered for the backlight, in seconds; 0 = never.
+const List<int> _idleSpans = [0, 10, 15, 30, 60, 120, 300, 600, 1800];
+
 SettingEditor _genericEditor(ConfigKeySpec spec) {
   if (spec.type == ConfigType.boolean) return const ToggleEditor();
   if (spec.enumName != null) {
@@ -192,6 +223,10 @@ SettingEditor _genericEditor(ConfigKeySpec spec) {
   };
   return NumberEditor(spec.min ?? lo, spec.max ?? hi);
 }
+
+SettingEditor _ruleDefault(ConfigKeySpec spec) => spec.id == ConfigKey.displayBrightness
+    ? PercentEditor(spec.min ?? 0, spec.max ?? 100)
+    : _genericEditor(spec);
 
 /// The faces offered for `ui.clock_face_id`: Classic, the built-in faces the board lists, and the
 /// current value when it is none of those (an installed face; the gallery comes later), so the
@@ -220,7 +255,18 @@ List<SettingsSection> buildSettingsSchema(Capabilities caps, Map<int, Object> va
     final spec = configKeySpecs[key];
     if (spec == null || !values.containsKey(key)) continue;
     if (rule.when != null && !rule.when!(caps)) continue;
-    add(rule.section, spec, rule.editor ?? _genericEditor(spec));
+    if (rule.editor case DurationEditor(:final options)) {
+      final current = values[key];
+      add(
+        rule.section,
+        spec,
+        DurationEditor(
+          current is int && !options.contains(current) ? ([...options, current]..sort()) : options,
+        ),
+      );
+      continue;
+    }
+    add(rule.section, spec, rule.editor ?? _ruleDefault(spec));
   }
   final rest = values.keys.where((k) => !_rules.containsKey(k) && !_hidden.contains(k)).toList()
     ..sort();

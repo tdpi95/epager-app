@@ -79,6 +79,53 @@ void main() {
     expect(keys, contains(ConfigKey.displayOrientation));
   });
 
+  test('LCD backlight: brightness slider and idle times in Display, none in "other"', () {
+    final schema = buildSettingsSchema(caps(variant: Variant.lcd), defaultConfig('lcd'));
+    final sections = keysBySection(schema);
+    expect(sections[SettingsSectionId.display], [
+      ConfigKey.displayOrientation,
+      ConfigKey.displayBrightness,
+      ConfigKey.displayIdleDimS,
+      ConfigKey.displayIdleOffS,
+    ]);
+    expect(sections.keys, isNot(contains(SettingsSectionId.other)));
+    final items = {
+      for (final s in schema)
+        for (final i in s.items) i.key: i.editor,
+    };
+    expect(
+      items[ConfigKey.displayBrightness],
+      isA<PercentEditor>().having((e) => e.min, 'min', 0).having((e) => e.max, 'max', 100),
+    );
+    expect(
+      items[ConfigKey.displayIdleOffS],
+      isA<DurationEditor>().having((e) => e.options, 'options', contains(0)),
+    );
+  });
+
+  test('LCD backlight: an idle time outside the offered ones is offered too', () {
+    final values = {...defaultConfig('lcd'), ConfigKey.displayIdleDimS: 45};
+    final editor = buildSettingsSchema(
+      caps(variant: Variant.lcd),
+      values,
+    ).expand((s) => s.items).firstWhere((i) => i.key == ConfigKey.displayIdleDimS).editor;
+    expect(
+      editor,
+      isA<DurationEditor>().having((e) => e.options, 'options', [
+        0,
+        10,
+        15,
+        30,
+        45,
+        60,
+        120,
+        300,
+        600,
+        1800,
+      ]),
+    );
+  });
+
   test('feature bits gate sections', () {
     final noNotifications = buildSettingsSchema(
       caps(features: Features.climate),

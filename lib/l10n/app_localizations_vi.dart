@@ -316,6 +316,39 @@ class AppLocalizationsVi extends AppLocalizations {
   String get keyFullRefreshEvery => 'Làm mới toàn bộ sau mỗi';
 
   @override
+  String get keyBrightness => 'Độ sáng';
+
+  @override
+  String get keyIdleDim => 'Giảm sáng màn hình sau';
+
+  @override
+  String get keyIdleDimHint => 'Khi không chạm, bấm phím hay có thông báo mới';
+
+  @override
+  String get keyIdleOff => 'Tắt màn hình sau';
+
+  @override
+  String get keyIdleOffHint => 'Chạm vào thiết bị hoặc bấm phím để bật lại';
+
+  @override
+  String get durationNever => 'Không bao giờ';
+
+  @override
+  String secondsShort(int count) {
+    return '$count giây';
+  }
+
+  @override
+  String minutesShort(int count) {
+    return '$count phút';
+  }
+
+  @override
+  String percentValue(int value) {
+    return '$value%';
+  }
+
+  @override
   String get keyWeatherEnabled => 'Hiển thị thời tiết';
 
   @override

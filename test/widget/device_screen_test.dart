@@ -192,6 +192,40 @@ void main() {
     await unmount(tester);
   });
 
+  testWidgets('LCD backlight: named settings; a slider and an idle-time menu write to the board', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(800, 1600); // the whole Display section on screen
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final board = await pumpDevice(tester, board: lcd());
+    await openTab(tester, l.tabSettings);
+    await scrollTo(tester, find.text(l.keyIdleOff));
+    expect(find.text(l.keyBrightness), findsOneWidget);
+    expect(find.text(l.keyIdleDim), findsOneWidget);
+    expect(find.text('display.brightness'), findsNothing);
+    expect(find.text(l.sectionOther), findsNothing);
+
+    await scrollTo(tester, find.byType(Slider));
+    await tester.ensureVisible(find.byType(Slider));
+    await settle(tester);
+    await tester.drag(find.byType(Slider), const Offset(-2000, 0));
+    await settle(tester);
+    expect(board.config[ConfigKey.displayBrightness], 0);
+    expect(find.text(l.off), findsOneWidget);
+
+    await scrollTo(tester, find.text(l.keyIdleOff));
+
+    final idleOff = find.byKey(const ValueKey('setting-${ConfigKey.displayIdleOffS}'));
+    await tester.tap(find.descendant(of: idleOff, matching: find.text(l.minutesShort(1))));
+    await settle(tester);
+    await tester.tap(find.text(l.minutesShort(5)).last);
+    await tester.pump(const Duration(seconds: 1)); // the menu fades out
+    await settle(tester);
+    expect(board.config[ConfigKey.displayIdleOffS], 300);
+    await unmount(tester);
+  });
+
   testWidgets('a board without notification features hides those sections', (tester) async {
     await pumpDevice(tester, board: paper(features: Features.buttons));
     expect(find.byKey(const ValueKey('notification-source')), findsOneWidget);

@@ -669,6 +669,60 @@ abstract class AppLocalizations {
   /// **'Full refresh every'**
   String get keyFullRefreshEvery;
 
+  /// No description provided for @keyBrightness.
+  ///
+  /// In en, this message translates to:
+  /// **'Brightness'**
+  String get keyBrightness;
+
+  /// No description provided for @keyIdleDim.
+  ///
+  /// In en, this message translates to:
+  /// **'Dim screen after'**
+  String get keyIdleDim;
+
+  /// No description provided for @keyIdleDimHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Without a touch, key press or new notification'**
+  String get keyIdleDimHint;
+
+  /// No description provided for @keyIdleOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn screen off after'**
+  String get keyIdleOff;
+
+  /// No description provided for @keyIdleOffHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Touch the board or press a key to wake it'**
+  String get keyIdleOffHint;
+
+  /// No description provided for @durationNever.
+  ///
+  /// In en, this message translates to:
+  /// **'Never'**
+  String get durationNever;
+
+  /// No description provided for @secondsShort.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} s'**
+  String secondsShort(int count);
+
+  /// No description provided for @minutesShort.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} min'**
+  String minutesShort(int count);
+
+  /// No description provided for @percentValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{value}%'**
+  String percentValue(int value);
+
   /// No description provided for @keyWeatherEnabled.
   ///
   /// In en, this message translates to:

@@ -115,7 +115,9 @@ class SettingTile extends StatelessWidget {
 
   final SettingItem item;
   final bool enabled;
-  final ValueChanged<Object> onChanged;
+
+  /// Writes the value; completes when the board has answered.
+  final Future<void> Function(Object value) onChanged;
 
   @override
   Widget build(BuildContext context) {
@@ -184,7 +186,7 @@ class SettingTile extends StatelessWidget {
                 mask: mask,
               ),
             );
-            if (result != null && result != mask) onChanged(result);
+            if (result != null && result != mask) await onChanged(result);
           },
         );
       case NumberEditor(:final min, :final max):
@@ -205,8 +207,31 @@ class SettingTile extends StatelessWidget {
               builder: (_) =>
                   _NumberDialog(title: configKeyLabel(l, item.spec), value: n, min: min, max: max),
             );
-            if (result != null && result != n) onChanged(result);
+            if (result != null && result != n) await onChanged(result);
           },
+        );
+      case PercentEditor(:final min, :final max):
+        return _PercentTile(
+          icon: icon,
+          title: title,
+          value: value as int,
+          min: min,
+          max: max,
+          enabled: enabled,
+          onChanged: onChanged,
+        );
+      case DurationEditor(:final options):
+        return ListTile(
+          leading: icon,
+          title: title,
+          subtitle: hint == null ? null : Text(hint),
+          enabled: enabled,
+          trailing: ChoiceMenu<int>(
+            value: value as int,
+            options: options,
+            label: (s) => _duration(l, s),
+            onChanged: enabled ? onChanged : null,
+          ),
         );
       case TimeOfDayEditor():
         final minutes = value as int;
@@ -226,7 +251,7 @@ class SettingTile extends StatelessWidget {
             final picked = await showTimePicker(context: context, initialTime: time);
             if (picked == null) return;
             final m = picked.hour * 60 + picked.minute;
-            if (m != minutes) onChanged(m);
+            if (m != minutes) await onChanged(m);
           },
         );
       case TextEditor(:final maxLen):
@@ -242,10 +267,77 @@ class SettingTile extends StatelessWidget {
               builder: (_) =>
                   _TextDialog(title: configKeyLabel(l, item.spec), value: value, maxLen: maxLen),
             );
-            if (result != null && result != value) onChanged(result);
+            if (result != null && result != value) await onChanged(result);
           },
         );
     }
+  }
+}
+
+/// Seconds as shown for idle times, short to fit the menu pill: 0 = never, whole minutes in minutes.
+String _duration(AppLocalizations l, int seconds) => seconds == 0
+    ? l.durationNever
+    : seconds % 60 == 0
+    ? l.minutesShort(seconds ~/ 60)
+    : l.secondsShort(seconds);
+
+/// A percentage with a slider; the value is written when the drag ends, not on every step.
+class _PercentTile extends StatefulWidget {
+  const _PercentTile({
+    required this.icon,
+    required this.title,
+    required this.value,
+    required this.min,
+    required this.max,
+    required this.enabled,
+    required this.onChanged,
+  });
+
+  final Widget icon;
+  final Widget title;
+  final int value;
+  final int min;
+  final int max;
+  final bool enabled;
+
+  /// Writes the value; completes when the board has answered.
+  final Future<void> Function(Object value) onChanged;
+
+  @override
+  State<_PercentTile> createState() => _PercentTileState();
+}
+
+class _PercentTileState extends State<_PercentTile> {
+  /// The slider position while dragging and until the board has answered the write.
+  double? _dragging;
+
+  Future<void> _commit(double v) async {
+    if (v.round() != widget.value) await widget.onChanged(v.round());
+    if (mounted) setState(() => _dragging = null);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final shown = (_dragging?.round() ?? widget.value).clamp(widget.min, widget.max);
+    return ListTile(
+      leading: widget.icon,
+      title: widget.title,
+      enabled: widget.enabled,
+      trailing: Text(
+        shown == 0 ? l.off : l.percentValue(shown),
+        style: theme.textTheme.bodyLarge?.copyWith(color: theme.colorScheme.primary),
+      ),
+      subtitle: Slider(
+        padding: const EdgeInsets.fromLTRB(10, 16, 10, 6),
+        value: shown.toDouble(),
+        min: widget.min.toDouble(),
+        max: widget.max.toDouble(),
+        onChanged: widget.enabled ? (v) => setState(() => _dragging = v) : null,
+        onChangeEnd: widget.enabled ? _commit : null,
+      ),
+    );
   }
 }
 

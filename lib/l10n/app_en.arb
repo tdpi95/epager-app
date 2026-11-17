@@ -144,6 +144,36 @@
   "clockFaceClassic": "Classic",
   "keyOrientation": "Rotation",
   "keyFullRefreshEvery": "Full refresh every",
+  "keyBrightness": "Brightness",
+  "keyIdleDim": "Dim screen after",
+  "keyIdleDimHint": "Without a touch, key press or new notification",
+  "keyIdleOff": "Turn screen off after",
+  "keyIdleOffHint": "Touch the board or press a key to wake it",
+  "durationNever": "Never",
+  "secondsShort": "{count} s",
+  "@secondsShort": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "minutesShort": "{count} min",
+  "@minutesShort": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "percentValue": "{value}%",
+  "@percentValue": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
   "keyWeatherEnabled": "Show weather",
   "keyWeatherCity": "Location",
   "keyWeatherCityHint": "Leave empty to locate by the network's IP address",

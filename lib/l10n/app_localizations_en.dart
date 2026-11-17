@@ -317,6 +317,39 @@ class AppLocalizationsEn extends AppLocalizations {
   String get keyFullRefreshEvery => 'Full refresh every';
 
   @override
+  String get keyBrightness => 'Brightness';
+
+  @override
+  String get keyIdleDim => 'Dim screen after';
+
+  @override
+  String get keyIdleDimHint => 'Without a touch, key press or new notification';
+
+  @override
+  String get keyIdleOff => 'Turn screen off after';
+
+  @override
+  String get keyIdleOffHint => 'Touch the board or press a key to wake it';
+
+  @override
+  String get durationNever => 'Never';
+
+  @override
+  String secondsShort(int count) {
+    return '$count s';
+  }
+
+  @override
+  String minutesShort(int count) {
+    return '$count min';
+  }
+
+  @override
+  String percentValue(int value) {
+    return '$value%';
+  }
+
+  @override
   String get keyWeatherEnabled => 'Show weather';
 
   @override
