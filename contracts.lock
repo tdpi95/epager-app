@@ -2,5 +2,5 @@
 # Checked by tools/check_contracts. Change it only with tools/bump_contract, after reviewing the
 # contract change in the firmware repo.
 firmware_repo=tdpi95/epager-firmware
-firmware_commit=9a529a497e058832ecc36384b5b29ac55e3db317
+firmware_commit=1ad5fb056a0f27dd68dbae3a05fa3f80bfaec53b
 contract_version=0.18.0
