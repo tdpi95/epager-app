@@ -1155,6 +1155,12 @@ abstract class AppLocalizations {
   /// **'Could not connect: {error}'**
   String connectError(String error);
 
+  /// No description provided for @connectPairedPhoneDropped.
+  ///
+  /// In en, this message translates to:
+  /// **'The board closed the connection. This phone is already paired with it, so if the board is in pairing mode, close pairing mode on the board. Or forget the board in the phone\'s Bluetooth settings and pair again.'**
+  String get connectPairedPhoneDropped;
+
   /// No description provided for @noBoardsTitle.
   ///
   /// In en, this message translates to:

@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import '../../ble/board_link.dart';
 import '../../l10n/app_localizations.dart';
 import '../../protocol/protocol.dart';
 import '../../ui/widgets.dart';
@@ -202,6 +203,8 @@ class ConnectionBar extends StatelessWidget {
     }
     final error = controller.lastError;
     final text = switch (phase) {
+      ConnectionPhase.failed when error is PairedPhoneDroppedException =>
+        l.connectPairedPhoneDropped,
       ConnectionPhase.failed when error != null => l.connectError('$error'),
       ConnectionPhase.failed => l.phaseFailed,
       _ => l.phaseDisconnected,
@@ -211,7 +214,7 @@ class ConnectionBar extends StatelessWidget {
       text: text,
       background: scheme.errorContainer,
       foreground: scheme.onErrorContainer,
-      maxLines: 3,
+      maxLines: error is PairedPhoneDroppedException ? 6 : 3,
       action: TextButton(onPressed: controller.connect, child: Text(l.reconnect)),
     );
   }

@@ -599,6 +599,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get connectPairedPhoneDropped =>
+      'The board closed the connection. This phone is already paired with it, so if the board is in pairing mode, close pairing mode on the board. Or forget the board in the phone\'s Bluetooth settings and pair again.';
+
+  @override
   String get noBoardsTitle => 'No boards yet';
 
   @override

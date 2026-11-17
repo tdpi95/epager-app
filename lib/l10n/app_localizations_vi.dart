@@ -589,6 +589,10 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
+  String get connectPairedPhoneDropped =>
+      'Thiết bị đã ngắt kết nối. Điện thoại này đã được ghép đôi với thiết bị, nên nếu thiết bị đang ở chế độ ghép đôi, hãy tắt chế độ ghép đôi trên thiết bị. Hoặc xoá thiết bị trong cài đặt Bluetooth của điện thoại rồi ghép đôi lại.';
+
+  @override
   String get noBoardsTitle => 'Chưa có thiết bị nào';
 
   @override

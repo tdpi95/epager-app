@@ -54,10 +54,26 @@ class BleLink implements BoardLink {
       link = BleLink._(deviceId, mtu);
       await link._start();
       return link;
-    } catch (_) {
+    } catch (e) {
       link?._shutdown();
+      // Asked before our own disconnect, so "disconnected" means the board hung up.
+      final pairedPhoneDropped = await _boardDroppedPairedPhone(deviceId);
       await UniversalBle.disconnect(deviceId);
+      if (pairedPhoneDropped) throw PairedPhoneDroppedException(e);
       rethrow;
+    }
+  }
+
+  /// True when the link is gone and the phone is bonded with the board. The firmware drops a bonded
+  /// phone right after encryption while pairing mode is open (seen on Android as status 19).
+  /// isPaired is null where there is no system pairing API (iOS): never true there.
+  static Future<bool> _boardDroppedPairedPhone(String deviceId) async {
+    try {
+      final state = await UniversalBle.getConnectionState(deviceId);
+      if (state != BleConnectionState.disconnected) return false;
+      return await UniversalBle.isPaired(deviceId) ?? false;
+    } catch (_) {
+      return false;
     }
   }
 

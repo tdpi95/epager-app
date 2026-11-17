@@ -21,6 +21,19 @@ class LinkClosedException implements Exception {
   String toString() => 'LinkClosedException: $reason';
 }
 
+/// The board ended the connection while it was being set up, and this phone is already bonded
+/// with it. Usually the board is in pairing mode: it then turns away phones it already knows, so a
+/// new phone can take the only connection.
+class PairedPhoneDroppedException implements Exception {
+  const PairedPhoneDroppedException(this.cause);
+
+  /// The platform error the setup failed with.
+  final Object cause;
+
+  @override
+  String toString() => 'PairedPhoneDroppedException: $cause';
+}
+
 abstract interface class BoardLink {
   /// ATT MTU in effect. Segments are at most `maxSegmentForMtu(mtu)` bytes.
   int get mtu;

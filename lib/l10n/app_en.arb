@@ -281,6 +281,7 @@
       }
     }
   },
+  "connectPairedPhoneDropped": "The board closed the connection. This phone is already paired with it, so if the board is in pairing mode, close pairing mode on the board. Or forget the board in the phone's Bluetooth settings and pair again.",
   "noBoardsTitle": "No boards yet",
   "developer": "Developer",
   "statusAbout": "About this board",

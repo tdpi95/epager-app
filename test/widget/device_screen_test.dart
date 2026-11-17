@@ -365,4 +365,31 @@ void main() {
     expect(find.text(vi.notifAndroidTitle), findsOneWidget);
     await unmount(tester);
   });
+
+  testWidgets('a paired phone the board hangs up on: says to close pairing mode', (tester) async {
+    final controller = BoardController(
+      endpoint: const TcpEndpoint('memory', 1),
+      connector: _DroppingConnector(),
+      reconnectDelays: const [],
+    );
+    await tester.pumpWidget(
+      ProviderScope(
+        child: MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: DeviceScreen(controller: controller, fallbackName: 'board'),
+        ),
+      ),
+    );
+    await settle(tester);
+    expect(find.text(l.connectPairedPhoneDropped), findsOneWidget);
+    expect(find.textContaining('PlatformException'), findsNothing);
+    await unmount(tester);
+  });
+}
+
+class _DroppingConnector implements LinkConnector {
+  @override
+  Future<BoardLink> connect(BoardEndpoint endpoint) =>
+      Future.error(const PairedPhoneDroppedException('PlatformException(deviceDisconnected)'));
 }
