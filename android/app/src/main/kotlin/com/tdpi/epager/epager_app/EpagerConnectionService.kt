@@ -24,7 +24,7 @@ class EpagerConnectionService : Service() {
             ),
         )
         val notification = NotificationCompat.Builder(this, CHANNEL_ID)
-            .setSmallIcon(R.mipmap.ic_launcher)
+            .setSmallIcon(R.drawable.ic_stat_epager)
             .setContentTitle("ePager is connected")
             .setContentText("Forwarding notifications to your board")
             .setOngoing(true)
