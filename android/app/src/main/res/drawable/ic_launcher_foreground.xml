@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- White board body; the screen and the two buttons are cut out so the gradient shows through. -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M36.5,28.5 H71.5 A8,8 0 0 1 79.5,36.5 V71.5 A8,8 0 0 1 71.5,79.5 H36.5 A8,8 0 0 1 28.5,71.5 V36.5 A8,8 0 0 1 36.5,28.5 Z
+            M38.25,33.5 H69.75 A6,6 0 0 1 75.75,39.5 V58 A6,6 0 0 1 69.75,64 H38.25 A6,6 0 0 1 32.25,58 V39.5 A6,6 0 0 1 38.25,33.5 Z
+            M39.75,71.25 A3.5,3.5 0 1 0 46.75,71.25 A3.5,3.5 0 1 0 39.75,71.25 Z
+            M53.5,67.75 H65.5 A3.5,3.5 0 0 1 65.5,74.75 H53.5 A3.5,3.5 0 0 1 53.5,67.75 Z" />
+    <!-- Notification text lines. -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M38.5,46.5 H69 A2,2 0 0 1 69,50.5 H38.5 A2,2 0 0 1 38.5,46.5 Z
+            M38.5,53.25 H58 A2,2 0 0 1 58,57.25 H38.5 A2,2 0 0 1 38.5,53.25 Z" />
+    <!-- Unread dot. -->
+    <path
+        android:fillColor="#FFFFB74D"
+        android:pathData="M67,39 A2.5,2.5 0 1 0 72,39 A2.5,2.5 0 1 0 67,39 Z" />
+</vector>
