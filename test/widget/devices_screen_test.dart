@@ -4,9 +4,11 @@ import 'package:epager_app/app.dart';
 import 'package:epager_app/app_providers.dart';
 import 'package:epager_app/ble/ble_link.dart';
 import 'package:epager_app/ble/board_link.dart';
+import 'package:epager_app/features/demo/demo_board.dart';
 import 'package:epager_app/features/devices/known_boards.dart';
 import 'package:epager_app/features/forwarding/notification_forwarder.dart';
 import 'package:epager_app/l10n/app_localizations.dart';
+import 'package:epager_app/protocol/protocol.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -41,6 +43,7 @@ Future<(FakeScanner, MemoryKnownBoardStore)> pumpApp(
   bool developer = false,
   LinkConnector? connector,
   NotificationForwarder? forwarder,
+  DemoBoards? demo,
 }) async {
   final scanner = FakeScanner();
   final store = MemoryKnownBoardStore(known);
@@ -51,6 +54,7 @@ Future<(FakeScanner, MemoryKnownBoardStore)> pumpApp(
         boardScannerProvider.overrideWithValue(scanner),
         knownBoardsProvider.overrideWithValue(KnownBoards(store)),
         developerFeaturesProvider.overrideWithValue(developer),
+        demoBoardsProvider.overrideWithValue(demo ?? DemoBoards(connectDelay: Duration.zero)),
         notificationPlatformProvider.overrideWithValue(notifications),
         forwardingFilterStoreProvider.overrideWithValue(MemoryForwardingFilterStore()),
         if (connector != null) linkConnectorProvider.overrideWithValue(connector),
@@ -189,5 +193,48 @@ void main() {
 
     await forwarder.sendTestNotification();
     expect(board.notificationPosts, hasLength(1));
+  });
+
+  testWidgets('release builds offer demo boards; one opens with a banner and is not remembered', (
+    tester,
+  ) async {
+    final (_, store) = await pumpApp(tester);
+    final paper = find.byKey(const ValueKey('demo-board-${Variant.paper}'));
+    await tester.scrollUntilVisible(paper, 200);
+    expect(find.text(l.demoSectionTitle), findsOneWidget);
+    expect(find.text(l.demoBoardLcd), findsOneWidget);
+
+    await tester.tap(paper);
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('demo-banner')), findsOneWidget);
+    expect(find.text('ePager Demo Paper'), findsOneWidget);
+    expect(find.text(l.phaseConnected), findsOneWidget);
+    expect(find.byKey(const ValueKey('demo-received')), findsOneWidget);
+
+    await tester.tap(find.byTooltip('Back'));
+    await tester.pumpAndSettle();
+    expect(store.boards, isEmpty);
+    expect(find.text(l.knownBoards), findsNothing);
+  });
+
+  testWidgets('the LCD demo board shows its backlight settings, the Paper one does not have them', (
+    tester,
+  ) async {
+    final demo = DemoBoards(connectDelay: Duration.zero);
+    await pumpApp(tester, demo: demo);
+    final lcd = find.byKey(const ValueKey('demo-board-${Variant.lcd}'));
+    await tester.scrollUntilVisible(lcd, 200);
+    await tester.drag(find.byType(ListView), const Offset(0, -300)); // out from under the button
+    await tester.pumpAndSettle();
+    await tester.tap(lcd);
+    await tester.pumpAndSettle();
+    expect(find.text('ePager Demo LCD'), findsOneWidget);
+
+    await tester.tap(find.text(l.tabSettings));
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(find.text(l.keyBrightness), 200);
+    expect(find.text(l.keyBrightness), findsOneWidget);
+    expect(demo.of(Variant.lcd).config[ConfigKey.displayBrightness], isNotNull);
+    expect(demo.of(Variant.paper).config.containsKey(ConfigKey.displayBrightness), isFalse);
   });
 }

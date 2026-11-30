@@ -7,6 +7,7 @@ import '../../l10n/app_localizations.dart';
 import '../../protocol/protocol.dart';
 import '../../ui/widgets.dart';
 import '../apps/apps_view.dart';
+import '../demo/demo_views.dart';
 import '../settings/settings_view.dart';
 import '../status/status_view.dart';
 import 'board_controller.dart';
@@ -84,6 +85,7 @@ class _DeviceScreenState extends State<DeviceScreen> {
         ),
         body: Column(
           children: [
+            if (_c.endpoint is DemoEndpoint) const DemoBanner(),
             ConnectionBar(controller: _c),
             CompatibilityBanner(compatibility: _c.compatibility),
             Expanded(

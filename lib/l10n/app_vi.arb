@@ -195,5 +195,20 @@
   "forwardingSectionService": "Chuyển tiếp",
   "forwardingSectionApps": "Ứng dụng trên điện thoại",
   "appsSearch": "Tìm ứng dụng",
-  "appsNoMatch": "Không có ứng dụng nào phù hợp."
+  "appsNoMatch": "Không có ứng dụng nào phù hợp.",
+  "demoSectionTitle": "Dùng thử khi chưa có thiết bị",
+  "demoSectionHint": "Thiết bị giả lập ngay trên điện thoại. Hãy khám phá cài đặt, ứng dụng và thông báo trước khi có thiết bị thật.",
+  "demoBoardPaper": "Thiết bị mẫu: Paper",
+  "demoBoardLcd": "Thiết bị mẫu: LCD",
+  "demoBanner": "Thiết bị mẫu: giả lập trên điện thoại này, không có thiết bị thật nào được kết nối. Thay đổi được giữ đến khi đóng ứng dụng.",
+  "demoReceivedTitle": "Thiết bị mẫu đã nhận",
+  "demoShownCount": "Đang hiển thị trên thiết bị: {count}",
+  "demoNothingYetAndroid": "Chưa có gì. Hãy gửi thông báo thử trong Chuyển tiếp thông báo, hoặc chờ một thông báo đến điện thoại.",
+  "demoNothingYetIos": "Trên iPhone, thiết bị thật nhận thông báo trực tiếp từ iOS, nên thiết bị mẫu không nhận được thông báo nào.",
+  "demoShown": "Đã hiển thị",
+  "demoHiddenAppPolicy": "Bị ẩn: ứng dụng bị chặn",
+  "demoHiddenCategory": "Bị ẩn: loại thông báo đang tắt",
+  "demoHiddenPriority": "Bị ẩn: dưới mức ưu tiên tối thiểu",
+  "demoHiddenSilent": "Bị ẩn: thông báo im lặng",
+  "demoHiddenQuietHours": "Bị ẩn: giờ yên lặng"
 }

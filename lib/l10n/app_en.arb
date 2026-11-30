@@ -336,5 +336,27 @@
   "forwardingSectionService": "Forwarding",
   "forwardingSectionApps": "Apps on this phone",
   "appsSearch": "Search apps",
-  "appsNoMatch": "No apps match your search."
+  "appsNoMatch": "No apps match your search.",
+  "demoSectionTitle": "Try without a board",
+  "demoSectionHint": "A board simulated on this phone. Explore settings, apps and notifications before you have one.",
+  "demoBoardPaper": "Demo board: Paper",
+  "demoBoardLcd": "Demo board: LCD",
+  "demoBanner": "Demo board: simulated on this phone, no device is connected. Changes last until the app closes.",
+  "demoReceivedTitle": "Received by the demo board",
+  "demoShownCount": "Shown on the board now: {count}",
+  "@demoShownCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "demoNothingYetAndroid": "Nothing yet. Send a test notification from Notification forwarding, or wait for a notification on this phone.",
+  "demoNothingYetIos": "On iPhone a real board gets notifications from iOS directly, so the demo board receives none.",
+  "demoShown": "Shown",
+  "demoHiddenAppPolicy": "Hidden: app blocked",
+  "demoHiddenCategory": "Hidden: category turned off",
+  "demoHiddenPriority": "Hidden: below the minimum priority",
+  "demoHiddenSilent": "Hidden: silent notification",
+  "demoHiddenQuietHours": "Hidden: quiet hours"
 }

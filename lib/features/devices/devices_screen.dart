@@ -10,6 +10,7 @@ import '../../ble/tcp_link.dart';
 import '../../l10n/app_localizations.dart';
 import '../../ui/labels.dart';
 import '../../ui/widgets.dart';
+import '../demo/demo_views.dart';
 import '../forwarding/forwarding_screen.dart';
 import '../forwarding/notification_forwarder.dart';
 import 'board_controller.dart';
@@ -125,11 +126,13 @@ class _DevicesScreenState extends ConsumerState<DevicesScreen> {
           fallbackName: name,
           nickname: nickname,
           disposeController: false,
-          onConnected: (caps) => ref
-              .read(knownBoardsProvider)
-              .remember(
-                KnownBoard(endpoint: endpoint, name: caps.deviceName, variant: caps.variant),
-              ),
+          onConnected: endpoint is DemoEndpoint
+              ? null // a demo board is never remembered
+              : (caps) => ref
+                    .read(knownBoardsProvider)
+                    .remember(
+                      KnownBoard(endpoint: endpoint, name: caps.deviceName, variant: caps.variant),
+                    ),
         ),
       ),
     );
@@ -327,6 +330,7 @@ class _DevicesScreenState extends ConsumerState<DevicesScreen> {
                     ),
                   ],
                 ),
+              DemoBoardsSection(onOpen: _open),
             ],
           );
         },
@@ -380,6 +384,7 @@ class _DevicesScreenState extends ConsumerState<DevicesScreen> {
     BleEndpoint(:final deviceId) => deviceId,
     TcpEndpoint(:final host, :final port) =>
       port == TcpTransport.defaultPort ? host : '$host:$port',
+    DemoEndpoint() => '', // never listed as known or nearby
   };
 }
 

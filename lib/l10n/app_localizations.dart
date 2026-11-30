@@ -1268,6 +1268,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No apps match your search.'**
   String get appsNoMatch;
+
+  /// No description provided for @demoSectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Try without a board'**
+  String get demoSectionTitle;
+
+  /// No description provided for @demoSectionHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A board simulated on this phone. Explore settings, apps and notifications before you have one.'**
+  String get demoSectionHint;
+
+  /// No description provided for @demoBoardPaper.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo board: Paper'**
+  String get demoBoardPaper;
+
+  /// No description provided for @demoBoardLcd.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo board: LCD'**
+  String get demoBoardLcd;
+
+  /// No description provided for @demoBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo board: simulated on this phone, no device is connected. Changes last until the app closes.'**
+  String get demoBanner;
+
+  /// No description provided for @demoReceivedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Received by the demo board'**
+  String get demoReceivedTitle;
+
+  /// No description provided for @demoShownCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Shown on the board now: {count}'**
+  String demoShownCount(int count);
+
+  /// No description provided for @demoNothingYetAndroid.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing yet. Send a test notification from Notification forwarding, or wait for a notification on this phone.'**
+  String get demoNothingYetAndroid;
+
+  /// No description provided for @demoNothingYetIos.
+  ///
+  /// In en, this message translates to:
+  /// **'On iPhone a real board gets notifications from iOS directly, so the demo board receives none.'**
+  String get demoNothingYetIos;
+
+  /// No description provided for @demoShown.
+  ///
+  /// In en, this message translates to:
+  /// **'Shown'**
+  String get demoShown;
+
+  /// No description provided for @demoHiddenAppPolicy.
+  ///
+  /// In en, this message translates to:
+  /// **'Hidden: app blocked'**
+  String get demoHiddenAppPolicy;
+
+  /// No description provided for @demoHiddenCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Hidden: category turned off'**
+  String get demoHiddenCategory;
+
+  /// No description provided for @demoHiddenPriority.
+  ///
+  /// In en, this message translates to:
+  /// **'Hidden: below the minimum priority'**
+  String get demoHiddenPriority;
+
+  /// No description provided for @demoHiddenSilent.
+  ///
+  /// In en, this message translates to:
+  /// **'Hidden: silent notification'**
+  String get demoHiddenSilent;
+
+  /// No description provided for @demoHiddenQuietHours.
+  ///
+  /// In en, this message translates to:
+  /// **'Hidden: quiet hours'**
+  String get demoHiddenQuietHours;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

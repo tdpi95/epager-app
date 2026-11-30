@@ -231,11 +231,14 @@ class BleScanner implements BoardScanner {
   }
 }
 
-/// Opens BLE links and, in debug builds, TCP links to the fake board.
+/// Opens BLE links, demo boards through [demo], and, in debug builds, TCP links to the fake board.
 class DefaultLinkConnector implements LinkConnector, ReconnectSignalSource {
-  const DefaultLinkConnector({required this.allowTcp});
+  const DefaultLinkConnector({required this.allowTcp, this.demo});
 
   final bool allowTcp;
+
+  /// Opens a link to a simulated board; null = demo boards are not offered.
+  final Future<BoardLink> Function(DemoEndpoint endpoint)? demo;
 
   @override
   Stream<void> get reconnectSignals => UniversalBle.availabilityStream
@@ -247,6 +250,8 @@ class DefaultLinkConnector implements LinkConnector, ReconnectSignalSource {
     BleEndpoint(:final deviceId) => BleLink.connect(deviceId),
     TcpEndpoint(:final host, :final port) when allowTcp => TcpLink.connect(host, port),
     TcpEndpoint() => Future.error(UnsupportedError('TCP links are for debug builds only')),
+    final DemoEndpoint d when demo != null => demo!(d),
+    DemoEndpoint() => Future.error(UnsupportedError('no demo boards in this connector')),
   };
 }
 

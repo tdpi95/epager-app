@@ -664,4 +664,55 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get appsNoMatch => 'No apps match your search.';
+
+  @override
+  String get demoSectionTitle => 'Try without a board';
+
+  @override
+  String get demoSectionHint =>
+      'A board simulated on this phone. Explore settings, apps and notifications before you have one.';
+
+  @override
+  String get demoBoardPaper => 'Demo board: Paper';
+
+  @override
+  String get demoBoardLcd => 'Demo board: LCD';
+
+  @override
+  String get demoBanner =>
+      'Demo board: simulated on this phone, no device is connected. Changes last until the app closes.';
+
+  @override
+  String get demoReceivedTitle => 'Received by the demo board';
+
+  @override
+  String demoShownCount(int count) {
+    return 'Shown on the board now: $count';
+  }
+
+  @override
+  String get demoNothingYetAndroid =>
+      'Nothing yet. Send a test notification from Notification forwarding, or wait for a notification on this phone.';
+
+  @override
+  String get demoNothingYetIos =>
+      'On iPhone a real board gets notifications from iOS directly, so the demo board receives none.';
+
+  @override
+  String get demoShown => 'Shown';
+
+  @override
+  String get demoHiddenAppPolicy => 'Hidden: app blocked';
+
+  @override
+  String get demoHiddenCategory => 'Hidden: category turned off';
+
+  @override
+  String get demoHiddenPriority => 'Hidden: below the minimum priority';
+
+  @override
+  String get demoHiddenSilent => 'Hidden: silent notification';
+
+  @override
+  String get demoHiddenQuietHours => 'Hidden: quiet hours';
 }

@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'ble/ble_link.dart';
 import 'ble/board_link.dart';
 import 'features/apps/app_icons.dart';
+import 'features/demo/demo_board.dart';
 import 'features/devices/known_boards.dart';
 import 'features/forwarding/notification_forwarder.dart';
 import 'features/forwarding/notification_platform.dart';
@@ -15,8 +16,14 @@ final platformFeaturesProvider = Provider<PlatformFeatures>((_) => PlatformFeatu
 /// The fake board over TCP is offered in debug builds only.
 final developerFeaturesProvider = Provider<bool>((_) => kDebugMode);
 
+/// Simulated boards for people without one (and for store review); in every build.
+final demoBoardsProvider = Provider<DemoBoards>((_) => DemoBoards());
+
 final linkConnectorProvider = Provider<LinkConnector>(
-  (ref) => DefaultLinkConnector(allowTcp: ref.watch(developerFeaturesProvider)),
+  (ref) => DefaultLinkConnector(
+    allowTcp: ref.watch(developerFeaturesProvider),
+    demo: ref.watch(demoBoardsProvider).connect,
+  ),
 );
 
 final boardScannerProvider = Provider<BoardScanner>((_) => BleScanner());

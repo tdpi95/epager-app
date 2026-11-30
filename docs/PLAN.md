@@ -154,6 +154,15 @@ Answered 2026-10-12:
   checked by `flutter test`); an unknown id shows as itself. Still not done: face options
   (`ui.clock_face_opts` stays hidden), installing faces, the gallery, `clock_faces.json`.
 
+Answered 2026-11-30 (M10, demo board; the user chose the plan's defaults):
+
+- Q14 Code sharing with the test `MemoryBoard`: the plan's default was a shared core. **Not done**:
+  `DemoBoard` behaves like a board for people (APP_SEEN on a new app, live counts, real filters),
+  which would change what the existing tests see; `MemoryBoard` stays a separate test fixture with
+  its failure knobs. Only the variant default config is computed the same way in both.
+- Q15 Variants: **Paper and LCD** both offered.
+- Q16 A plain-text **"Received by the demo board"** card on the demo board's Status tab.
+- Q17 M10 done before M6 (M4 was closed first with a reduced scope).
 
 ## 9. What cannot be verified without hardware
 

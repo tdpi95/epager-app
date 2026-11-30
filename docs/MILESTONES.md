@@ -14,6 +14,7 @@ Status values: `planned` · `in progress` · `done` · `blocked`. One milestone 
 | M7 | Throughput benchmark + hardware verification notes | planned |  |
 | M8 | iOS | blocked: needs a Mac |  |
 | M9 | Image assets (backgrounds, upload UI, asset list) | planned (deferred from M4 on 2026-11-30) |  |
+| M10 | Demo board (no hardware; Play review) | done, awaiting review (2026-11-30) | [M10.md](milestone-notes/M10.md) |
 
 M1-M7 are **Android only** (iOS deferred, PLAN §1). Their Dart code stays platform-neutral.
 
@@ -92,3 +93,12 @@ Scope cut on 2026-11-30 (user decision): image upload moved to M9; app icons acc
 - **Deliverables:** converters (mono1 with threshold/Floyd-Steinberg, rgb565 when defined, ESPA container) driven by `asset_support`/display; upload UI with preview, size, measured rate/ETA, progress, cancel; asset list/delete, storage info; pickers for the asset-backed config keys (theme, font, background ids, hidden until then).
 - **Acceptance:** golden-byte tests for the converters; integration: upload a background, kill the TCP link mid-way, reconnect, resume from the acked/journaled offset and install; restart on `prefix_crc32` mismatch; `NO_SPACE`/`TOO_LARGE`/`IMAGE_INVALID` shown as clear messages; no ETA shown before a rate has been measured.
 - **Tests:** unit, golden, integration (TCP), widget.
+
+## M10: Demo board
+
+- **Goal:** without a board, a release build can open a simulated one and use every finished feature, and always says it is simulated (store reviewers, people deciding to buy).
+- **Depends on:** M3-M5.
+- **Deliverables:** `DemoEndpoint` and a `DemoBoard` simulator in `lib/features/demo/` (this app's codec and registry; Paper and LCD Capabilities mirroring the contract's vectors, without OTA; config with validation, revisions, conflicts and reset; seen apps with seed entries, policies, eviction and forget removing the icon; asset transfer; notification filters of protocol.md §6.3 with APP_SEEN); "Try without a board" entries on the boards screen in every build; a banner on the demo board's screen; a "Received by the demo board" card; never remembered as a known board; `docs/play-review.md`.
+- **Acceptance:** unit tests through `BoardSession` for both variants (config, apps, transfer, notifications, quiet hours, reconnect); Android forwarding reaches the demo board through the normal pipeline; widget tests: the demo entries appear with developer features off, the banner shows, the board is not remembered, LCD shows backlight settings and Paper does not.
+- **Tests:** unit, widget.
+

@@ -4,11 +4,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app_providers.dart';
+import '../../ble/board_link.dart';
 import '../../l10n/app_localizations.dart';
 import '../../platform_features.dart';
 import '../../protocol/protocol.dart';
 import '../../ui/labels.dart';
 import '../../ui/widgets.dart';
+import '../demo/demo_views.dart';
 import '../devices/board_controller.dart';
 import '../forwarding/forwarding_screen.dart';
 import '../forwarding/notification_platform.dart';
@@ -68,6 +70,11 @@ class StatusView extends ConsumerWidget {
                     ),
                   )
                 : null,
+          ),
+        if (controller.endpoint case DemoEndpoint(:final variant))
+          DemoReceivedCard(
+            board: ref.watch(demoBoardsProvider).of(variant),
+            canForward: platform.canForwardNotifications,
           ),
         if (stats.isNotEmpty) _StatGrid(stats),
         SectionCard(

@@ -68,6 +68,7 @@ sealed class BoardEndpoint {
   static BoardEndpoint? fromJson(Map<String, Object?> json) => switch (json['kind']) {
     'ble' => BleEndpoint(json['id']! as String),
     'tcp' => TcpEndpoint(json['host']! as String, json['port']! as int),
+    'demo' => DemoEndpoint(json['variant']! as int),
     _ => null,
   };
 
@@ -103,6 +104,21 @@ class TcpEndpoint extends BoardEndpoint {
 
   @override
   Map<String, Object> toJson() => {'kind': 'tcp', 'host': host, 'port': port};
+}
+
+/// A simulated board inside the app (lib/features/demo): no radio, no address, never saved as a
+/// known board.
+class DemoEndpoint extends BoardEndpoint {
+  const DemoEndpoint(this.variant);
+
+  /// Registry `variant` value ([Variant.paper] or [Variant.lcd]).
+  final int variant;
+
+  @override
+  String get key => 'demo:$variant';
+
+  @override
+  Map<String, Object> toJson() => {'kind': 'demo', 'variant': variant};
 }
 
 /// Opens links; replaced by fakes in tests.

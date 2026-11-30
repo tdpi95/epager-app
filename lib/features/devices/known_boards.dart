@@ -96,6 +96,7 @@ class KnownBoards extends ChangeNotifier {
 
   /// Adds the board, or updates its advertised name and variant without losing its nickname.
   Future<void> remember(KnownBoard board) async {
+    if (board.endpoint is DemoEndpoint) return; // simulated, gone when the app closes
     final i = _boards.indexWhere((b) => b.endpoint == board.endpoint);
     _boards = [..._boards];
     if (i < 0) {

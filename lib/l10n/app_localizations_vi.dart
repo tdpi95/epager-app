@@ -654,4 +654,55 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get appsNoMatch => 'Không có ứng dụng nào phù hợp.';
+
+  @override
+  String get demoSectionTitle => 'Dùng thử khi chưa có thiết bị';
+
+  @override
+  String get demoSectionHint =>
+      'Thiết bị giả lập ngay trên điện thoại. Hãy khám phá cài đặt, ứng dụng và thông báo trước khi có thiết bị thật.';
+
+  @override
+  String get demoBoardPaper => 'Thiết bị mẫu: Paper';
+
+  @override
+  String get demoBoardLcd => 'Thiết bị mẫu: LCD';
+
+  @override
+  String get demoBanner =>
+      'Thiết bị mẫu: giả lập trên điện thoại này, không có thiết bị thật nào được kết nối. Thay đổi được giữ đến khi đóng ứng dụng.';
+
+  @override
+  String get demoReceivedTitle => 'Thiết bị mẫu đã nhận';
+
+  @override
+  String demoShownCount(int count) {
+    return 'Đang hiển thị trên thiết bị: $count';
+  }
+
+  @override
+  String get demoNothingYetAndroid =>
+      'Chưa có gì. Hãy gửi thông báo thử trong Chuyển tiếp thông báo, hoặc chờ một thông báo đến điện thoại.';
+
+  @override
+  String get demoNothingYetIos =>
+      'Trên iPhone, thiết bị thật nhận thông báo trực tiếp từ iOS, nên thiết bị mẫu không nhận được thông báo nào.';
+
+  @override
+  String get demoShown => 'Đã hiển thị';
+
+  @override
+  String get demoHiddenAppPolicy => 'Bị ẩn: ứng dụng bị chặn';
+
+  @override
+  String get demoHiddenCategory => 'Bị ẩn: loại thông báo đang tắt';
+
+  @override
+  String get demoHiddenPriority => 'Bị ẩn: dưới mức ưu tiên tối thiểu';
+
+  @override
+  String get demoHiddenSilent => 'Bị ẩn: thông báo im lặng';
+
+  @override
+  String get demoHiddenQuietHours => 'Bị ẩn: giờ yên lặng';
 }
