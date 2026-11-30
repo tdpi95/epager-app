@@ -357,29 +357,11 @@ abstract class AppLocalizations {
   /// **'Not connected'**
   String get powerNo;
 
-  /// No description provided for @notifCount.
-  ///
-  /// In en, this message translates to:
-  /// **'Notifications on the board'**
-  String get notifCount;
-
   /// No description provided for @bondedCount.
   ///
   /// In en, this message translates to:
   /// **'Paired phones'**
   String get bondedCount;
-
-  /// No description provided for @pairingMode.
-  ///
-  /// In en, this message translates to:
-  /// **'Pairing mode'**
-  String get pairingMode;
-
-  /// No description provided for @on.
-  ///
-  /// In en, this message translates to:
-  /// **'On'**
-  String get on;
 
   /// No description provided for @off.
   ///

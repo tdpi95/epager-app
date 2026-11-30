@@ -36,16 +36,8 @@ class StatusView extends ConsumerWidget {
           status.externalPower == ExternalPower.yes
               ? _Stat(Icons.power, l.externalPower, l.powerYes)
               : _Stat(Icons.power_off_outlined, l.externalPower, l.powerNo),
-        if (status.notifCount != null)
-          _Stat(Icons.notifications_outlined, l.notifCount, '${status.notifCount}'),
         if (status.bondedCount != null)
           _Stat(Icons.smartphone, l.bondedCount, '${status.bondedCount}'),
-        if (status.pairingMode != null)
-          _Stat(
-            status.pairingMode! ? Icons.bluetooth_searching : Icons.bluetooth,
-            l.pairingMode,
-            status.pairingMode! ? l.on : l.off,
-          ),
         if (caps.has(Features.ota)) _Stat(Icons.system_update, l.otaState, _ota(l, status)),
       ],
     ];

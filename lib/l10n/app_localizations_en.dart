@@ -154,16 +154,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get powerNo => 'Not connected';
 
   @override
-  String get notifCount => 'Notifications on the board';
-
-  @override
   String get bondedCount => 'Paired phones';
-
-  @override
-  String get pairingMode => 'Pairing mode';
-
-  @override
-  String get on => 'On';
 
   @override
   String get off => 'Off';

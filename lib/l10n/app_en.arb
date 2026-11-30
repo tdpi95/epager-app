@@ -79,10 +79,7 @@
   "externalPower": "External power",
   "powerYes": "Connected",
   "powerNo": "Not connected",
-  "notifCount": "Notifications on the board",
   "bondedCount": "Paired phones",
-  "pairingMode": "Pairing mode",
-  "on": "On",
   "off": "Off",
   "otaState": "Firmware update",
   "otaNone": "None pending",
@@ -273,7 +270,13 @@
   "appsSendIcons": "Send app icons",
   "appsSendingIcons": "Sending app icons…",
   "appsIconsFailed": "App icons could not be sent ({reason}).",
-  "@appsIconsFailed": {"placeholders": {"reason": {"type": "String"}}},
+  "@appsIconsFailed": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
   "appIconOnBoard": "Icon on the board",
   "appIconMissing": "No icon on the board yet",
   "appSourceAndroid": "Android",

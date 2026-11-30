@@ -154,16 +154,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get powerNo => 'Không cắm';
 
   @override
-  String get notifCount => 'Thông báo trên thiết bị';
-
-  @override
   String get bondedCount => 'Điện thoại đã ghép đôi';
-
-  @override
-  String get pairingMode => 'Chế độ ghép đôi';
-
-  @override
-  String get on => 'Bật';
 
   @override
   String get off => 'Tắt';
