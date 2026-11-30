@@ -190,7 +190,7 @@ final Map<int, _Rule> _rules = {
 };
 
 /// Keys never shown as generic settings: the time zone is set by TIME_SYNC on every connection;
-/// theme and font and background ids select uploaded assets (pickers with the asset UI, M4; the
+/// theme and font and background ids select uploaded assets (pickers with the asset UI, M9; the
 /// background one only when Capabilities lists `asset_support` for `background`). The clock-face id
 /// has its own editor ([_clockFace]); its option bytes (a `bytes` value no generic editor can edit)
 /// wait for the face options editor.

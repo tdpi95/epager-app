@@ -1,6 +1,6 @@
 # ePager app: plan
 
-Status: **approved 2026-10-12**; M1-M3 and M5 done, M4 deferred (see docs/MILESTONES.md). Built against firmware `f70f22ab7ebb8f8454637a3f73d42607e1571fe7` (no tags yet), CONTRACT_VERSION **0.13.0**.
+Status: **approved 2026-10-12**; M1-M5 done (M4 cut to app icons on 2026-11-30, image upload moved to M9; see docs/MILESTONES.md). Built against the firmware commit and CONTRACT_VERSION pinned in `contracts.lock`.
 
 ## 1. Scope
 
@@ -153,6 +153,7 @@ Answered 2026-10-12:
   (`tools/codegen/gen_builtin_faces.dart` → `lib/features/clock_faces/builtin_faces.g.dart`, drift
   checked by `flutter test`); an unknown id shows as itself. Still not done: face options
   (`ui.clock_face_opts` stays hidden), installing faces, the gallery, `clock_faces.json`.
+
 
 ## 9. What cannot be verified without hardware
 

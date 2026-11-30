@@ -8,11 +8,12 @@ Status values: `planned` · `in progress` · `done` · `blocked`. One milestone 
 | M1 | Repo setup, contracts.lock, check_contracts, CI | done (CI not run yet: no remote) | [M1.md](milestone-notes/M1.md) |
 | M2 | Dart protocol layer + all contract vectors | done | [M2.md](milestone-notes/M2.md) |
 | M3 | Fake-board integration, settings UI, config, seen apps | done, awaiting review (BLE not run on hardware) | [M3.md](milestone-notes/M3.md) |
-| M4 | Asset conversion and upload (resume, progress) | in progress: transfer engine and app-icon upload done (2026-10-17); backgrounds, upload UI, asset list/delete, ETA still planned | [M4.md](milestone-notes/M4.md) |
+| M4 | Transfer engine and app-icon upload | done (2026-11-30: scope cut to app icons, accepted by the user; image upload moved to M9) | [M4.md](milestone-notes/M4.md) |
 | M5 | Android forwarding, onboarding, foreground service, reconnect | done, awaiting review (core BLE path exercised on Android 16) | [M5.md](milestone-notes/M5.md), including the Android launcher icon follow-up |
 | M6 | OTA over BLE | planned |  |
 | M7 | Throughput benchmark + hardware verification notes | planned |  |
 | M8 | iOS | blocked: needs a Mac |  |
+| M9 | Image assets (backgrounds, upload UI, asset list) | planned (deferred from M4 on 2026-11-30) |  |
 
 M1-M7 are **Android only** (iOS deferred, PLAN §1). Their Dart code stays platform-neutral.
 
@@ -42,13 +43,15 @@ M1-M7 are **Android only** (iOS deferred, PLAN §1). Their Dart code stays platf
 - **Acceptance:** integration tests pass against the fake board: config round trip incl. revision conflict, unknown-key handling, apps policy change emits `CONFIG_CHANGED`, time sync updates `time.tz_offset_min`; widget tests show/hide sections for Paper, synthetic LCD, older minor, different major ("update firmware/app" banner, writes disabled); BLE path compiles and is exercised manually against `fake_board --ble` if a phone is available (else listed as not verified).
 - **Tests:** integration (TCP), widget, unit for the settings schema builder.
 
-## M4: Assets
+## M4: Transfer engine and app icons
 
-- **Goal:** convert and upload images and app icons with progress and resume.
+Scope cut on 2026-11-30 (user decision): image upload moved to M9; app icons accepted as they are.
+
+- **Goal:** upload app icons with progress and resume.
 - **Depends on:** M3.
-- **Deliverables:** converters (mono1 with threshold/Floyd-Steinberg, rgb565 when defined, ESPA container) driven by `asset_support`/display; transfer engine (window, chunk size from `max_chunk` and link MTU, resume with `prefix_crc32` check and restart, abort, retry after disconnect); upload UI with preview, size, measured rate/ETA, progress, cancel; asset list/delete, storage info; app-icon upload (Android small icon via Kotlin → Dart) on `APP_SEEN` and reconciliation.
-- **Acceptance:** golden-byte tests for converters (including the `app_icons.json` icons); integration: upload a background, kill the TCP link mid-way, reconnect, resume from the acked/journaled offset and install; restart on `prefix_crc32` mismatch; `NO_SPACE`/`TOO_LARGE`/`IMAGE_INVALID` shown as clear messages; no ETA shown before a rate has been measured.
-- **Tests:** unit, golden, integration (TCP).
+- **Deliverables:** transfer engine (window, chunk size from `max_chunk` and link MTU, resume with `prefix_crc32` check and restart, abort, retry after disconnect); app-icon rendering for the board's `app_icon` format (`mono1`, `rgb565a8`); app-icon upload (Android small icon / launcher icon via Kotlin → Dart) on `APP_SEEN` and reconciliation with `ASSET_LIST`.
+- **Acceptance:** `app_icons.json` and `rgb565a8_icons` vectors pass; integration: icon upload in the board's format, `IMAGE_INVALID` leaves the session usable, forget removes the icon; unit: window limit, lost chunk, resume with matching and mismatching prefix CRC, refusals at each step.
+- **Tests:** unit, contract vectors, integration (TCP).
 
 ## M5: Android forwarding and onboarding
 
@@ -81,3 +84,11 @@ M1-M7 are **Android only** (iOS deferred, PLAN §1). Their Dart code stays platf
 - **Deliverables:** `flutter create --platforms=ios .`; Info.plist (`NSBluetoothAlwaysUsageDescription`), bundle ID; iOS onboarding (Bluetooth permission, pairing with the board's passkey, the verified steps to enable notification sharing); fixes for iOS BLE differences (OS-managed MTU, OS-driven pairing); CI job on a macOS runner (if wanted); hardware tests H1-H3, H6-H7 on an iPhone.
 - **Acceptance:** builds and runs on an iPhone; settings, apps, assets, OTA and benchmark work against the fake board (`--ble`) and the real board; no screen offers notification forwarding; ANCS steps in the app match what was observed on the device.
 - **Tests:** existing suites on macOS; widget tests for iOS onboarding; hardware results in the notes.
+
+## M9: Image assets (deferred from M4)
+
+- **Goal:** convert and upload backgrounds and other images, with progress, resume and a measured ETA.
+- **Depends on:** M4 (transfer engine); M7 for measured-rate ETA defaults (until then, ETA only after a rate has been measured in the same upload).
+- **Deliverables:** converters (mono1 with threshold/Floyd-Steinberg, rgb565 when defined, ESPA container) driven by `asset_support`/display; upload UI with preview, size, measured rate/ETA, progress, cancel; asset list/delete, storage info; pickers for the asset-backed config keys (theme, font, background ids, hidden until then).
+- **Acceptance:** golden-byte tests for the converters; integration: upload a background, kill the TCP link mid-way, reconnect, resume from the acked/journaled offset and install; restart on `prefix_crc32` mismatch; `NO_SPACE`/`TOO_LARGE`/`IMAGE_INVALID` shown as clear messages; no ETA shown before a rate has been measured.
+- **Tests:** unit, golden, integration (TCP), widget.
