@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- ePager launcher icon, from android/app/src/main/res/drawable/ic_launcher_{background,foreground}.xml.
+     viewBox is the 72x72 visible area of the 108x108 adaptive-icon canvas (what launchers show). -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="18 18 72 72" width="1024" height="1024">
+  <defs>
+    <linearGradient id="bg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="108" y2="108">
+      <stop offset="0" stop-color="#3F51D8"/>
+      <stop offset="0.55" stop-color="#8E44C9"/>
+      <stop offset="1" stop-color="#E0577F"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="108" height="108" fill="url(#bg)"/>
+  <path fill="#FFFFFF" fill-rule="evenodd" d="M36.5,28.5 H71.5 A8,8 0 0 1 79.5,36.5 V71.5 A8,8 0 0 1 71.5,79.5 H36.5 A8,8 0 0 1 28.5,71.5 V36.5 A8,8 0 0 1 36.5,28.5 Z
+    M38.25,33.5 H69.75 A6,6 0 0 1 75.75,39.5 V58 A6,6 0 0 1 69.75,64 H38.25 A6,6 0 0 1 32.25,58 V39.5 A6,6 0 0 1 38.25,33.5 Z
+    M39.75,71.25 A3.5,3.5 0 1 0 46.75,71.25 A3.5,3.5 0 1 0 39.75,71.25 Z
+    M53.5,67.75 H65.5 A3.5,3.5 0 0 1 65.5,74.75 H53.5 A3.5,3.5 0 0 1 53.5,67.75 Z"/>
+  <path fill="#FFFFFF" d="M38.5,46.5 H69 A2,2 0 0 1 69,50.5 H38.5 A2,2 0 0 1 38.5,46.5 Z
+    M38.5,53.25 H58 A2,2 0 0 1 58,57.25 H38.5 A2,2 0 0 1 38.5,53.25 Z"/>
+  <path fill="#FFB74D" d="M67,39 A2.5,2.5 0 1 0 72,39 A2.5,2.5 0 1 0 67,39 Z"/>
+</svg>
