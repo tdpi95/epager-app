@@ -183,3 +183,52 @@ Changes the firmware made on its own (not requested here) that need app work. Sa
   (`boardNamePrefix` in `lib/ble/ble_link.dart`). Display strings, Android labels and docs say ePager.
 - **Verification:** all `app+board` vectors pass against the pinned commit; `messages.json` carries the
   new `device_name` values.
+
+### N-7: Contract 0.19.0, saved networks and paired phones (sent, 2026-12-03)
+- **What changed (additive, firmware milestone M9, `contracts/CHANGELOG.md` 0.19.0, notes
+  `docs/milestone-notes/M9.md`):** the phone can read the board's saved Wi-Fi network names and list, name
+  and forget the paired phones. The board's Paired phones page shows the name a phone gave instead of
+  "Phone N". An 0.18.0 app keeps working; a board older than 0.19.0 answers the new requests with
+  `ERROR UNKNOWN_MESSAGE`. Firmware branch `m9-paired-phones`, not on `main` yet: pin only after the merge.
+- **New in the contract (all on Config):**
+  - `WIFI_LIST` (21) / `WIFI_LIST_RSP` (149): `ssid` repeated, the saved names, **most recently used first**
+    (at most three), so the last one is the network a fourth `WIFI_SET` would replace. `UNSUPPORTED`
+    without the `wifi` feature. The list already reflects every `WIFI_SET` the board answered `OK`.
+    Passwords are never returned.
+  - Feature bit `bonds` (14). Offer the phone screens only when it is set.
+  - `BONDS_LIST` (22) / `BONDS_LIST_RSP` (150): `bond` repeated, struct `bond_entry` {`id` u32,
+    `name` str 1-32 (absent = none set), `this_phone` bool (sent only when true)}. Order is board-defined.
+    The `id` is non-zero and stable while the bond exists (also across reboots); it is **not** the phone's
+    Bluetooth address and differs from board to board: do not show it as one.
+  - `BOND_FORGET` (23) {`id`} / `BOND_FORGET_RSP` (151): `OK`, or `NOT_FOUND` for an unknown id. Forgetting
+    the last bond opens pairing mode. When `id` is this phone's own bond the board sends `OK` first, then
+    ends the link.
+  - `BOND_SET_NAME` (27) {`name`, 0-32 bytes UTF-8, empty = remove} / `BOND_SET_NAME_RSP` (155): names the
+    bond of the phone that sends it. Sending the name the board already has writes nothing, so sending it
+    on every connection is fine. 33 bytes is `TOO_LARGE`.
+  - Any of the three bond requests may answer `BUSY` (the board cannot read its bonds at that moment):
+    try again later.
+- **App work suggested:**
+  - Requests in `lib/session/board_requests.dart`: `wifiList()`, `bondsList()`, `bondForget(id)`,
+    `bondSetName(name)` (`wifiSave` / `wifiForget` exist already).
+  - **Wi-Fi networks screen** (the one N-1 and N-2 deferred), when the `wifi` feature is set: the list from
+    `WIFI_LIST`; add a network (SSID + password: empty = open, else 8-63 bytes); forget one or all; show
+    `DEVICE_STATUS.wifi_ssid` / `wifi_state` for the join result (`auth_failed` = wrong password,
+    `not_found` = out of range). With three saved, say that saving another replaces the last one listed.
+  - **Paired phones screen**, when the `bonds` feature is set: the list from `BONDS_LIST`, this phone
+    marked, others by name or "Phone N"; forget another phone after a confirmation. Forgetting this
+    phone: confirm, expect the link to drop right after `OK`, then tell the user to remove the board in
+    Android's Bluetooth settings too (the phone otherwise keeps reconnecting with keys the board no longer
+    has), and stop auto-reconnect for that board.
+  - **On every connection** (after Capabilities, when `bonds` is set): `BOND_SET_NAME` with the phone's
+    device name (Android `Settings.Global.DEVICE_NAME`, falling back to the Bluetooth name or the model),
+    cut to 32 UTF-8 bytes on a character boundary. Treat the name as personal data: do not log it.
+  - Demo board and `test/support/memory_board.dart`: support the four requests. English and Vietnamese
+    strings.
+  - iPhones: until the iOS app exists they show as "Phone N"; the iOS app should send `BOND_SET_NAME` too.
+- **Firmware fake board (for development):** it starts with one bond, the TCP client's (`this_phone`);
+  console `bonded N` adds or removes simulated phones, `bonds` lists ids and names; `BOND_FORGET` of the
+  client's bond closes the TCP connection after the response.
+- **Bump:** `tools/bump_contract` to 0.19.0 once the firmware branch is merged. The Dart codec must pass
+  the new `messages.json` cases (the four requests and responses, `BOND_SET_NAME` with 33 bytes or invalid
+  UTF-8, `BOND_FORGET` without or with a short `id`); `wifi.json` and the new `bonds.json` are board-scope.
