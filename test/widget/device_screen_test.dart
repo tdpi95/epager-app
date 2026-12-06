@@ -106,6 +106,33 @@ MemoryBoard lcd() => MemoryBoard(
 );
 
 void main() {
+  testWidgets('a long Wi-Fi name does not stretch the Status tile row', (tester) async {
+    await tester.binding.setSurfaceSize(const Size(360, 760));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    final board = await pumpDevice(tester, board: paper(features: Features.wifi | Features.bonds));
+    final wifi = find.widgetWithText(Card, l.wifiNetworks);
+    final phones = find.widgetWithText(Card, l.bondedCount);
+    await tester.scrollUntilVisible(wifi, 100);
+    final height = tester.getSize(wifi).height;
+    const ssid = 'NPHome_2G';
+    board.emit(
+      BoardChar.status,
+      Message(
+        MsgType.deviceStatus,
+        fields: {'wifi_ssid': ssid, 'wifi_state': WifiState.connected, 'bonded_count': 2},
+      ),
+    );
+    await settle(tester);
+    expect(tester.getSize(wifi).height, height);
+    expect(tester.getSize(phones).height, height);
+    expect(tester.widget<Text>(find.text(ssid)).overflow, TextOverflow.ellipsis);
+
+    await tester.ensureVisible(wifi);
+    await tester.tap(wifi);
+    await tester.pumpAndSettle();
+    expect(tester.widget<Text>(find.text(ssid)).maxLines, isNull);
+  });
+
   testWidgets('Wi-Fi screen validates UTF-8 input, shows result and refreshes saved networks', (
     tester,
   ) async {

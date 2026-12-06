@@ -44,6 +44,7 @@ class StatusView extends ConsumerWidget {
           Icons.wifi,
           l.wifiNetworks,
           status?.wifiSsid ?? wifiStatusLabel(l, status?.wifiState),
+          singleLineValue: true,
           onTap: canWrite
               ? () => Navigator.of(context).push(
                   MaterialPageRoute<void>(
@@ -389,11 +390,12 @@ class _BatteryRing extends StatelessWidget {
 }
 
 class _Stat {
-  const _Stat(this.icon, this.label, this.value, {this.onTap});
+  const _Stat(this.icon, this.label, this.value, {this.singleLineValue = false, this.onTap});
 
   final IconData icon;
   final String label;
   final String value;
+  final bool singleLineValue;
   final VoidCallback? onTap;
 }
 
@@ -448,7 +450,12 @@ class _StatTile extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Text(stat.value, style: theme.textTheme.titleMedium),
+                Text(
+                  stat.value,
+                  style: theme.textTheme.titleMedium,
+                  maxLines: stat.singleLineValue ? 1 : null,
+                  overflow: stat.singleLineValue ? TextOverflow.ellipsis : null,
+                ),
                 Text(
                   stat.label,
                   style: theme.textTheme.bodySmall?.copyWith(
