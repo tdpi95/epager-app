@@ -37,7 +37,34 @@ class StatusView extends ConsumerWidget {
     final manageWifi = canConfigure && caps.hasWifiList;
     final manageBonds = canConfigure && caps.has(Features.bonds);
     final bondedCount = status?.bondedCount;
+    final canWrite = controller.canWrite;
     final stats = [
+      if (manageWifi)
+        _Stat(
+          Icons.wifi,
+          l.wifiNetworks,
+          status?.wifiSsid ?? wifiStatusLabel(l, status?.wifiState),
+          onTap: canWrite
+              ? () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => WifiNetworksScreen(controller: controller),
+                  ),
+                )
+              : null,
+        ),
+      if (manageBonds)
+        _Stat(
+          Icons.smartphone,
+          l.bondedCount,
+          bondedCount?.toString() ?? '–',
+          onTap: canWrite
+              ? () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => PairedPhonesScreen(controller: controller),
+                  ),
+                )
+              : null,
+        ),
       if (status != null) ...[
         if (status.externalPower != ExternalPower.unknown)
           status.externalPower == ExternalPower.yes
@@ -57,48 +84,6 @@ class StatusView extends ConsumerWidget {
           charging: status?.externalPower == ExternalPower.yes,
           displayKind: _displayKind(l, caps.display),
         ),
-        if (manageWifi || manageBonds)
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
-            child: Card(
-              child: Column(
-                children: [
-                  if (manageWifi)
-                    ListTile(
-                      leading: const Icon(Icons.wifi),
-                      title: Text(l.wifiNetworks),
-                      trailing: const Icon(Icons.chevron_right),
-                      onTap: controller.canWrite
-                          ? () => Navigator.of(context).push(
-                              MaterialPageRoute<void>(
-                                builder: (_) => WifiNetworksScreen(controller: controller),
-                              ),
-                            )
-                          : null,
-                    ),
-                  if (manageBonds)
-                    ListTile(
-                      leading: const Icon(Icons.smartphone),
-                      title: Text(l.bondedCount),
-                      trailing: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          if (bondedCount != null) Text('$bondedCount'),
-                          const Icon(Icons.chevron_right),
-                        ],
-                      ),
-                      onTap: controller.canWrite
-                          ? () => Navigator.of(context).push(
-                              MaterialPageRoute<void>(
-                                builder: (_) => PairedPhonesScreen(controller: controller),
-                              ),
-                            )
-                          : null,
-                    ),
-                ],
-              ),
-            ),
-          ),
         if (canConfigure)
           NotificationSourceCard(
             capabilities: caps,
@@ -404,14 +389,15 @@ class _BatteryRing extends StatelessWidget {
 }
 
 class _Stat {
-  const _Stat(this.icon, this.label, this.value);
+  const _Stat(this.icon, this.label, this.value, {this.onTap});
 
   final IconData icon;
   final String label;
   final String value;
+  final VoidCallback? onTap;
 }
 
-/// Live readings as tiles, two per row.
+/// Board status and management tiles, two per row.
 class _StatGrid extends StatelessWidget {
   const _StatGrid(this.stats);
 
@@ -451,31 +437,39 @@ class _StatTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(14),
-        child: Row(
-          children: [
-            IconBadge(stat.icon, size: 36),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Text(stat.value, style: theme.textTheme.titleMedium),
-                  Text(
-                    stat.label,
-                    style: theme.textTheme.bodySmall?.copyWith(
-                      color: theme.colorScheme.onSurfaceVariant,
-                    ),
+    final content = Padding(
+      padding: const EdgeInsets.all(14),
+      child: Row(
+        children: [
+          IconBadge(stat.icon, size: 36),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text(stat.value, style: theme.textTheme.titleMedium),
+                Text(
+                  stat.label,
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
                   ),
-                ],
-              ),
+                ),
+              ],
             ),
-          ],
-        ),
+          ),
+          if (stat.onTap != null) const Icon(Icons.chevron_right, size: 16),
+        ],
       ),
+    );
+    return Card(
+      clipBehavior: Clip.antiAlias,
+      child: stat.onTap == null
+          ? content
+          : Semantics(
+              button: true,
+              child: InkWell(onTap: stat.onTap, child: content),
+            ),
     );
   }
 }

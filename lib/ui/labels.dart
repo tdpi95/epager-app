@@ -6,6 +6,17 @@ import '../features/clock_faces/builtin_faces.g.dart';
 import '../l10n/app_localizations.dart';
 import '../protocol/protocol.dart';
 
+String wifiStatusLabel(AppLocalizations l, int? state) => switch (state) {
+  WifiState.unconfigured => l.wifiUnconfigured,
+  WifiState.idle => l.wifiIdle,
+  WifiState.connecting => l.wifiConnecting,
+  WifiState.connected => l.wifiConnected,
+  WifiState.authFailed => l.wifiAuthFailed,
+  WifiState.notFound => l.wifiNotFound,
+  WifiState.noInternet => l.wifiNoInternet,
+  _ => l.wifiStatusUnavailable,
+};
+
 String configKeyLabel(AppLocalizations l, ConfigKeySpec spec) => switch (spec.id) {
   ConfigKey.notifDefaultAppPolicy => l.keyDefaultAppPolicy,
   ConfigKey.notifCategoryMask => l.keyCategoryMask,

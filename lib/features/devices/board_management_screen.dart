@@ -7,6 +7,7 @@ import '../../l10n/app_localizations.dart';
 import '../../protocol/protocol.dart';
 import '../../session/board_requests.dart';
 import '../../session/board_session.dart';
+import '../../ui/labels.dart';
 import '../demo/demo_views.dart';
 import 'board_controller.dart';
 
@@ -81,16 +82,7 @@ class _WifiStatus extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final state = switch (status?.wifiState) {
-      WifiState.unconfigured => l.wifiUnconfigured,
-      WifiState.idle => l.wifiIdle,
-      WifiState.connecting => l.wifiConnecting,
-      WifiState.connected => l.wifiConnected,
-      WifiState.authFailed => l.wifiAuthFailed,
-      WifiState.notFound => l.wifiNotFound,
-      WifiState.noInternet => l.wifiNoInternet,
-      _ => l.wifiStatusUnavailable,
-    };
+    final state = wifiStatusLabel(l, status?.wifiState);
     final ssid = status?.wifiSsid;
     return ListTile(
       leading: const Icon(Icons.wifi),
