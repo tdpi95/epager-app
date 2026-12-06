@@ -1358,6 +1358,198 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Hidden: quiet hours'**
   String get demoHiddenQuietHours;
+
+  /// No description provided for @wifiNetworks.
+  ///
+  /// In en, this message translates to:
+  /// **'Wi-Fi networks'**
+  String get wifiNetworks;
+
+  /// No description provided for @wifiEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No saved networks.'**
+  String get wifiEmpty;
+
+  /// No description provided for @wifiForgetOne.
+  ///
+  /// In en, this message translates to:
+  /// **'Forget “{ssid}”?'**
+  String wifiForgetOne(String ssid);
+
+  /// No description provided for @wifiReplacement.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving a new network will replace “{ssid}”.'**
+  String wifiReplacement(String ssid);
+
+  /// No description provided for @wifiAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Wi-Fi network'**
+  String get wifiAdd;
+
+  /// No description provided for @wifiForgetAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Forget all networks'**
+  String get wifiForgetAll;
+
+  /// No description provided for @wifiForgetAllConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Forget all Wi-Fi networks saved on this board?'**
+  String get wifiForgetAllConfirm;
+
+  /// No description provided for @wifiUnconfigured.
+  ///
+  /// In en, this message translates to:
+  /// **'Wi-Fi is not configured'**
+  String get wifiUnconfigured;
+
+  /// No description provided for @wifiIdle.
+  ///
+  /// In en, this message translates to:
+  /// **'Wi-Fi is idle'**
+  String get wifiIdle;
+
+  /// No description provided for @wifiConnecting.
+  ///
+  /// In en, this message translates to:
+  /// **'Connecting to Wi-Fi…'**
+  String get wifiConnecting;
+
+  /// No description provided for @wifiConnected.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected to Wi-Fi'**
+  String get wifiConnected;
+
+  /// No description provided for @wifiAuthFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Incorrect Wi-Fi password'**
+  String get wifiAuthFailed;
+
+  /// No description provided for @wifiNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Wi-Fi network out of range'**
+  String get wifiNotFound;
+
+  /// No description provided for @wifiNoInternet.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected to Wi-Fi without internet'**
+  String get wifiNoInternet;
+
+  /// No description provided for @wifiStatusUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Wi-Fi status unavailable'**
+  String get wifiStatusUnavailable;
+
+  /// No description provided for @wifiNetworkName.
+  ///
+  /// In en, this message translates to:
+  /// **'Network name (SSID)'**
+  String get wifiNetworkName;
+
+  /// No description provided for @wifiPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get wifiPassword;
+
+  /// No description provided for @wifiPasswordHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave blank for an open network'**
+  String get wifiPasswordHint;
+
+  /// No description provided for @wifiInvalidSsid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a network name of 1–{max} bytes.'**
+  String wifiInvalidSsid(int max);
+
+  /// No description provided for @wifiInvalidPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Use 8–{max} bytes or leave the password blank.'**
+  String wifiInvalidPassword(int max);
+
+  /// No description provided for @bondsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No paired phones.'**
+  String get bondsEmpty;
+
+  /// No description provided for @bondPhoneNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone {number}'**
+  String bondPhoneNumber(int number);
+
+  /// No description provided for @bondThisPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'This phone'**
+  String get bondThisPhone;
+
+  /// No description provided for @bondForgetThis.
+  ///
+  /// In en, this message translates to:
+  /// **'Forget this phone and disconnect?'**
+  String get bondForgetThis;
+
+  /// No description provided for @bondForgetOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Forget “{name}” from this board?'**
+  String bondForgetOther(String name);
+
+  /// No description provided for @bondRemoveInSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'This phone was forgotten. Open Android Bluetooth settings and forget the board there before pairing again.'**
+  String get bondRemoveInSettings;
+
+  /// No description provided for @bondThisForgotten.
+  ///
+  /// In en, this message translates to:
+  /// **'This phone was forgotten and the board disconnected.'**
+  String get bondThisForgotten;
+
+  /// No description provided for @boardManagementBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'The board is busy. Try again in a moment.'**
+  String get boardManagementBusy;
+
+  /// No description provided for @boardManagementUnsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'This feature is unavailable on this board.'**
+  String get boardManagementUnsupported;
+
+  /// No description provided for @boardManagementFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not complete the request. Check the board connection and try again.'**
+  String get boardManagementFailed;
+
+  /// No description provided for @boardManagementNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This phone is no longer paired. Refresh to see the current list.'**
+  String get boardManagementNotFound;
+
+  /// No description provided for @boardManagementRefresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh'**
+  String get boardManagementRefresh;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

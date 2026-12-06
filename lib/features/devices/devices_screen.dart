@@ -111,6 +111,9 @@ class _DevicesScreenState extends ConsumerState<DevicesScreen> {
   Future<void> _open(BoardEndpoint endpoint, String name, {String? nickname}) async {
     await _stopScan();
     if (!mounted) return;
+    if (_controllers[endpoint.key]?.selfForgotten ?? false) {
+      _controllers.remove(endpoint.key)?.dispose();
+    }
     for (final entry in _controllers.entries.toList()) {
       if (entry.key != endpoint.key) {
         entry.value.dispose();
@@ -145,6 +148,10 @@ class _DevicesScreenState extends ConsumerState<DevicesScreen> {
       connector: ref.read(linkConnectorProvider),
       iconUploader: ref.read(appIconUploaderProvider),
       onSessionChanged: _forwarder?.attachSession,
+      phoneDeviceName: ref.read(platformFeaturesProvider).phoneDeviceName,
+      onSelfForgotten: endpoint is DemoEndpoint
+          ? null
+          : () => ref.read(knownBoardsProvider).forget(endpoint),
     ),
   );
 

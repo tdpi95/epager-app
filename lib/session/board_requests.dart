@@ -58,6 +58,17 @@ class AssetEntry {
   final String? version;
 }
 
+class BondEntry {
+  BondEntry.fromFields(Map<String, Object> fields)
+    : id = fields['id']! as int,
+      name = fields['name'] as String?,
+      thisPhone = fields['this_phone'] as bool? ?? false;
+
+  final int id;
+  final String? name;
+  final bool thisPhone;
+}
+
 class StorageInfo {
   const StorageInfo({required this.total, required this.free, required this.assetCount});
 
@@ -175,6 +186,22 @@ extension BoardRequests on BoardSession {
   /// Removes a saved Wi-Fi profile, or every profile when [ssid] is omitted.
   Future<void> wifiForget([String? ssid]) =>
       requestOk(MsgType.wifiSet, {'forget': true, 'ssid': ?ssid}).then((_) {});
+
+  /// Saved SSIDs in most-recently-used order.
+  Future<List<String>> wifiList() async {
+    final rsp = await requestOk(MsgType.wifiList);
+    return (rsp.fields['ssid'] as List? ?? const []).cast<String>();
+  }
+
+  Future<List<BondEntry>> bondsList() async {
+    final rsp = await requestOk(MsgType.bondsList);
+    return _structs(rsp.fields['bond']).map(BondEntry.fromFields).toList();
+  }
+
+  Future<void> bondForget(int id) => requestOk(MsgType.bondForget, {'id': id}).then((_) {});
+
+  Future<void> bondSetName(String name) =>
+      requestOk(MsgType.bondSetName, {'name': name}).then((_) {});
 
   /// Every seen app, following the paging rule of protocol.md §5.
   Future<List<AppEntry>> appsList() async {

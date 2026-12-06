@@ -47,21 +47,21 @@ contracts.lock   pinned firmware commit + CONTRACT_VERSION
   `~/.bashrc`); Android SDK `~/Android/Sdk` with cmdline-tools; `flutter doctor` Android toolchain OK.
   Two `adb` binaries exist (`/usr/bin` and the SDK's); use the SDK one. Non-interactive shells
   (agents) do not read `~/.bashrc`: prefix commands with `export PATH="$HOME/development/flutter/bin:$PATH";`.
-- Contract pin check [VERIFIED M1]: `tools/check_contracts` (exit 1 = mismatch, 2 = bad lock)
-- Bump the pin after review [VERIFIED M1]: `tools/bump_contract [--yes] [firmware-ref]` (default ref HEAD)
-- All tests [VERIFIED M3]: `flutter test` (unit, widget, the tools' tests (need git + sh), every
+- Contract pin check [VERIFIED M11]: `tools/check_contracts` (exit 1 = mismatch, 2 = bad lock)
+- Bump the pin after review [VERIFIED M11]: `tools/bump_contract [--yes] [firmware-ref]` (default ref HEAD)
+- All tests [VERIFIED M11]: `flutter test` (unit, widget, the tools' tests (need git + sh), every
   `app+board` contract vector, and the fake-board integration tests; fails, never skips, without the
   firmware checkout and its tools venv)
 - Contract vectors only [VERIFIED M2]: `flutter test test/contract`
-- Analyze/format [VERIFIED M1]: `flutter analyze` and `dart format --output=none --set-exit-if-changed .`
-- Android debug build [VERIFIED M1]: `flutter build apk --debug` (first run ~7 min: Gradle deps, NDK 28.2)
+- Analyze/format [VERIFIED M11]: `flutter analyze` and `dart format --output=none --set-exit-if-changed .`
+- Android debug build [VERIFIED M11]: `flutter build apk --debug` (first run ~7 min: Gradle deps, NDK 28.2)
 - CI: `.github/workflows/ci.yml` [UNVERIFIED: no GitHub remote yet; needs secret `FIRMWARE_DEPLOY_KEY`, docs/setup.md]
-- Regenerate protocol tables [VERIFIED M2]: `dart run tools/codegen/gen_registry.dart` (`--check` = drift
+- Regenerate protocol tables [VERIFIED M11]: `dart run tools/codegen/gen_registry.dart` (`--check` = drift
   check, also run by `flutter test`); output `lib/protocol/generated/registry.g.dart`, never hand-edit
-- Regenerate built-in clock-face names [VERIFIED 2026-11-16]: `dart run tools/codegen/gen_builtin_faces.dart`
+- Regenerate built-in clock-face names [VERIFIED M11]: `dart run tools/codegen/gen_builtin_faces.dart`
   (`--check` also run by `flutter test`); reads the pinned firmware's `components/ui_common/faces/`,
   output `lib/features/clock_faces/builtin_faces.g.dart`. Rerun after every contract bump
-- Integration vs fake board [VERIFIED M3]: `flutter test test/integration` (each test starts its own
+- Integration vs fake board [VERIFIED M11]: `flutter test test/integration` (each test starts its own
   `fake_board --no-screen` on a free port; needs `$EPAGER_FIRMWARE_DIR/tools/.venv` and cmake + ninja
   for the first core build, docs/setup.md). Also part of `flutter test` (tag `integration`;
   `-x integration` skips them)

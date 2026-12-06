@@ -41,6 +41,38 @@ void main() {
     expect(session.canConfigure, isTrue);
   });
 
+  test('the core-only fake board refuses Wi-Fi list without the feature', () async {
+    expect(session.capabilities!.hasWifiList, isFalse);
+    await expectLater(
+      session.wifiList(),
+      throwsA(
+        isA<BoardStatusException>().having((e) => e.status, 'status', StatusCode.unsupported),
+      ),
+    );
+  });
+
+  test('name and forget bonds, with an acknowledgement before self-disconnect', () async {
+    expect(session.capabilities!.has(Features.bonds), isTrue);
+    final thisPhone = (await session.bondsList()).single;
+    expect(thisPhone.thisPhone, isTrue);
+    await session.bondSetName('Điện thoại');
+    expect((await session.bondsList()).single.name, 'Điện thoại');
+    await session.bondSetName('');
+    expect((await session.bondsList()).single.name, isNull);
+
+    await board.command('bonded 2');
+    await board.command('bonds', expect: RegExp(r'\s[0-9a-f]{8} -$'));
+    final other = (await session.bondsList()).singleWhere((bond) => !bond.thisPhone);
+    await session.bondForget(other.id);
+    await expectLater(
+      session.bondForget(other.id),
+      throwsA(isA<BoardStatusException>().having((e) => e.status, 'status', StatusCode.notFound)),
+    );
+    expect((await session.bondsList()).single.id, thisPhone.id);
+    await session.bondForget(thisPhone.id);
+    await session.closed.timeout(const Duration(seconds: 4));
+  });
+
   test('config round trip with CONFIG_CHANGED', () async {
     final before = await session.configGet();
     expect(before.values[ConfigKey.uiClock24h], isTrue);

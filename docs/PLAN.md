@@ -174,4 +174,10 @@ Answered 2026-11-30 (M10, demo board; the user chose the plan's defaults):
 - H5 Android small-icon rendering on the real 24x24 panel (firmware hw-checklist item 6). Also on the LCD: the launcher icon as 32x32 `rgb565a8` (adaptive icons come with the system mask; check that they look right with alpha kept) and the Paper's small icons from apps whose small icon is not a proper alpha silhouette (they come out as a black square).
 - H6 OTA end to end with a signed image: reboot, `pending_verify` → `updated`, rollback path.
 - H7 Scan filter on the service UUID in the scan response (firmware D7) on Android and iOS.
+- H8 `TODO(hw-verify)` Android with 0.19.0 Paper and LCD (firmware hw-checklist item 90): check
+  the device name from Android Settings and the board's Paired phones page, remove a second phone,
+  and verify that self-forget delivers its acknowledgement before the BLE disconnect. Confirm that
+  the app stays disconnected across a relaunch and that re-pairing works after forgetting the board
+  in Android Bluetooth settings. With Wi-Fi enabled, verify saved network order and eviction, open
+  and password-protected joins, wrong-password and out-of-range status, and forget one/all.
 - Everything above is first rehearsed against the fake board (`--ble` on the laptop where useful).

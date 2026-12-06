@@ -715,4 +715,115 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get demoHiddenQuietHours => 'Hidden: quiet hours';
+
+  @override
+  String get wifiNetworks => 'Wi-Fi networks';
+
+  @override
+  String get wifiEmpty => 'No saved networks.';
+
+  @override
+  String wifiForgetOne(String ssid) {
+    return 'Forget “$ssid”?';
+  }
+
+  @override
+  String wifiReplacement(String ssid) {
+    return 'Saving a new network will replace “$ssid”.';
+  }
+
+  @override
+  String get wifiAdd => 'Add Wi-Fi network';
+
+  @override
+  String get wifiForgetAll => 'Forget all networks';
+
+  @override
+  String get wifiForgetAllConfirm => 'Forget all Wi-Fi networks saved on this board?';
+
+  @override
+  String get wifiUnconfigured => 'Wi-Fi is not configured';
+
+  @override
+  String get wifiIdle => 'Wi-Fi is idle';
+
+  @override
+  String get wifiConnecting => 'Connecting to Wi-Fi…';
+
+  @override
+  String get wifiConnected => 'Connected to Wi-Fi';
+
+  @override
+  String get wifiAuthFailed => 'Incorrect Wi-Fi password';
+
+  @override
+  String get wifiNotFound => 'Wi-Fi network out of range';
+
+  @override
+  String get wifiNoInternet => 'Connected to Wi-Fi without internet';
+
+  @override
+  String get wifiStatusUnavailable => 'Wi-Fi status unavailable';
+
+  @override
+  String get wifiNetworkName => 'Network name (SSID)';
+
+  @override
+  String get wifiPassword => 'Password';
+
+  @override
+  String get wifiPasswordHint => 'Leave blank for an open network';
+
+  @override
+  String wifiInvalidSsid(int max) {
+    return 'Enter a network name of 1–$max bytes.';
+  }
+
+  @override
+  String wifiInvalidPassword(int max) {
+    return 'Use 8–$max bytes or leave the password blank.';
+  }
+
+  @override
+  String get bondsEmpty => 'No paired phones.';
+
+  @override
+  String bondPhoneNumber(int number) {
+    return 'Phone $number';
+  }
+
+  @override
+  String get bondThisPhone => 'This phone';
+
+  @override
+  String get bondForgetThis => 'Forget this phone and disconnect?';
+
+  @override
+  String bondForgetOther(String name) {
+    return 'Forget “$name” from this board?';
+  }
+
+  @override
+  String get bondRemoveInSettings =>
+      'This phone was forgotten. Open Android Bluetooth settings and forget the board there before pairing again.';
+
+  @override
+  String get bondThisForgotten => 'This phone was forgotten and the board disconnected.';
+
+  @override
+  String get boardManagementBusy => 'The board is busy. Try again in a moment.';
+
+  @override
+  String get boardManagementUnsupported => 'This feature is unavailable on this board.';
+
+  @override
+  String get boardManagementFailed =>
+      'Could not complete the request. Check the board connection and try again.';
+
+  @override
+  String get boardManagementNotFound =>
+      'This phone is no longer paired. Refresh to see the current list.';
+
+  @override
+  String get boardManagementRefresh => 'Refresh';
 }

@@ -59,6 +59,33 @@ void main() {
     await lcd.close();
   });
 
+  test('demo saves Wi-Fi and acknowledges forgetting this phone before disconnecting', () async {
+    final boards = _boards();
+    final session = await _open(boards, Variant.lcd);
+    addTearDown(session.close);
+    await session.wifiSave('Office', password: 'test-passphrase');
+    await session.wifiSave('Cafe');
+    await session.wifiSave('Home');
+    await session.wifiSave('Office');
+    expect(await session.wifiList(), ['Office', 'Home', 'Cafe']);
+    await session.wifiSave('Guest');
+    expect(await session.wifiList(), ['Guest', 'Office', 'Home']);
+    await session.wifiForget('Office');
+    expect(await session.wifiList(), ['Guest', 'Home']);
+    expect((await session.readStatus()).wifiState, WifiState.idle);
+    await session.bondSetName('Demo phone');
+    final phone = (await session.bondsList()).singleWhere((bond) => bond.thisPhone);
+    expect(phone.name, 'Demo phone');
+    await session.bondForget(phone.id);
+    await session.closed;
+    final repaired = await _open(boards, Variant.lcd);
+    addTearDown(repaired.close);
+    expect((await repaired.bondsList()).singleWhere((bond) => bond.thisPhone).name, isNull);
+    expect(await repaired.wifiList(), ['Guest', 'Home']);
+    await repaired.wifiForget();
+    expect(await repaired.wifiList(), isEmpty);
+  });
+
   test('config: write, CONFIG_CHANGED, conflict, refusal commits nothing, reset', () async {
     final session = await _open(_boards(), Variant.lcd);
     final events = <Message>[];

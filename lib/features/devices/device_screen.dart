@@ -187,6 +187,15 @@ class ConnectionBar extends StatelessWidget {
       return const SizedBox.shrink();
     }
     final scheme = Theme.of(context).colorScheme;
+    if (controller.selfForgotten) {
+      return NoteCard(
+        icon: Icons.link_off,
+        text: controller.endpoint is BleEndpoint ? l.bondRemoveInSettings : l.bondThisForgotten,
+        background: scheme.secondaryContainer,
+        foreground: scheme.onSecondaryContainer,
+        maxLines: 6,
+      );
+    }
     if (controller.quietHoursRadioOff) {
       final end = controller.config[ConfigKey.quietEndMin]! as int;
       final time = MaterialLocalizations.of(context).formatTimeOfDay(

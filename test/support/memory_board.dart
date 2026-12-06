@@ -7,6 +7,7 @@ import 'dart:typed_data';
 
 import 'package:crypto/crypto.dart';
 import 'package:epager_app/ble/board_link.dart';
+import 'package:epager_app/features/demo/demo_connectivity.dart';
 import 'package:epager_app/protocol/protocol.dart';
 
 /// Capabilities read value. [ver] other than [protoMajor] patches the header after encoding.
@@ -103,8 +104,10 @@ class MemoryBoard implements BoardLink {
     List<Map<String, Object>>? apps,
     this.revision = 1,
     this.batteryPct = 80,
+    Map<int, String?> otherPhones = const {},
   }) : config = {...config},
-       apps = [...?apps];
+       apps = [...?apps],
+       _connectivity = DemoConnectivity(otherPhones: otherPhones);
 
   final Uint8List capabilities;
 
@@ -124,6 +127,9 @@ class MemoryBoard implements BoardLink {
   final List<String> notificationRemovals = [];
   int notificationClears = 0;
   final List<Map<String, Object>> wifiRequests = [];
+  final DemoConnectivity _connectivity;
+  late final Capabilities _caps = Capabilities.parse(capabilities);
+  int? nextBondStatus;
 
   /// Transfer: installed assets by "type/id" (file bytes), and the open session.
   final Map<String, Uint8List> assets = {};
@@ -186,7 +192,13 @@ class MemoryBoard implements BoardLink {
     BoardChar.status => encodeMessage(
       Message(
         MsgType.deviceStatus,
-        fields: {'battery_pct': ?batteryPct, 'external_power': ExternalPower.no, 'notif_count': 3},
+        fields: {
+          'battery_pct': ?batteryPct,
+          'external_power': ExternalPower.no,
+          'notif_count': 3,
+          if (_caps.has(Features.wifi)) ..._connectivity.wifiStatus,
+          if (_caps.has(Features.bonds)) 'bonded_count': _connectivity.bondedCount,
+        },
       ),
     ),
     BoardChar.batteryLevel => Uint8List.fromList([?batteryPct]),
@@ -195,6 +207,7 @@ class MemoryBoard implements BoardLink {
 
   @override
   Future<void> write(BoardChar char, Uint8List value, {bool withoutResponse = false}) async {
+    if (isClosed) throw const LinkClosedException();
     final rx = _rx.putIfAbsent(char, () => Reassembler(char.maxMessage));
     for (final e in rx.add(value)) {
       if (e is ReassembledMessage) {
@@ -206,7 +219,7 @@ class MemoryBoard implements BoardLink {
 
   /// Sends an event as the board would (e.g. after a change from another source).
   void emit(BoardChar char, Message event) {
-    if (isClosed) return;
+    if (isClosed || _notifications.isClosed) return;
     for (final s in splitMessage(encodeMessage(event), maxSegmentForMtu(mtu))) {
       _notifications.add(LinkNotification(char, s));
     }
@@ -214,6 +227,18 @@ class MemoryBoard implements BoardLink {
 
   void _reply(BoardChar char, Message req, Map<String, Object> fields) =>
       emit(char, Message(req.type | 0x80, reqId: req.reqId, fields: fields));
+
+  Future<void> _closeAfterNotifications() async {
+    await _notifications.close();
+    await close();
+  }
+
+  Map<String, Object>? _bondRefusal() {
+    final status = nextBondStatus;
+    nextBondStatus = null;
+    if (status != null) return {'status': status};
+    return _caps.has(Features.bonds) ? null : {'status': StatusCode.unsupported};
+  }
 
   void _handle(BoardChar char, Message req) {
     received.add(req.type);
@@ -272,7 +297,30 @@ class MemoryBoard implements BoardLink {
         _reply(char, req, {'status': StatusCode.ok});
       case MsgType.wifiSet:
         wifiRequests.add({...f});
-        _reply(char, req, {'status': StatusCode.ok});
+        _reply(char, req, {'status': _connectivity.wifiSet(f)});
+      case MsgType.wifiList:
+        _reply(
+          char,
+          req,
+          _caps.hasWifiList ? _connectivity.wifiList() : {'status': StatusCode.unsupported},
+        );
+      case MsgType.bondsList:
+        _reply(char, req, _bondRefusal() ?? _connectivity.bondsList());
+      case MsgType.bondSetName:
+        _reply(
+          char,
+          req,
+          _bondRefusal() ?? {'status': _connectivity.bondSetName(f['name']! as String)},
+        );
+      case MsgType.bondForget:
+        final refusal = _bondRefusal();
+        if (refusal != null) {
+          _reply(char, req, refusal);
+          return;
+        }
+        final result = _connectivity.bondForget(f['id']! as int);
+        _reply(char, req, {'status': result.status});
+        if (result.disconnect) unawaited(_closeAfterNotifications());
       case MsgType.appsList:
         final offset = f['offset'] as int? ?? 0;
         _reply(char, req, {

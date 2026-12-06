@@ -3,6 +3,7 @@ package com.tdpi.epager.epager_app
 import android.Manifest
 import android.app.NotificationChannel
 import android.app.NotificationManager
+import android.bluetooth.BluetoothManager
 import android.companion.CompanionDeviceManager
 import android.content.Context
 import android.content.Intent
@@ -89,6 +90,7 @@ object AndroidNotificationBridge : MethodChannel.MethodCallHandler, EventChannel
                 result.success(null)
             }
             "onboardingState" -> result.success(onboardingState())
+            "phoneDeviceName" -> result.success(phoneDeviceName())
             "openNotificationAccess" -> {
                 appContext.startActivity(
                     Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS)
@@ -120,6 +122,21 @@ object AndroidNotificationBridge : MethodChannel.MethodCallHandler, EventChannel
             }
             else -> result.notImplemented()
         }
+    }
+
+    private fun phoneDeviceName(): String {
+        val deviceName = try {
+            Settings.Global.getString(appContext.contentResolver, Settings.Global.DEVICE_NAME)
+        } catch (_: SecurityException) {
+            null
+        }
+        if (!deviceName.isNullOrBlank()) return deviceName
+        val bluetoothName = try {
+            appContext.getSystemService(BluetoothManager::class.java)?.adapter?.name
+        } catch (_: SecurityException) {
+            null
+        }
+        return bluetoothName?.takeUnless { it.isBlank() } ?: Build.MODEL
     }
 
     /** A real system notification: the listener service sees it like any other app's. */

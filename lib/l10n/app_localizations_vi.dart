@@ -705,4 +705,115 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get demoHiddenQuietHours => 'Bị ẩn: giờ yên lặng';
+
+  @override
+  String get wifiNetworks => 'Mạng Wi-Fi';
+
+  @override
+  String get wifiEmpty => 'Chưa có mạng đã lưu.';
+
+  @override
+  String wifiForgetOne(String ssid) {
+    return 'Quên mạng “$ssid”?';
+  }
+
+  @override
+  String wifiReplacement(String ssid) {
+    return 'Lưu mạng mới sẽ thay thế mạng “$ssid”.';
+  }
+
+  @override
+  String get wifiAdd => 'Thêm mạng Wi-Fi';
+
+  @override
+  String get wifiForgetAll => 'Quên tất cả mạng';
+
+  @override
+  String get wifiForgetAllConfirm => 'Quên tất cả mạng Wi-Fi đã lưu trên bảng này?';
+
+  @override
+  String get wifiUnconfigured => 'Chưa thiết lập Wi-Fi';
+
+  @override
+  String get wifiIdle => 'Wi-Fi đang chờ';
+
+  @override
+  String get wifiConnecting => 'Đang kết nối Wi-Fi…';
+
+  @override
+  String get wifiConnected => 'Đã kết nối Wi-Fi';
+
+  @override
+  String get wifiAuthFailed => 'Sai mật khẩu Wi-Fi';
+
+  @override
+  String get wifiNotFound => 'Mạng Wi-Fi ngoài vùng phủ sóng';
+
+  @override
+  String get wifiNoInternet => 'Đã kết nối Wi-Fi nhưng không có internet';
+
+  @override
+  String get wifiStatusUnavailable => 'Không có thông tin trạng thái Wi-Fi';
+
+  @override
+  String get wifiNetworkName => 'Tên mạng (SSID)';
+
+  @override
+  String get wifiPassword => 'Mật khẩu';
+
+  @override
+  String get wifiPasswordHint => 'Để trống nếu mạng không có mật khẩu';
+
+  @override
+  String wifiInvalidSsid(int max) {
+    return 'Nhập tên mạng dài 1–$max byte.';
+  }
+
+  @override
+  String wifiInvalidPassword(int max) {
+    return 'Dùng 8–$max byte hoặc để trống mật khẩu.';
+  }
+
+  @override
+  String get bondsEmpty => 'Chưa có điện thoại ghép đôi.';
+
+  @override
+  String bondPhoneNumber(int number) {
+    return 'Điện thoại $number';
+  }
+
+  @override
+  String get bondThisPhone => 'Điện thoại này';
+
+  @override
+  String get bondForgetThis => 'Quên điện thoại này và ngắt kết nối?';
+
+  @override
+  String bondForgetOther(String name) {
+    return 'Quên “$name” trên bảng này?';
+  }
+
+  @override
+  String get bondRemoveInSettings =>
+      'Bảng đã quên điện thoại này. Hãy mở cài đặt Bluetooth của Android và quên bảng ở đó trước khi ghép đôi lại.';
+
+  @override
+  String get bondThisForgotten => 'Bảng đã quên điện thoại này và ngắt kết nối.';
+
+  @override
+  String get boardManagementBusy => 'Bảng đang bận. Hãy thử lại sau giây lát.';
+
+  @override
+  String get boardManagementUnsupported => 'Tính năng này không khả dụng trên bảng này.';
+
+  @override
+  String get boardManagementFailed =>
+      'Không thể hoàn tất yêu cầu. Hãy kiểm tra kết nối với bảng và thử lại.';
+
+  @override
+  String get boardManagementNotFound =>
+      'Điện thoại này không còn được ghép đôi. Hãy làm mới để xem danh sách hiện tại.';
+
+  @override
+  String get boardManagementRefresh => 'Làm mới';
 }

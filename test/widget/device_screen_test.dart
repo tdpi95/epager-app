@@ -25,13 +25,19 @@ Future<MemoryBoard> pumpDevice(
   AppIconUploader? iconUploader,
   DateTime Function()? clock,
   NotificationPlatform? notifications,
+  BoardEndpoint endpoint = const TcpEndpoint('memory', 1),
+  Future<String?> Function()? phoneDeviceName,
+  Future<void> Function()? onSelfForgotten,
+  List<Duration> reconnectDelays = const [],
 }) async {
   final controller = BoardController(
-    endpoint: const TcpEndpoint('memory', 1),
+    endpoint: endpoint,
     connector: MemoryConnector(board),
     iconUploader: iconUploader,
     clock: clock,
-    reconnectDelays: const [],
+    phoneDeviceName: phoneDeviceName,
+    onSelfForgotten: onSelfForgotten,
+    reconnectDelays: reconnectDelays,
   );
   await tester.pumpWidget(
     ProviderScope(
@@ -100,6 +106,116 @@ MemoryBoard lcd() => MemoryBoard(
 );
 
 void main() {
+  testWidgets('Wi-Fi screen validates UTF-8 input, shows result and refreshes saved networks', (
+    tester,
+  ) async {
+    final board = await pumpDevice(tester, board: paper(features: Features.wifi));
+    await openTab(tester, l.tabSettings);
+    await tester.tap(find.text(l.wifiNetworks));
+    await tester.pumpAndSettle();
+    expect(find.text(l.wifiEmpty), findsOneWidget);
+    for (final name in ['Office', 'Home', 'Cafe']) {
+      await tester.tap(find.text(l.wifiAdd));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextFormField).first, name);
+      if (name == 'Office') {
+        await tester.enterText(find.byType(TextFormField).last, 'ééé');
+        await tester.tap(find.text(l.save));
+        await tester.pumpAndSettle();
+        expect(find.text(l.wifiInvalidPassword(63)), findsOneWidget);
+        await tester.enterText(find.byType(TextFormField).last, 'éééé');
+      }
+      await tester.tap(find.text(l.save));
+      await tester.pumpAndSettle();
+    }
+    expect(find.text(l.wifiReplacement('Office')), findsOneWidget);
+    board.emit(
+      BoardChar.status,
+      Message(
+        MsgType.deviceStatus,
+        fields: {'wifi_state': WifiState.authFailed, 'wifi_ssid': 'Cafe'},
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text(l.wifiAuthFailed), findsOneWidget);
+    await tester.tap(find.byTooltip(l.forget).last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(FilledButton, l.forget));
+    await tester.pumpAndSettle();
+    expect(find.text('Office'), findsNothing);
+    await tester.tap(find.text(l.wifiForgetAll));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(FilledButton, l.forget));
+    await tester.pumpAndSettle();
+    expect(find.text(l.wifiEmpty), findsOneWidget);
+  });
+
+  testWidgets('older Wi-Fi firmware stays configurable and hides the two list screens', (
+    tester,
+  ) async {
+    final board = await pumpDevice(
+      tester,
+      board: paper(contract: '0.18.0', features: Features.wifi),
+    );
+    await openTab(tester, l.tabSettings);
+    expect(find.text(l.wifiNetworks), findsNothing);
+    expect(find.text(l.bondedCount), findsNothing);
+    expect(board.received, contains(MsgType.configGet));
+    expect(board.received, isNot(contains(MsgType.wifiList)));
+    expect(board.received, isNot(contains(MsgType.bondSetName)));
+  });
+
+  testWidgets('paired phones names this phone, retries a busy list and confirms each forget', (
+    tester,
+  ) async {
+    var forgotten = false;
+    final board = await pumpDevice(
+      tester,
+      board: MemoryBoard(
+        capabilities: capabilitiesValue(features: Features.bonds),
+        config: defaultConfig('paper'),
+        otherPhones: {2: 'Spare', 3: null},
+      )..nextBondStatus = StatusCode.busy,
+      endpoint: const BleEndpoint('board'),
+      phoneDeviceName: () async => '${'á' * 15}😀',
+      onSelfForgotten: () async => forgotten = true,
+      reconnectDelays: const [Duration(milliseconds: 10)],
+    );
+    expect(board.received.where((type) => type == MsgType.bondSetName), hasLength(1));
+    await tester.pump(const Duration(seconds: 1));
+    await settle(tester);
+    expect(board.received.where((type) => type == MsgType.bondSetName), hasLength(2));
+    await openTab(tester, l.tabSettings);
+    board.nextBondStatus = StatusCode.busy;
+    await tester.tap(find.text(l.bondedCount));
+    await tester.pumpAndSettle();
+    expect(find.text(l.boardManagementBusy), findsOneWidget);
+    await tester.tap(find.byTooltip(l.boardManagementRefresh));
+    await tester.pumpAndSettle();
+    expect(find.text('á' * 15), findsOneWidget);
+    expect(find.text(l.bondThisPhone), findsOneWidget);
+    expect(find.text(l.bondPhoneNumber(3)), findsOneWidget);
+    await tester.tap(find.byTooltip(l.forget).at(1));
+    await tester.pumpAndSettle();
+    expect(find.text(l.bondForgetOther('Spare')), findsOneWidget);
+    await tester.tap(find.widgetWithText(FilledButton, l.forget));
+    await tester.pumpAndSettle();
+    expect(find.text('Spare'), findsNothing);
+    expect(board.isClosed, isFalse);
+
+    await tester.tap(find.byTooltip(l.forget).first);
+    await tester.pumpAndSettle();
+    expect(find.text(l.bondForgetThis), findsOneWidget);
+    await tester.tap(find.widgetWithText(FilledButton, l.forget));
+    await tester.pumpAndSettle();
+    expect(board.isClosed, isTrue);
+    expect(forgotten, isTrue);
+    expect(find.text(l.bondRemoveInSettings), findsOneWidget);
+    await tester.pump(const Duration(seconds: 1));
+    expect(board.received.where((type) => type == MsgType.bondSetName), hasLength(2));
+    await unmount(tester);
+  });
+
   testWidgets('Paper on Android: status, every settings section, no banner', (tester) async {
     await pumpDevice(tester, board: paper());
     expect(find.text('ePager-TEST'), findsOneWidget);

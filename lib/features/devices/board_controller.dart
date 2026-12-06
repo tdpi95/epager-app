@@ -1,6 +1,7 @@
 // State of one board for the UI: connection, Capabilities, config, status, seen apps.
 // Owns the BoardSession; keeps the last known state across disconnects for display.
 import 'dart:async';
+import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
 
@@ -29,6 +30,8 @@ class BoardController extends ChangeNotifier {
     required this.connector,
     this.iconUploader,
     this.onSessionChanged,
+    this.phoneDeviceName,
+    this.onSelfForgotten,
     DateTime Function()? clock,
     this.reconnectDelays = const [
       Duration(seconds: 1),
@@ -48,6 +51,8 @@ class BoardController extends ChangeNotifier {
   final LinkConnector connector;
   final AppIconUploader? iconUploader;
   final void Function(BoardSession? session)? onSessionChanged;
+  final Future<String?> Function()? phoneDeviceName;
+  final Future<void> Function()? onSelfForgotten;
 
   /// Waits between automatic reconnect attempts after an unexpected disconnect; the last one
   /// repeats. Empty = no automatic reconnect.
@@ -69,8 +74,11 @@ class BoardController extends ChangeNotifier {
   Object? _lastError;
   int? _lastWriteStatus;
   bool _wantConnected = false;
+  bool _forgettingThisPhone = false;
+  bool _selfForgotten = false;
   int _reconnectAttempt = 0;
   Timer? _reconnectTimer;
+  Timer? _phoneNameRetry;
   StreamSubscription<void>? _reconnectSignals;
   final List<StreamSubscription<Object>> _subs = [];
   bool _disposed = false;
@@ -109,12 +117,14 @@ class BoardController extends ChangeNotifier {
   Object? get iconError => _iconError;
   Object? get lastError => _lastError;
   int? get lastWriteStatus => _lastWriteStatus;
+  bool get selfForgotten => _selfForgotten;
 
   /// Writes are allowed: connected to a board with the same contract major.
   bool get canWrite => _phase == ConnectionPhase.connected && (_session?.canConfigure ?? false);
 
   /// Connects and loads everything; automatic reconnect stays on until [disconnect].
   Future<void> connect() async {
+    if (_selfForgotten || _forgettingThisPhone) return;
     _wantConnected = true;
     _reconnectTimer?.cancel();
     if (_phase == ConnectionPhase.connecting || _phase == ConnectionPhase.connected) return;
@@ -131,6 +141,7 @@ class BoardController extends ChangeNotifier {
       _identity = session.identity;
       _listen(session);
       await _afterConnect(session);
+      if (_session != session) return;
       _reconnectAttempt = 0;
       _lastError = null;
       _setPhase(ConnectionPhase.connected);
@@ -157,6 +168,9 @@ class BoardController extends ChangeNotifier {
   /// Reconnect hook: everything the app does on every (re)connection, in order.
   Future<void> _afterConnect(BoardSession session) async {
     if (!session.canConfigure) return; // read-only: Capabilities only (protocol.md §4)
+    if (session.capabilities?.has(Features.bonds) ?? false) {
+      unawaited(_sendPhoneName(session));
+    }
     // protocol.md §4: send TIME_SYNC on every connection.
     await session.timeSync(_clock());
     final snapshot = await session.configGet();
@@ -169,6 +183,50 @@ class BoardController extends ChangeNotifier {
       _battery = null; // Battery Service is optional
     }
     await _loadApps(session);
+  }
+
+  Future<void> _sendPhoneName(BoardSession session, {bool retryOnBusy = true}) async {
+    try {
+      final name = await phoneDeviceName?.call();
+      if (name == null || name.trim().isEmpty || _session != session || _forgettingThisPhone) {
+        return;
+      }
+      final limit = messageSpecs[MsgType.bondSetName]!.fieldByName('name')!.maxLen!;
+      await session.bondSetName(utf8.decode(truncateUtf8(name, limit)));
+    } on BoardStatusException catch (error) {
+      if (error.status == StatusCode.busy && retryOnBusy && _session == session) {
+        _phoneNameRetry = Timer(const Duration(seconds: 1), () {
+          unawaited(_sendPhoneName(session, retryOnBusy: false));
+        });
+      }
+    } catch (_) {
+      // Naming is optional and the name stays out of logs.
+    }
+  }
+
+  Future<void> forgetBond(BondEntry bond) async {
+    final session = _session;
+    if (!canWrite || session == null || _forgettingThisPhone) throw const LinkClosedException();
+    if (!bond.thisPhone) {
+      await session.bondForget(bond.id);
+      return;
+    }
+    _forgettingThisPhone = true;
+    try {
+      await session.bondForget(bond.id);
+      _selfForgotten = true;
+      _wantConnected = false;
+      _reconnectTimer?.cancel();
+      try {
+        await onSelfForgotten?.call();
+      } finally {
+        await session.closed.timeout(session.requestTimeout, onTimeout: session.close);
+        _notify();
+      }
+    } finally {
+      _forgettingThisPhone = false;
+      if (_session == null) _scheduleReconnect();
+    }
   }
 
   /// Seen apps, and which of them have an icon on the board.
@@ -232,6 +290,7 @@ class BoardController extends ChangeNotifier {
   }
 
   void _dropSession() {
+    _phoneNameRetry?.cancel();
     for (final s in _subs) {
       unawaited(s.cancel());
     }
@@ -241,7 +300,7 @@ class BoardController extends ChangeNotifier {
   }
 
   void _scheduleReconnect() {
-    if (!_wantConnected || _disposed || reconnectDelays.isEmpty) return;
+    if (!_wantConnected || _forgettingThisPhone || _disposed || reconnectDelays.isEmpty) return;
     final delay = reconnectDelays[_reconnectAttempt.clamp(0, reconnectDelays.length - 1)];
     _reconnectAttempt++;
     _reconnectTimer?.cancel();
@@ -252,6 +311,7 @@ class BoardController extends ChangeNotifier {
 
   void _onReconnectSignal() {
     if (!_wantConnected ||
+        _forgettingThisPhone ||
         _disposed ||
         _phase == ConnectionPhase.connecting ||
         _phase == ConnectionPhase.connected) {

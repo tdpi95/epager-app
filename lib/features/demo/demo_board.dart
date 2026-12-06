@@ -10,6 +10,7 @@ import 'package:flutter/foundation.dart' show ValueNotifier, listEquals;
 
 import '../../ble/board_link.dart';
 import '../../protocol/protocol.dart';
+import 'demo_connectivity.dart';
 
 /// The demo boards of this app run, one per variant, so settings survive leaving the screen.
 class DemoBoards {
@@ -91,6 +92,7 @@ class DemoBoard {
   final LinkedHashMap<String, _StoredNotification> _notifications = LinkedHashMap();
   int _nextNotificationId = 1;
   bool _clockSet = false;
+  final _connectivity = DemoConnectivity(otherPhones: {2: null});
   _DemoLink? _link;
 
   /// The last notification the board received, for the demo screen.
@@ -106,6 +108,7 @@ class DemoBoard {
   /// A new link; an older one is closed, as the real board takes one phone at a time.
   BoardLink open() {
     unawaited(_link?.close());
+    _connectivity.pairThisPhone();
     return _link = _DemoLink(this);
   }
 
@@ -142,14 +145,16 @@ class DemoBoard {
                   Features.touch |
                   Features.buttons |
                   Features.weather |
-                  Features.wifi
+                  Features.wifi |
+                  Features.bonds
             : Features.ancs |
                   Features.androidNotifications |
                   Features.assets |
                   Features.battery |
                   Features.rtc |
                   Features.buttons |
-                  Features.climate,
+                  Features.climate |
+                  Features.bonds,
         'transports': Transports.ble,
         'storage_total': _isLcd ? 8257536 : 1966080,
         'storage_free': _isLcd ? 8200000 : 1900000,
@@ -202,8 +207,9 @@ class DemoBoard {
       'battery_pct': batteryPct,
       'external_power': ExternalPower.no,
       'notif_count': shownCount.value,
-      'bonded_count': 1,
-      'pairing_mode': false,
+      'bonded_count': _connectivity.bondedCount,
+      'pairing_mode': _connectivity.bondedCount == 0,
+      if (_isLcd) ..._connectivity.wifiStatus,
       'ota_state': OtaState.none,
     },
   );
@@ -250,7 +256,24 @@ class DemoBoard {
         }
         _reply(char, req, {'status': StatusCode.ok});
       case MsgType.wifiSet:
-        _reply(char, req, {'status': _isLcd ? StatusCode.ok : StatusCode.unsupported});
+        final result = _isLcd ? _connectivity.wifiSet(f) : StatusCode.unsupported;
+        _reply(char, req, {'status': result});
+        if (result == StatusCode.ok) _emit(BoardChar.status, status);
+      case MsgType.wifiList:
+        _reply(char, req, _isLcd ? _connectivity.wifiList() : {'status': StatusCode.unsupported});
+      case MsgType.bondsList:
+        _reply(char, req, _connectivity.bondsList());
+      case MsgType.bondSetName:
+        _reply(char, req, {'status': _connectivity.bondSetName(f['name']! as String)});
+      case MsgType.bondForget:
+        final result = _connectivity.bondForget(f['id']! as int);
+        _reply(char, req, {'status': result.status});
+        if (result.disconnect) {
+          final link = _link;
+          unawaited(link?.closeAfterNotifications());
+        } else if (result.status == StatusCode.ok) {
+          _emit(BoardChar.status, status);
+        }
       case MsgType.appsList:
         final offset = f['offset'] as int? ?? 0;
         final limit = f['limit'] as int? ?? 16;
@@ -606,8 +629,13 @@ class _DemoLink implements BoardLink {
     }
   }
 
+  Future<void> closeAfterNotifications() async {
+    await _notifications.close();
+    await close();
+  }
+
   void emit(BoardChar char, Message event) {
-    if (isClosed) return;
+    if (isClosed || _notifications.isClosed) return;
     for (final s in splitMessage(encodeMessage(event), maxSegmentForMtu(mtu))) {
       _notifications.add(LinkNotification(char, s));
     }

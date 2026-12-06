@@ -184,12 +184,12 @@ Changes the firmware made on its own (not requested here) that need app work. Sa
 - **Verification:** all `app+board` vectors pass against the pinned commit; `messages.json` carries the
   new `device_name` values.
 
-### N-7: Contract 0.19.0, saved networks and paired phones (sent, 2026-12-03)
+### N-7: Contract 0.19.0, saved networks and paired phones (sent 2026-12-03, implemented in app M11)
 - **What changed (additive, firmware milestone M9, `contracts/CHANGELOG.md` 0.19.0, notes
   `docs/milestone-notes/M9.md`):** the phone can read the board's saved Wi-Fi network names and list, name
   and forget the paired phones. The board's Paired phones page shows the name a phone gave instead of
   "Phone N". An 0.18.0 app keeps working; a board older than 0.19.0 answers the new requests with
-  `ERROR UNKNOWN_MESSAGE`. Firmware branch `m9-paired-phones`, not on `main` yet: pin only after the merge.
+  `ERROR UNKNOWN_MESSAGE`. Firmware main contains the changes at release commit `589a9de84b4e`.
 - **New in the contract (all on Config):**
   - `WIFI_LIST` (21) / `WIFI_LIST_RSP` (149): `ssid` repeated, the saved names, **most recently used first**
     (at most three), so the last one is the network a fourth `WIFI_SET` would replace. `UNSUPPORTED`
@@ -229,6 +229,6 @@ Changes the firmware made on its own (not requested here) that need app work. Sa
 - **Firmware fake board (for development):** it starts with one bond, the TCP client's (`this_phone`);
   console `bonded N` adds or removes simulated phones, `bonds` lists ids and names; `BOND_FORGET` of the
   client's bond closes the TCP connection after the response.
-- **Bump:** `tools/bump_contract` to 0.19.0 once the firmware branch is merged. The Dart codec must pass
+- **Bump:** app milestone [M11](milestone-notes/M11.md) pins 0.19.0. The Dart codec must pass
   the new `messages.json` cases (the four requests and responses, `BOND_SET_NAME` with 33 bytes or invalid
   UTF-8, `BOND_FORGET` without or with a short `id`); `wifi.json` and the new `bonds.json` are board-scope.

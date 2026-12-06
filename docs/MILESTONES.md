@@ -15,6 +15,7 @@ Status values: `planned` · `in progress` · `done` · `blocked`. One milestone 
 | M8 | iOS | blocked: needs a Mac |  |
 | M9 | Image assets (backgrounds, upload UI, asset list) | planned (deferred from M4 on 2026-11-30) |  |
 | M10 | Demo board (no hardware; Play review) | done, awaiting review (2026-11-30) | [M10.md](milestone-notes/M10.md) |
+| M11 | Contract 0.19.0, saved Wi-Fi networks and paired phones | done, awaiting review (2026-12-06) | [M11.md](milestone-notes/M11.md) |
 
 M1-M7 are **Android only** (iOS deferred, PLAN §1). Their Dart code stays platform-neutral.
 
@@ -102,3 +103,10 @@ Scope cut on 2026-11-30 (user decision): image upload moved to M9; app icons acc
 - **Acceptance:** unit tests through `BoardSession` for both variants (config, apps, transfer, notifications, quiet hours, reconnect); Android forwarding reaches the demo board through the normal pipeline; widget tests: the demo entries appear with developer features off, the banner shows, the board is not remembered, LCD shows backlight settings and Paper does not.
 - **Tests:** unit, widget.
 
+
+## M11: Saved Wi-Fi networks and paired phones
+
+- **Goal:** manage a board's stored Wi-Fi profiles and paired phones from the app (contract request N-7).
+- **Depends on:** M3 and M10, and firmware contract 0.19.0 merged to firmware main.
+- **Deliverables:** verified pin and regenerated tables, typed Config requests, capability-gated settings screens, Android device name registration, reconnect suppression after self-forget, simulated board support and English and Vietnamese strings.
+- **Acceptance:** the saved network list follows board order, reports the join state and supports adding and forgetting profiles. Bond management marks this phone, confirms removal, and gives Android Bluetooth instructions after self-forget. Older firmware keeps its existing settings and hides unavailable screens. Contract vectors, demo, widget and TCP fake-board checks pass. Real BLE checks are recorded in PLAN §9.

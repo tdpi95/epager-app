@@ -1,5 +1,6 @@
 // The one place for platform differences (AGENTS.md). Dart code elsewhere stays platform-neutral.
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 
 class PlatformFeatures {
   const PlatformFeatures({required this.isIOS});
@@ -19,4 +20,10 @@ class PlatformFeatures {
 
   /// The board gets notifications from the OS directly (ANCS), without this app.
   bool get osSharesNotifications => isIOS;
+
+  Future<String?> phoneDeviceName() async {
+    if (isIOS) return null; // M8 will supply the iOS device name.
+    return const MethodChannel('com.tdpi.epager/notifications')
+        .invokeMethod<String>('phoneDeviceName');
+  }
 }

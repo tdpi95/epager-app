@@ -98,6 +98,9 @@ class Capabilities {
   /// [mask] is a [Features] constant, e.g. `caps.has(Features.touch)`.
   bool has(int mask) => features & mask != 0;
 
+  /// Wi-Fi provisioning predates listing, so the feature bit alone is insufficient.
+  bool get hasWifiList => has(Features.wifi) && _minorAtLeast(contractVersion, 0, 19);
+
   List<AssetSupport> supportFor(int assetType) =>
       assetSupport.where((a) => a.assetType == assetType).toList();
 }
@@ -130,6 +133,13 @@ class Compatibility {
 }
 
 final RegExp _semver = RegExp(r'^(\d+)\.(\d+)\.(\d+)(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$');
+
+bool _minorAtLeast(String version, int major, int minor) {
+  final match = _semver.firstMatch(version);
+  if (match == null) return false;
+  final actual = (int.parse(match.group(1)!), int.parse(match.group(2)!));
+  return actual.compareTo((major, minor)) >= 0;
+}
 
 /// Compares the board's CONTRACT_VERSION with this app's (compatibility.md: same major = compatible).
 Compatibility checkCompatibility(String boardVersion, {String appVersion = contractVersion}) {
@@ -168,6 +178,8 @@ class DeviceStatus {
       notifCount = m.fields['notif_count'] as int?,
       bondedCount = m.fields['bonded_count'] as int?,
       pairingMode = m.fields['pairing_mode'] as bool?,
+      _wifiState = m.fields['wifi_state'] as int?,
+      wifiSsid = m.fields['wifi_ssid'] as String?,
       _otaState = m.fields['ota_state'] as int?;
 
   final int? _batteryPct;
@@ -176,7 +188,11 @@ class DeviceStatus {
   final int? notifCount;
   final int? bondedCount;
   final bool? pairingMode;
+  final int? _wifiState;
+  final String? wifiSsid;
   final int? _otaState;
+
+  int? get wifiState => _wifiState == null ? null : enumSpecs['wifi_state']!.resolve(_wifiState);
 
   /// 0-100, or null when the board has no battery reader or could not read it (255) or did not say.
   int? get batteryPct => (_batteryPct == null || _batteryPct > 100) ? null : _batteryPct;

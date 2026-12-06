@@ -358,5 +358,79 @@
   "demoHiddenCategory": "Hidden: category turned off",
   "demoHiddenPriority": "Hidden: below the minimum priority",
   "demoHiddenSilent": "Hidden: silent notification",
-  "demoHiddenQuietHours": "Hidden: quiet hours"
+  "demoHiddenQuietHours": "Hidden: quiet hours",
+  "wifiNetworks": "Wi-Fi networks",
+  "wifiEmpty": "No saved networks.",
+  "wifiForgetOne": "Forget “{ssid}”?",
+  "@wifiForgetOne": {
+    "placeholders": {
+      "ssid": {
+        "type": "String"
+      }
+    }
+  },
+  "wifiReplacement": "Saving a new network will replace “{ssid}”.",
+  "@wifiReplacement": {
+    "placeholders": {
+      "ssid": {
+        "type": "String"
+      }
+    }
+  },
+  "wifiAdd": "Add Wi-Fi network",
+  "wifiForgetAll": "Forget all networks",
+  "wifiForgetAllConfirm": "Forget all Wi-Fi networks saved on this board?",
+  "wifiUnconfigured": "Wi-Fi is not configured",
+  "wifiIdle": "Wi-Fi is idle",
+  "wifiConnecting": "Connecting to Wi-Fi…",
+  "wifiConnected": "Connected to Wi-Fi",
+  "wifiAuthFailed": "Incorrect Wi-Fi password",
+  "wifiNotFound": "Wi-Fi network out of range",
+  "wifiNoInternet": "Connected to Wi-Fi without internet",
+  "wifiStatusUnavailable": "Wi-Fi status unavailable",
+  "wifiNetworkName": "Network name (SSID)",
+  "wifiPassword": "Password",
+  "wifiPasswordHint": "Leave blank for an open network",
+  "wifiInvalidSsid": "Enter a network name of 1–{max} bytes.",
+  "@wifiInvalidSsid": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "wifiInvalidPassword": "Use 8–{max} bytes or leave the password blank.",
+  "@wifiInvalidPassword": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "bondsEmpty": "No paired phones.",
+  "bondPhoneNumber": "Phone {number}",
+  "@bondPhoneNumber": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "bondThisPhone": "This phone",
+  "bondForgetThis": "Forget this phone and disconnect?",
+  "bondForgetOther": "Forget “{name}” from this board?",
+  "@bondForgetOther": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "bondRemoveInSettings": "This phone was forgotten. Open Android Bluetooth settings and forget the board there before pairing again.",
+  "bondThisForgotten": "This phone was forgotten and the board disconnected.",
+  "boardManagementBusy": "The board is busy. Try again in a moment.",
+  "boardManagementUnsupported": "This feature is unavailable on this board.",
+  "boardManagementFailed": "Could not complete the request. Check the board connection and try again.",
+  "boardManagementNotFound": "This phone is no longer paired. Refresh to see the current list.",
+  "boardManagementRefresh": "Refresh"
 }
