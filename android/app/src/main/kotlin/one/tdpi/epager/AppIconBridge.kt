@@ -1,4 +1,4 @@
-package com.tdpi.epager.epager_app
+package one.tdpi.epager
 
 import android.content.Context
 import android.content.pm.PackageManager
@@ -24,7 +24,7 @@ import kotlin.math.roundToInt
  * cache directory. Nothing here is logged: an app id identifies the app.
  */
 object AppIconBridge : MethodChannel.MethodCallHandler {
-    private const val METHODS = "com.tdpi.epager/app_icons"
+    private const val METHODS = "one.tdpi.epager/app_icons"
     private const val SMALL_ICON_SIZE = 96
     private const val LAUNCHER_ICON_SIZE = 128
 

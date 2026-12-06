@@ -121,7 +121,7 @@ void main() {
 
     test('filters private apps, own app, ongoing and group summaries on the phone', () async {
       platform.post(notification('a', appId: 'blocked.app'));
-      platform.post(notification('b', appId: 'com.tdpi.epager.epager_app'));
+      platform.post(notification('b', appId: 'one.tdpi.epager'));
       platform.post(notification('c', ongoing: true));
       platform.post(notification('d', groupSummary: true));
       platform.post(notification('e'));
@@ -188,7 +188,7 @@ void main() {
           ignoringBatteryOptimizations: false,
           serviceEnabled: false,
         );
-        await forwarder.setAppMasked('com.tdpi.epager.epager_app', true);
+        await forwarder.setAppMasked('one.tdpi.epager', true);
         await forwarder.drain();
         board.notificationPosts.clear();
         await forwarder.sendTestNotification(title: 'Code 123456', body: 'Hello');

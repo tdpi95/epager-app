@@ -1,4 +1,4 @@
-package com.tdpi.epager.epager_app
+package one.tdpi.epager
 
 import android.companion.AssociationInfo
 import android.companion.CompanionDeviceService

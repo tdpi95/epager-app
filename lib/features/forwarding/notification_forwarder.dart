@@ -79,7 +79,7 @@ class NotificationForwarder extends ChangeNotifier {
   NotificationForwarder({
     required this.platform,
     required this.filters,
-    this.ownAppId = 'com.tdpi.epager.epager_app',
+    this.ownAppId = 'one.tdpi.epager',
     this.log = const DebugForwardingLog(),
   });
 

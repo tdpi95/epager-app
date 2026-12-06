@@ -23,7 +23,7 @@ class PlatformFeatures {
 
   Future<String?> phoneDeviceName() async {
     if (isIOS) return null; // M8 will supply the iOS device name.
-    return const MethodChannel('com.tdpi.epager/notifications')
+    return const MethodChannel('one.tdpi.epager/notifications')
         .invokeMethod<String>('phoneDeviceName');
   }
 }

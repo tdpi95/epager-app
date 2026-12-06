@@ -65,8 +65,8 @@ abstract interface class NotificationPlatform {
 class MethodChannelNotificationPlatform implements NotificationPlatform {
   const MethodChannelNotificationPlatform();
 
-  static const _methods = MethodChannel('com.tdpi.epager/notifications');
-  static const _events = EventChannel('com.tdpi.epager/notification_events');
+  static const _methods = MethodChannel('one.tdpi.epager/notifications');
+  static const _events = EventChannel('one.tdpi.epager/notification_events');
 
   @override
   Stream<NotificationPlatformEvent> get events => _events.receiveBroadcastStream().map((raw) {

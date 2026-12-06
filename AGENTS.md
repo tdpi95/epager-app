@@ -55,6 +55,9 @@ contracts.lock   pinned firmware commit + CONTRACT_VERSION
 - Contract vectors only [VERIFIED M2]: `flutter test test/contract`
 - Analyze/format [VERIFIED M11]: `flutter analyze` and `dart format --output=none --set-exit-if-changed .`
 - Android debug build [VERIFIED M11]: `flutter build apk --debug` (first run ~7 min: Gradle deps, NDK 28.2)
+- Play release bundle [VERIFIED 2026-12-06, signed with a throwaway key]: `flutter build appbundle --release`;
+  signed with the upload key from `android/key.properties` (gitignored; debug key without it),
+  docs/setup.md "Release signing"
 - CI: `.github/workflows/ci.yml` [UNVERIFIED: no GitHub remote yet; needs secret `FIRMWARE_DEPLOY_KEY`, docs/setup.md]
 - Regenerate protocol tables [VERIFIED M11]: `dart run tools/codegen/gen_registry.dart` (`--check` = drift
   check, also run by `flutter test`); output `lib/protocol/generated/registry.g.dart`, never hand-edit
@@ -89,7 +92,9 @@ contracts.lock   pinned firmware commit + CONTRACT_VERSION
   transfer-time estimates use the measured rate of that phone + board.
 - Library APIs: check the installed version's docs/source. Never invent APIs.
 - Android background limits (FGS start, CDM presence, OEM battery killers): verify per API level.
-- App ID: `com.tdpi.epager.epager_app` (prefix `com.tdpi.epager`, decided 2026-10-12).
+- App ID: `one.tdpi.epager` (Android `applicationId`, `namespace` and Kotlin package; decided
+  2026-12-06, was `com.tdpi.epager.epager_app`). Permanent once uploaded to Play. Platform channels
+  use the `one.tdpi.epager/` prefix.
 
 ## Contract handling
 - `contracts.lock` pins the firmware commit and CONTRACT_VERSION. `tools/check_contracts` fails if

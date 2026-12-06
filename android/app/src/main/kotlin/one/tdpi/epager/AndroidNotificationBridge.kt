@@ -1,4 +1,4 @@
-package com.tdpi.epager.epager_app
+package one.tdpi.epager
 
 import android.Manifest
 import android.app.NotificationChannel
@@ -22,8 +22,8 @@ import io.flutter.plugin.common.MethodChannel
 import java.lang.ref.WeakReference
 
 object AndroidNotificationBridge : MethodChannel.MethodCallHandler, EventChannel.StreamHandler {
-    private const val METHODS = "com.tdpi.epager/notifications"
-    private const val EVENTS = "com.tdpi.epager/notification_events"
+    private const val METHODS = "one.tdpi.epager/notifications"
+    private const val EVENTS = "one.tdpi.epager/notification_events"
     private const val MAX_BUFFERED_EVENTS = 100
 
     /** Channel of the test notification; the listener marks notifications on it as `selfTest`. */

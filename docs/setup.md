@@ -98,6 +98,37 @@ flutter analyze && dart format --output=none --set-exit-if-changed .
 flutter build apk --debug
 ```
 
+## Release signing (Google Play)
+
+Release builds are signed with the **upload key** from `android/key.properties`. Without that file
+they fall back to the debug key, which Play rejects. Play App Signing holds the app signing key; a
+lost upload key can be reset in Play Console (slow), so back up the keystore and its passwords.
+
+1. Create the keystore outside the repo:
+
+   ```bash
+   keytool -genkey -v -keystore ~/keys/epager-upload.jks -keyalg RSA -keysize 2048 -validity 10000 -alias upload
+   ```
+
+2. Create `android/key.properties` (gitignored, never commit it):
+
+   ```properties
+   storePassword=...
+   keyPassword=...
+   keyAlias=upload
+   storeFile=/home/<you>/keys/epager-upload.jks
+   ```
+
+   A relative `storeFile` resolves against `android/app/`.
+3. Bump the build number after `+` in `pubspec.yaml` `version:` for every upload, then:
+
+   ```bash
+   flutter build appbundle --release
+   ```
+
+   Upload `build/app/outputs/bundle/release/app-release.aab`. Check the signer with
+   `keytool -printcert -jarfile build/app/outputs/bundle/release/app-release.aab`.
+
 ## CI (GitHub Actions)
 
 `.github/workflows/ci.yml` checks out this repo as `epager-app` and the firmware at the pinned commit

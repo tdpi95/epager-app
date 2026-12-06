@@ -56,7 +56,7 @@ class FakeNotificationPlatform implements NotificationPlatform {
     post(
       AndroidNotification(
         key: 'test-${testNotifications.length}',
-        appId: 'com.tdpi.epager.epager_app',
+        appId: 'one.tdpi.epager',
         appName: 'ePager',
         title: title,
         body: body,

@@ -32,7 +32,7 @@ abstract interface class AppIconSource {
 class MethodChannelAppIconSource implements AppIconSource {
   const MethodChannelAppIconSource();
 
-  static const _channel = MethodChannel('com.tdpi.epager/app_icons');
+  static const _channel = MethodChannel('one.tdpi.epager/app_icons');
 
   @override
   Future<RgbaImage?> load(String appId, AppIconKind kind) async {
