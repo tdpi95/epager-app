@@ -12,6 +12,7 @@ import '../../ui/labels.dart';
 import '../../ui/widgets.dart';
 import '../demo/demo_views.dart';
 import '../devices/board_controller.dart';
+import '../devices/board_management_screen.dart';
 import '../forwarding/forwarding_screen.dart';
 import '../forwarding/notification_platform.dart';
 
@@ -32,14 +33,18 @@ class StatusView extends ConsumerWidget {
       );
     }
     final battery = controller.battery;
+    final canConfigure = controller.compatibility?.canConfigure ?? false;
+    final manageWifi = canConfigure && caps.hasWifiList;
+    final manageBonds = canConfigure && caps.has(Features.bonds);
+    final bondedCount = status?.bondedCount;
     final stats = [
       if (status != null) ...[
         if (status.externalPower != ExternalPower.unknown)
           status.externalPower == ExternalPower.yes
               ? _Stat(Icons.power, l.externalPower, l.powerYes)
               : _Stat(Icons.power_off_outlined, l.externalPower, l.powerNo),
-        if (status.bondedCount != null)
-          _Stat(Icons.smartphone, l.bondedCount, '${status.bondedCount}'),
+        if (!manageBonds && bondedCount != null)
+          _Stat(Icons.smartphone, l.bondedCount, '$bondedCount'),
         if (caps.has(Features.ota)) _Stat(Icons.system_update, l.otaState, _ota(l, status)),
       ],
     ];
@@ -52,7 +57,49 @@ class StatusView extends ConsumerWidget {
           charging: status?.externalPower == ExternalPower.yes,
           displayKind: _displayKind(l, caps.display),
         ),
-        if (controller.compatibility?.canConfigure ?? false)
+        if (manageWifi || manageBonds)
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+            child: Card(
+              child: Column(
+                children: [
+                  if (manageWifi)
+                    ListTile(
+                      leading: const Icon(Icons.wifi),
+                      title: Text(l.wifiNetworks),
+                      trailing: const Icon(Icons.chevron_right),
+                      onTap: controller.canWrite
+                          ? () => Navigator.of(context).push(
+                              MaterialPageRoute<void>(
+                                builder: (_) => WifiNetworksScreen(controller: controller),
+                              ),
+                            )
+                          : null,
+                    ),
+                  if (manageBonds)
+                    ListTile(
+                      leading: const Icon(Icons.smartphone),
+                      title: Text(l.bondedCount),
+                      trailing: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          if (bondedCount != null) Text('$bondedCount'),
+                          const Icon(Icons.chevron_right),
+                        ],
+                      ),
+                      onTap: controller.canWrite
+                          ? () => Navigator.of(context).push(
+                              MaterialPageRoute<void>(
+                                builder: (_) => PairedPhonesScreen(controller: controller),
+                              ),
+                            )
+                          : null,
+                    ),
+                ],
+              ),
+            ),
+          ),
+        if (canConfigure)
           NotificationSourceCard(
             capabilities: caps,
             platform: platform,

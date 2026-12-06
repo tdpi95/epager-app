@@ -209,7 +209,9 @@ void main() {
     expect(find.byKey(const ValueKey('demo-banner')), findsOneWidget);
     expect(find.text('ePager Demo Paper'), findsOneWidget);
     expect(find.text(l.phaseConnected), findsOneWidget);
-    expect(find.byKey(const ValueKey('demo-received')), findsOneWidget);
+    final received = find.byKey(const ValueKey('demo-received'));
+    await tester.scrollUntilVisible(received, 150);
+    expect(received, findsOneWidget);
 
     await tester.tap(find.byTooltip('Back'));
     await tester.pumpAndSettle();

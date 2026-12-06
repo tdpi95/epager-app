@@ -7,7 +7,6 @@ import '../../protocol/protocol.dart';
 import '../../ui/labels.dart';
 import '../../ui/widgets.dart';
 import '../devices/board_controller.dart';
-import '../devices/board_management_screen.dart';
 import 'settings_schema.dart';
 
 class SettingsView extends StatelessWidget {
@@ -19,7 +18,7 @@ class SettingsView extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final caps = controller.capabilities;
-    if (caps == null) {
+    if (caps == null || controller.config.isEmpty) {
       return ListView(
         children: [EmptyState(icon: Icons.link_off, body: l.notConnectedHint)],
       );
@@ -30,36 +29,6 @@ class SettingsView extends StatelessWidget {
       key: const ValueKey('settings-list'),
       padding: const EdgeInsets.only(top: 8, bottom: 24),
       children: [
-        if (controller.compatibility?.canConfigure ?? false) ...[
-          if (caps.hasWifiList)
-            ListTile(
-              leading: const Icon(Icons.wifi),
-              title: Text(l.wifiNetworks),
-              trailing: const Icon(Icons.chevron_right),
-              onTap: enabled
-                  ? () => Navigator.of(context).push(
-                      MaterialPageRoute<void>(
-                        builder: (_) => WifiNetworksScreen(controller: controller),
-                      ),
-                    )
-                  : null,
-            ),
-          if (caps.has(Features.bonds))
-            ListTile(
-              leading: const Icon(Icons.phone_android),
-              title: Text(l.bondedCount),
-              trailing: const Icon(Icons.chevron_right),
-              onTap: enabled
-                  ? () => Navigator.of(context).push(
-                      MaterialPageRoute<void>(
-                        builder: (_) => PairedPhonesScreen(controller: controller),
-                      ),
-                    )
-                  : null,
-            ),
-        ],
-        if (controller.config.isEmpty && !enabled)
-          EmptyState(icon: Icons.link_off, body: l.notConnectedHint),
         for (final section in sections)
           SectionCard(
             title: _sectionTitle(l, section.id),
@@ -73,18 +42,17 @@ class SettingsView extends StatelessWidget {
                 ),
             ],
           ),
-        if (controller.config.isNotEmpty)
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
-            child: Center(
-              child: TextButton.icon(
-                onPressed: enabled ? () => _reset(context) : null,
-                style: TextButton.styleFrom(foregroundColor: Theme.of(context).colorScheme.error),
-                icon: const Icon(Icons.restart_alt),
-                label: Text(l.resetSettings),
-              ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
+          child: Center(
+            child: TextButton.icon(
+              onPressed: enabled ? () => _reset(context) : null,
+              style: TextButton.styleFrom(foregroundColor: Theme.of(context).colorScheme.error),
+              icon: const Icon(Icons.restart_alt),
+              label: Text(l.resetSettings),
             ),
           ),
+        ),
       ],
     );
   }

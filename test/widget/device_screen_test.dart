@@ -109,9 +109,13 @@ void main() {
   testWidgets('Wi-Fi screen validates UTF-8 input, shows result and refreshes saved networks', (
     tester,
   ) async {
-    final board = await pumpDevice(tester, board: paper(features: Features.wifi));
+    final board = await pumpDevice(tester, board: paper(features: Features.wifi | Features.bonds));
     await openTab(tester, l.tabSettings);
-    await tester.tap(find.text(l.wifiNetworks));
+    expect(find.text(l.wifiNetworks), findsNothing);
+    expect(find.text(l.bondedCount), findsNothing);
+    await openTab(tester, l.tabStatus);
+    expect(find.text(l.bondedCount), findsOneWidget);
+    await tester.tap(find.widgetWithText(ListTile, l.wifiNetworks));
     await tester.pumpAndSettle();
     expect(find.text(l.wifiEmpty), findsOneWidget);
     for (final name in ['Office', 'Home', 'Cafe']) {
@@ -157,9 +161,11 @@ void main() {
       tester,
       board: paper(contract: '0.18.0', features: Features.wifi),
     );
-    await openTab(tester, l.tabSettings);
+    board.emit(BoardChar.status, Message(MsgType.deviceStatus, fields: {'bonded_count': 1}));
+    await settle(tester);
     expect(find.text(l.wifiNetworks), findsNothing);
-    expect(find.text(l.bondedCount), findsNothing);
+    expect(find.text(l.bondedCount), findsOneWidget);
+    expect(find.widgetWithText(ListTile, l.bondedCount), findsNothing);
     expect(board.received, contains(MsgType.configGet));
     expect(board.received, isNot(contains(MsgType.wifiList)));
     expect(board.received, isNot(contains(MsgType.bondSetName)));
@@ -185,9 +191,11 @@ void main() {
     await tester.pump(const Duration(seconds: 1));
     await settle(tester);
     expect(board.received.where((type) => type == MsgType.bondSetName), hasLength(2));
-    await openTab(tester, l.tabSettings);
+    final pairedPhones = find.widgetWithText(ListTile, l.bondedCount);
+    expect(pairedPhones, findsOneWidget);
+    expect(find.descendant(of: pairedPhones, matching: find.text('3')), findsOneWidget);
     board.nextBondStatus = StatusCode.busy;
-    await tester.tap(find.text(l.bondedCount));
+    await tester.tap(pairedPhones);
     await tester.pumpAndSettle();
     expect(find.text(l.boardManagementBusy), findsOneWidget);
     await tester.tap(find.byTooltip(l.boardManagementRefresh));
