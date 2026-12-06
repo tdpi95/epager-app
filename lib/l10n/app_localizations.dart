@@ -369,36 +369,6 @@ abstract class AppLocalizations {
   /// **'Off'**
   String get off;
 
-  /// No description provided for @otaState.
-  ///
-  /// In en, this message translates to:
-  /// **'Firmware update'**
-  String get otaState;
-
-  /// No description provided for @otaNone.
-  ///
-  /// In en, this message translates to:
-  /// **'None pending'**
-  String get otaNone;
-
-  /// No description provided for @otaPendingVerify.
-  ///
-  /// In en, this message translates to:
-  /// **'New firmware is being checked'**
-  String get otaPendingVerify;
-
-  /// No description provided for @otaRolledBack.
-  ///
-  /// In en, this message translates to:
-  /// **'Last update was rolled back'**
-  String get otaRolledBack;
-
-  /// No description provided for @otaUpdated.
-  ///
-  /// In en, this message translates to:
-  /// **'Updated'**
-  String get otaUpdated;
-
   /// No description provided for @uptime.
   ///
   /// In en, this message translates to:
@@ -1550,6 +1520,348 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Refresh'**
   String get boardManagementRefresh;
+
+  /// No description provided for @otaTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Firmware update'**
+  String get otaTitle;
+
+  /// No description provided for @otaInstalled.
+  ///
+  /// In en, this message translates to:
+  /// **'Installed'**
+  String get otaInstalled;
+
+  /// No description provided for @otaAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Available'**
+  String get otaAvailable;
+
+  /// No description provided for @otaChecking.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking for a new version…'**
+  String get otaChecking;
+
+  /// No description provided for @otaCheckAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Check again'**
+  String get otaCheckAgain;
+
+  /// No description provided for @otaUpdateAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Version {version} is available ({size}).'**
+  String otaUpdateAvailable(String version, String size);
+
+  /// No description provided for @otaInstall.
+  ///
+  /// In en, this message translates to:
+  /// **'Install'**
+  String get otaInstall;
+
+  /// No description provided for @otaReleaseNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Release notes'**
+  String get otaReleaseNotes;
+
+  /// No description provided for @otaOpenInBrowser.
+  ///
+  /// In en, this message translates to:
+  /// **'Open in browser'**
+  String get otaOpenInBrowser;
+
+  /// No description provided for @otaNoBrowser.
+  ///
+  /// In en, this message translates to:
+  /// **'No app on this phone can open the link'**
+  String get otaNoBrowser;
+
+  /// No description provided for @otaNoUpdateNotNewer.
+  ///
+  /// In en, this message translates to:
+  /// **'This board already runs the newest firmware.'**
+  String get otaNoUpdateNotNewer;
+
+  /// No description provided for @otaNoUpdateNoImage.
+  ///
+  /// In en, this message translates to:
+  /// **'There is no firmware for this board in the newest release.'**
+  String get otaNoUpdateNoImage;
+
+  /// No description provided for @otaNoUpdateContractMajor.
+  ///
+  /// In en, this message translates to:
+  /// **'The newest firmware needs a newer version of this app. Update the app first.'**
+  String get otaNoUpdateContractMajor;
+
+  /// No description provided for @otaNoUpdateAppTooOld.
+  ///
+  /// In en, this message translates to:
+  /// **'The newest firmware needs a newer version of this app. Update the app first.'**
+  String get otaNoUpdateAppTooOld;
+
+  /// No description provided for @otaNoUpdateInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'The newest release could not be read. Try again later.'**
+  String get otaNoUpdateInvalid;
+
+  /// No description provided for @otaNoUpdatePrerelease.
+  ///
+  /// In en, this message translates to:
+  /// **'The newest version is a test version and is not offered.'**
+  String get otaNoUpdatePrerelease;
+
+  /// No description provided for @otaDownloading.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloading {done} of {total}'**
+  String otaDownloading(String done, String total);
+
+  /// No description provided for @otaSending.
+  ///
+  /// In en, this message translates to:
+  /// **'Sending to the board: {percent} %'**
+  String otaSending(int percent);
+
+  /// No description provided for @otaRemaining.
+  ///
+  /// In en, this message translates to:
+  /// **'About {time} left at {rate}/s'**
+  String otaRemaining(String time, String rate);
+
+  /// No description provided for @otaKeepOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep this screen open and the phone near the board until the update finishes.'**
+  String get otaKeepOpen;
+
+  /// No description provided for @otaLeaveBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'The update is still running. Wait until it finishes.'**
+  String get otaLeaveBlocked;
+
+  /// No description provided for @otaReconnecting.
+  ///
+  /// In en, this message translates to:
+  /// **'Connection lost. Waiting for the board to continue where it stopped…'**
+  String get otaReconnecting;
+
+  /// No description provided for @otaFinishing.
+  ///
+  /// In en, this message translates to:
+  /// **'The board is checking the firmware…'**
+  String get otaFinishing;
+
+  /// No description provided for @otaLowBatteryAtFinish.
+  ///
+  /// In en, this message translates to:
+  /// **'The board\'s battery is too low to install the update. Plug the board in, then try again. The firmware it received is kept.'**
+  String get otaLowBatteryAtFinish;
+
+  /// No description provided for @otaRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get otaRetry;
+
+  /// No description provided for @otaCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get otaCancel;
+
+  /// No description provided for @otaRestarting.
+  ///
+  /// In en, this message translates to:
+  /// **'The board is restarting with the new firmware…'**
+  String get otaRestarting;
+
+  /// No description provided for @otaVerifying.
+  ///
+  /// In en, this message translates to:
+  /// **'The new firmware is starting and checking itself…'**
+  String get otaVerifying;
+
+  /// No description provided for @otaDone.
+  ///
+  /// In en, this message translates to:
+  /// **'The board now runs firmware {version}.'**
+  String otaDone(String version);
+
+  /// No description provided for @otaRolledBackResult.
+  ///
+  /// In en, this message translates to:
+  /// **'The new firmware failed its self-check, so the board went back to the previous version.'**
+  String get otaRolledBackResult;
+
+  /// No description provided for @otaFailVersionRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'The board refused this version: it is not newer than the one it runs.'**
+  String get otaFailVersionRejected;
+
+  /// No description provided for @otaFailLowBattery.
+  ///
+  /// In en, this message translates to:
+  /// **'The board\'s battery is too low for an update. Plug the board in and try again.'**
+  String get otaFailLowBattery;
+
+  /// No description provided for @otaFailSignature.
+  ///
+  /// In en, this message translates to:
+  /// **'The board refused the firmware: its signature is missing or not trusted.'**
+  String get otaFailSignature;
+
+  /// No description provided for @otaFailImage.
+  ///
+  /// In en, this message translates to:
+  /// **'The board refused the firmware: the file is not a valid firmware image.'**
+  String get otaFailImage;
+
+  /// No description provided for @otaFailTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'The firmware is too large for this board.'**
+  String get otaFailTooLarge;
+
+  /// No description provided for @otaFailBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'The board is busy installing an update it downloaded itself. Try again after it restarts.'**
+  String get otaFailBusy;
+
+  /// No description provided for @otaFailUnsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'This board cannot be updated from the app. Update it over USB.'**
+  String get otaFailUnsupported;
+
+  /// No description provided for @otaFailChecksum.
+  ///
+  /// In en, this message translates to:
+  /// **'The firmware was damaged on the way to the board. Try again.'**
+  String get otaFailChecksum;
+
+  /// No description provided for @otaFailBoard.
+  ///
+  /// In en, this message translates to:
+  /// **'The board refused the update ({status}).'**
+  String otaFailBoard(String status);
+
+  /// No description provided for @otaFailNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not reach the firmware server. Check the internet connection and try again.'**
+  String get otaFailNetwork;
+
+  /// No description provided for @otaFailNoManifest.
+  ///
+  /// In en, this message translates to:
+  /// **'No firmware release was found.'**
+  String get otaFailNoManifest;
+
+  /// No description provided for @otaFailDownloadCorrupt.
+  ///
+  /// In en, this message translates to:
+  /// **'The downloaded firmware does not match the release. Try again.'**
+  String get otaFailDownloadCorrupt;
+
+  /// No description provided for @otaFailUnsigned.
+  ///
+  /// In en, this message translates to:
+  /// **'This file is not signed firmware, so the board would refuse it.'**
+  String get otaFailUnsigned;
+
+  /// No description provided for @otaFailNotImage.
+  ///
+  /// In en, this message translates to:
+  /// **'This file is not a firmware image.'**
+  String get otaFailNotImage;
+
+  /// No description provided for @otaFailPhoneBattery.
+  ///
+  /// In en, this message translates to:
+  /// **'Your phone\'s battery is at {level} %. Charge it to at least {minimum} % or plug it in, then try again.'**
+  String otaFailPhoneBattery(int level, int minimum);
+
+  /// No description provided for @otaFailBoardLost.
+  ///
+  /// In en, this message translates to:
+  /// **'The board did not reconnect in time. Check that it is on and nearby, then check its firmware version.'**
+  String get otaFailBoardLost;
+
+  /// No description provided for @otaFailNoVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'This file has no firmware version in it.'**
+  String get otaFailNoVersion;
+
+  /// No description provided for @otaBoardBattery.
+  ///
+  /// In en, this message translates to:
+  /// **'Board battery: {level} %'**
+  String otaBoardBattery(int level);
+
+  /// No description provided for @otaDeveloperMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Developer mode'**
+  String get otaDeveloperMode;
+
+  /// No description provided for @otaDeveloperModeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'For this app session: test versions, files from the phone, and unsigned images.'**
+  String get otaDeveloperModeHint;
+
+  /// No description provided for @otaPickFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a firmware file'**
+  String get otaPickFile;
+
+  /// No description provided for @otaLocalFile.
+  ///
+  /// In en, this message translates to:
+  /// **'File: {name}'**
+  String otaLocalFile(String name);
+
+  /// No description provided for @otaLocalVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'Version in the file: {version}'**
+  String otaLocalVersion(String version);
+
+  /// No description provided for @otaLocalSigned.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed image'**
+  String get otaLocalSigned;
+
+  /// No description provided for @otaLocalUnsigned.
+  ///
+  /// In en, this message translates to:
+  /// **'Unsigned image: a board with signature checks will refuse it.'**
+  String get otaLocalUnsigned;
+
+  /// No description provided for @otaLocalInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Not a firmware image: the board will refuse it.'**
+  String get otaLocalInvalid;
+
+  /// No description provided for @otaUpdateFirmwareAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Update firmware'**
+  String get otaUpdateFirmwareAction;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

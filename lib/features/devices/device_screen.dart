@@ -8,6 +8,7 @@ import '../../protocol/protocol.dart';
 import '../../ui/widgets.dart';
 import '../apps/apps_view.dart';
 import '../demo/demo_views.dart';
+import '../ota/ota_screen.dart';
 import '../settings/settings_view.dart';
 import '../status/status_view.dart';
 import 'board_controller.dart';
@@ -87,7 +88,10 @@ class _DeviceScreenState extends State<DeviceScreen> {
           children: [
             if (_c.endpoint is DemoEndpoint) const DemoBanner(),
             ConnectionBar(controller: _c),
-            CompatibilityBanner(compatibility: _c.compatibility),
+            CompatibilityBanner(
+              compatibility: _c.compatibility,
+              onUpdateFirmware: canOfferOta(_c) ? () => openOtaScreen(context, _c) : null,
+            ),
             Expanded(
               child: AnimatedSwitcher(
                 duration: const Duration(milliseconds: 200),
@@ -233,9 +237,12 @@ class ConnectionBar extends StatelessWidget {
 
 /// "Update firmware" / "update app" when the contract major differs (protocol.md §4).
 class CompatibilityBanner extends StatelessWidget {
-  const CompatibilityBanner({super.key, required this.compatibility});
+  const CompatibilityBanner({super.key, required this.compatibility, this.onUpdateFirmware});
 
   final Compatibility? compatibility;
+
+  /// Opens the firmware update; shown when the board's firmware is the older side.
+  final VoidCallback? onUpdateFirmware;
 
   @override
   Widget build(BuildContext context) {
@@ -257,6 +264,9 @@ class CompatibilityBanner extends StatelessWidget {
       text: text,
       background: warning ? scheme.errorContainer : scheme.secondaryContainer,
       foreground: warning ? scheme.onErrorContainer : scheme.onSecondaryContainer,
+      action: compat.status == CompatibilityStatus.updateFirmware && onUpdateFirmware != null
+          ? TextButton(onPressed: onUpdateFirmware, child: Text(l.otaUpdateFirmwareAction))
+          : null,
     );
   }
 }

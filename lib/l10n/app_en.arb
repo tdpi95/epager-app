@@ -81,11 +81,6 @@
   "powerNo": "Not connected",
   "bondedCount": "Paired phones",
   "off": "Off",
-  "otaState": "Firmware update",
-  "otaNone": "None pending",
-  "otaPendingVerify": "New firmware is being checked",
-  "otaRolledBack": "Last update was rolled back",
-  "otaUpdated": "Updated",
   "uptime": "Running for",
   "firmwareVersion": "Firmware",
   "contractVersion": "Protocol",
@@ -432,5 +427,144 @@
   "boardManagementUnsupported": "This feature is unavailable on this board.",
   "boardManagementFailed": "Could not complete the request. Check the board connection and try again.",
   "boardManagementNotFound": "This phone is no longer paired. Refresh to see the current list.",
-  "boardManagementRefresh": "Refresh"
+  "boardManagementRefresh": "Refresh",
+  "otaTitle": "Firmware update",
+  "otaInstalled": "Installed",
+  "otaAvailable": "Available",
+  "otaChecking": "Checking for a new version…",
+  "otaCheckAgain": "Check again",
+  "otaUpdateAvailable": "Version {version} is available ({size}).",
+  "@otaUpdateAvailable": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "otaInstall": "Install",
+  "otaReleaseNotes": "Release notes",
+  "otaOpenInBrowser": "Open in browser",
+  "otaNoBrowser": "No app on this phone can open the link",
+  "otaNoUpdateNotNewer": "This board already runs the newest firmware.",
+  "otaNoUpdateNoImage": "There is no firmware for this board in the newest release.",
+  "otaNoUpdateContractMajor": "The newest firmware needs a newer version of this app. Update the app first.",
+  "otaNoUpdateAppTooOld": "The newest firmware needs a newer version of this app. Update the app first.",
+  "otaNoUpdateInvalid": "The newest release could not be read. Try again later.",
+  "otaNoUpdatePrerelease": "The newest version is a test version and is not offered.",
+  "otaDownloading": "Downloading {done} of {total}",
+  "@otaDownloading": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "otaSending": "Sending to the board: {percent} %",
+  "@otaSending": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "otaRemaining": "About {time} left at {rate}/s",
+  "@otaRemaining": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "otaKeepOpen": "Keep this screen open and the phone near the board until the update finishes.",
+  "otaLeaveBlocked": "The update is still running. Wait until it finishes.",
+  "otaReconnecting": "Connection lost. Waiting for the board to continue where it stopped…",
+  "otaFinishing": "The board is checking the firmware…",
+  "otaLowBatteryAtFinish": "The board's battery is too low to install the update. Plug the board in, then try again. The firmware it received is kept.",
+  "otaRetry": "Try again",
+  "otaCancel": "Cancel",
+  "otaRestarting": "The board is restarting with the new firmware…",
+  "otaVerifying": "The new firmware is starting and checking itself…",
+  "otaDone": "The board now runs firmware {version}.",
+  "@otaDone": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "otaRolledBackResult": "The new firmware failed its self-check, so the board went back to the previous version.",
+  "otaFailVersionRejected": "The board refused this version: it is not newer than the one it runs.",
+  "otaFailLowBattery": "The board's battery is too low for an update. Plug the board in and try again.",
+  "otaFailSignature": "The board refused the firmware: its signature is missing or not trusted.",
+  "otaFailImage": "The board refused the firmware: the file is not a valid firmware image.",
+  "otaFailTooLarge": "The firmware is too large for this board.",
+  "otaFailBusy": "The board is busy installing an update it downloaded itself. Try again after it restarts.",
+  "otaFailUnsupported": "This board cannot be updated from the app. Update it over USB.",
+  "otaFailChecksum": "The firmware was damaged on the way to the board. Try again.",
+  "otaFailBoard": "The board refused the update ({status}).",
+  "@otaFailBoard": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "otaFailNetwork": "Could not reach the firmware server. Check the internet connection and try again.",
+  "otaFailNoManifest": "No firmware release was found.",
+  "otaFailDownloadCorrupt": "The downloaded firmware does not match the release. Try again.",
+  "otaFailUnsigned": "This file is not signed firmware, so the board would refuse it.",
+  "otaFailNotImage": "This file is not a firmware image.",
+  "otaFailPhoneBattery": "Your phone's battery is at {level} %. Charge it to at least {minimum} % or plug it in, then try again.",
+  "@otaFailPhoneBattery": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      },
+      "minimum": {
+        "type": "int"
+      }
+    }
+  },
+  "otaFailBoardLost": "The board did not reconnect in time. Check that it is on and nearby, then check its firmware version.",
+  "otaFailNoVersion": "This file has no firmware version in it.",
+  "otaBoardBattery": "Board battery: {level} %",
+  "@otaBoardBattery": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "otaDeveloperMode": "Developer mode",
+  "otaDeveloperModeHint": "For this app session: test versions, files from the phone, and unsigned images.",
+  "otaPickFile": "Choose a firmware file",
+  "otaLocalFile": "File: {name}",
+  "@otaLocalFile": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "otaLocalVersion": "Version in the file: {version}",
+  "@otaLocalVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "otaLocalSigned": "Signed image",
+  "otaLocalUnsigned": "Unsigned image: a board with signature checks will refuse it.",
+  "otaLocalInvalid": "Not a firmware image: the board will refuse it.",
+  "otaUpdateFirmwareAction": "Update firmware"
 }

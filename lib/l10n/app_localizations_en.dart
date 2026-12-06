@@ -160,21 +160,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get off => 'Off';
 
   @override
-  String get otaState => 'Firmware update';
-
-  @override
-  String get otaNone => 'None pending';
-
-  @override
-  String get otaPendingVerify => 'New firmware is being checked';
-
-  @override
-  String get otaRolledBack => 'Last update was rolled back';
-
-  @override
-  String get otaUpdated => 'Updated';
-
-  @override
   String get uptime => 'Running for';
 
   @override
@@ -826,4 +811,210 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get boardManagementRefresh => 'Refresh';
+
+  @override
+  String get otaTitle => 'Firmware update';
+
+  @override
+  String get otaInstalled => 'Installed';
+
+  @override
+  String get otaAvailable => 'Available';
+
+  @override
+  String get otaChecking => 'Checking for a new version…';
+
+  @override
+  String get otaCheckAgain => 'Check again';
+
+  @override
+  String otaUpdateAvailable(String version, String size) {
+    return 'Version $version is available ($size).';
+  }
+
+  @override
+  String get otaInstall => 'Install';
+
+  @override
+  String get otaReleaseNotes => 'Release notes';
+
+  @override
+  String get otaOpenInBrowser => 'Open in browser';
+
+  @override
+  String get otaNoBrowser => 'No app on this phone can open the link';
+
+  @override
+  String get otaNoUpdateNotNewer => 'This board already runs the newest firmware.';
+
+  @override
+  String get otaNoUpdateNoImage => 'There is no firmware for this board in the newest release.';
+
+  @override
+  String get otaNoUpdateContractMajor =>
+      'The newest firmware needs a newer version of this app. Update the app first.';
+
+  @override
+  String get otaNoUpdateAppTooOld =>
+      'The newest firmware needs a newer version of this app. Update the app first.';
+
+  @override
+  String get otaNoUpdateInvalid => 'The newest release could not be read. Try again later.';
+
+  @override
+  String get otaNoUpdatePrerelease => 'The newest version is a test version and is not offered.';
+
+  @override
+  String otaDownloading(String done, String total) {
+    return 'Downloading $done of $total';
+  }
+
+  @override
+  String otaSending(int percent) {
+    return 'Sending to the board: $percent %';
+  }
+
+  @override
+  String otaRemaining(String time, String rate) {
+    return 'About $time left at $rate/s';
+  }
+
+  @override
+  String get otaKeepOpen =>
+      'Keep this screen open and the phone near the board until the update finishes.';
+
+  @override
+  String get otaLeaveBlocked => 'The update is still running. Wait until it finishes.';
+
+  @override
+  String get otaReconnecting =>
+      'Connection lost. Waiting for the board to continue where it stopped…';
+
+  @override
+  String get otaFinishing => 'The board is checking the firmware…';
+
+  @override
+  String get otaLowBatteryAtFinish =>
+      'The board\'s battery is too low to install the update. Plug the board in, then try again. The firmware it received is kept.';
+
+  @override
+  String get otaRetry => 'Try again';
+
+  @override
+  String get otaCancel => 'Cancel';
+
+  @override
+  String get otaRestarting => 'The board is restarting with the new firmware…';
+
+  @override
+  String get otaVerifying => 'The new firmware is starting and checking itself…';
+
+  @override
+  String otaDone(String version) {
+    return 'The board now runs firmware $version.';
+  }
+
+  @override
+  String get otaRolledBackResult =>
+      'The new firmware failed its self-check, so the board went back to the previous version.';
+
+  @override
+  String get otaFailVersionRejected =>
+      'The board refused this version: it is not newer than the one it runs.';
+
+  @override
+  String get otaFailLowBattery =>
+      'The board\'s battery is too low for an update. Plug the board in and try again.';
+
+  @override
+  String get otaFailSignature =>
+      'The board refused the firmware: its signature is missing or not trusted.';
+
+  @override
+  String get otaFailImage =>
+      'The board refused the firmware: the file is not a valid firmware image.';
+
+  @override
+  String get otaFailTooLarge => 'The firmware is too large for this board.';
+
+  @override
+  String get otaFailBusy =>
+      'The board is busy installing an update it downloaded itself. Try again after it restarts.';
+
+  @override
+  String get otaFailUnsupported => 'This board cannot be updated from the app. Update it over USB.';
+
+  @override
+  String get otaFailChecksum => 'The firmware was damaged on the way to the board. Try again.';
+
+  @override
+  String otaFailBoard(String status) {
+    return 'The board refused the update ($status).';
+  }
+
+  @override
+  String get otaFailNetwork =>
+      'Could not reach the firmware server. Check the internet connection and try again.';
+
+  @override
+  String get otaFailNoManifest => 'No firmware release was found.';
+
+  @override
+  String get otaFailDownloadCorrupt =>
+      'The downloaded firmware does not match the release. Try again.';
+
+  @override
+  String get otaFailUnsigned => 'This file is not signed firmware, so the board would refuse it.';
+
+  @override
+  String get otaFailNotImage => 'This file is not a firmware image.';
+
+  @override
+  String otaFailPhoneBattery(int level, int minimum) {
+    return 'Your phone\'s battery is at $level %. Charge it to at least $minimum % or plug it in, then try again.';
+  }
+
+  @override
+  String get otaFailBoardLost =>
+      'The board did not reconnect in time. Check that it is on and nearby, then check its firmware version.';
+
+  @override
+  String get otaFailNoVersion => 'This file has no firmware version in it.';
+
+  @override
+  String otaBoardBattery(int level) {
+    return 'Board battery: $level %';
+  }
+
+  @override
+  String get otaDeveloperMode => 'Developer mode';
+
+  @override
+  String get otaDeveloperModeHint =>
+      'For this app session: test versions, files from the phone, and unsigned images.';
+
+  @override
+  String get otaPickFile => 'Choose a firmware file';
+
+  @override
+  String otaLocalFile(String name) {
+    return 'File: $name';
+  }
+
+  @override
+  String otaLocalVersion(String version) {
+    return 'Version in the file: $version';
+  }
+
+  @override
+  String get otaLocalSigned => 'Signed image';
+
+  @override
+  String get otaLocalUnsigned => 'Unsigned image: a board with signature checks will refuse it.';
+
+  @override
+  String get otaLocalInvalid => 'Not a firmware image: the board will refuse it.';
+
+  @override
+  String get otaUpdateFirmwareAction => 'Update firmware';
 }

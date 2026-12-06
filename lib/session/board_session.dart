@@ -159,7 +159,9 @@ class BoardSession {
     if (spec == null || spec.kind != MessageKind.request) {
       throw ArgumentError.value(type, 'type', 'not a request');
     }
-    if (!canConfigure && !_isTransfer(spec)) throw ReadOnlySessionException(spec.name);
+    if (!canConfigure && !_isFirmwareTransfer(spec, fields)) {
+      throw ReadOnlySessionException(spec.name);
+    }
     final target = char ?? _charFor(spec.channel);
     final reqId = _takeReqId(target);
     final bytes = encodeMessage(Message(type, reqId: reqId, fields: fields));
@@ -188,7 +190,9 @@ class BoardSession {
   /// Writes one message without waiting for an answer (`XFER_CHUNK`, answered by `XFER_ACK`).
   Future<void> send(int type, Map<String, Object> fields, {bool withoutResponse = true}) async {
     final spec = messageSpecs[type]!;
-    if (!canConfigure && !_isTransfer(spec)) throw ReadOnlySessionException(spec.name);
+    if (!canConfigure && !_isFirmwareTransfer(spec, fields)) {
+      throw ReadOnlySessionException(spec.name);
+    }
     final target = _charFor(spec.channel);
     final bytes = encodeMessage(Message(type, reqId: _takeReqId(target), fields: fields));
     await _writeSegments(target, bytes, withoutResponse: withoutResponse);
@@ -210,9 +214,11 @@ class BoardSession {
     return value.length == 1 && value[0] <= 100 ? value[0] : null;
   }
 
-  // protocol.md §4: XFER_* stays allowed so an incompatible board can still be updated.
-  // The firmware-only restriction is enforced by the OTA flow (M6).
-  static bool _isTransfer(MessageSpec spec) => spec.name.startsWith('XFER_');
+  // protocol.md §4: an incompatible board still takes XFER_* firmware updates. Only XFER_BEGIN
+  // names the kind; the other XFER_* messages act on the session it started.
+  static bool _isFirmwareTransfer(MessageSpec spec, Map<String, Object>? fields) =>
+      spec.name.startsWith('XFER_') &&
+      (spec.id != MsgType.xferBegin || fields?['kind'] == TransferKind.firmware);
 
   static BoardChar _charFor(Channel channel) => switch (channel) {
     Channel.any || Channel.config => BoardChar.config,

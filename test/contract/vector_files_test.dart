@@ -17,12 +17,12 @@ const covered = {
   'crc32.json': 'crc32_vectors_test.dart',
   'transfer.json': 'transfer_vectors_test.dart',
   'app_icons.json': 'app_icons_vectors_test.dart',
+  'releases.json': 'releases_vectors_test.dart',
 };
 
 /// app-scope vector files whose code is not written yet, with the milestone that adds it. Move a
 /// file to [covered] when its test exists.
 const deferred = {
-  'releases.json': 'M6 (OTA: release manifest and image selection)',
   'clock_faces.json': 'clock faces (parse, options, eval, gallery; not scheduled, PLAN §8 Q13)',
 };
 

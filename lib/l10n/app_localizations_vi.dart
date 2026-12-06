@@ -160,21 +160,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get off => 'Tắt';
 
   @override
-  String get otaState => 'Cập nhật firmware';
-
-  @override
-  String get otaNone => 'Không có';
-
-  @override
-  String get otaPendingVerify => 'Đang kiểm tra firmware mới';
-
-  @override
-  String get otaRolledBack => 'Lần cập nhật trước đã bị hoàn tác';
-
-  @override
-  String get otaUpdated => 'Đã cập nhật';
-
-  @override
   String get uptime => 'Thời gian chạy';
 
   @override
@@ -816,4 +801,209 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get boardManagementRefresh => 'Làm mới';
+
+  @override
+  String get otaTitle => 'Cập nhật firmware';
+
+  @override
+  String get otaInstalled => 'Đang dùng';
+
+  @override
+  String get otaAvailable => 'Bản mới';
+
+  @override
+  String get otaChecking => 'Đang kiểm tra phiên bản mới…';
+
+  @override
+  String get otaCheckAgain => 'Kiểm tra lại';
+
+  @override
+  String otaUpdateAvailable(String version, String size) {
+    return 'Đã có phiên bản $version ($size).';
+  }
+
+  @override
+  String get otaInstall => 'Cài đặt';
+
+  @override
+  String get otaReleaseNotes => 'Ghi chú phát hành';
+
+  @override
+  String get otaOpenInBrowser => 'Mở trong trình duyệt';
+
+  @override
+  String get otaNoBrowser => 'Không có ứng dụng nào trên điện thoại mở được liên kết';
+
+  @override
+  String get otaNoUpdateNotNewer => 'Bo mạch đã chạy firmware mới nhất.';
+
+  @override
+  String get otaNoUpdateNoImage => 'Bản phát hành mới nhất không có firmware cho bo mạch này.';
+
+  @override
+  String get otaNoUpdateContractMajor =>
+      'Firmware mới nhất cần phiên bản ứng dụng mới hơn. Hãy cập nhật ứng dụng trước.';
+
+  @override
+  String get otaNoUpdateAppTooOld =>
+      'Firmware mới nhất cần phiên bản ứng dụng mới hơn. Hãy cập nhật ứng dụng trước.';
+
+  @override
+  String get otaNoUpdateInvalid => 'Không đọc được bản phát hành mới nhất. Hãy thử lại sau.';
+
+  @override
+  String get otaNoUpdatePrerelease =>
+      'Phiên bản mới nhất là bản thử nghiệm nên không được đề xuất.';
+
+  @override
+  String otaDownloading(String done, String total) {
+    return 'Đang tải $done / $total';
+  }
+
+  @override
+  String otaSending(int percent) {
+    return 'Đang gửi đến bo mạch: $percent %';
+  }
+
+  @override
+  String otaRemaining(String time, String rate) {
+    return 'Còn khoảng $time, tốc độ $rate/s';
+  }
+
+  @override
+  String get otaKeepOpen =>
+      'Hãy giữ màn hình này mở và để điện thoại gần bo mạch cho đến khi cập nhật xong.';
+
+  @override
+  String get otaLeaveBlocked => 'Đang cập nhật. Hãy chờ đến khi xong.';
+
+  @override
+  String get otaReconnecting => 'Mất kết nối. Đang chờ bo mạch để tiếp tục từ chỗ đã dừng…';
+
+  @override
+  String get otaFinishing => 'Bo mạch đang kiểm tra firmware…';
+
+  @override
+  String get otaLowBatteryAtFinish =>
+      'Pin bo mạch quá yếu để cài bản cập nhật. Hãy cắm sạc cho bo mạch rồi thử lại. Firmware đã nhận vẫn được giữ.';
+
+  @override
+  String get otaRetry => 'Thử lại';
+
+  @override
+  String get otaCancel => 'Hủy';
+
+  @override
+  String get otaRestarting => 'Bo mạch đang khởi động lại với firmware mới…';
+
+  @override
+  String get otaVerifying => 'Firmware mới đang khởi động và tự kiểm tra…';
+
+  @override
+  String otaDone(String version) {
+    return 'Bo mạch đang chạy firmware $version.';
+  }
+
+  @override
+  String get otaRolledBackResult =>
+      'Firmware mới không qua được bước tự kiểm tra nên bo mạch đã quay về phiên bản trước.';
+
+  @override
+  String get otaFailVersionRejected =>
+      'Bo mạch từ chối phiên bản này vì nó không mới hơn phiên bản đang chạy.';
+
+  @override
+  String get otaFailLowBattery =>
+      'Pin bo mạch quá yếu để cập nhật. Hãy cắm sạc cho bo mạch rồi thử lại.';
+
+  @override
+  String get otaFailSignature =>
+      'Bo mạch từ chối firmware: thiếu chữ ký hoặc chữ ký không được tin cậy.';
+
+  @override
+  String get otaFailImage => 'Bo mạch từ chối firmware: tệp không phải ảnh firmware hợp lệ.';
+
+  @override
+  String get otaFailTooLarge => 'Firmware quá lớn cho bo mạch này.';
+
+  @override
+  String get otaFailBusy =>
+      'Bo mạch đang cài bản cập nhật tự tải về. Hãy thử lại sau khi bo mạch khởi động lại.';
+
+  @override
+  String get otaFailUnsupported =>
+      'Không thể cập nhật bo mạch này từ ứng dụng. Hãy cập nhật qua USB.';
+
+  @override
+  String get otaFailChecksum => 'Firmware bị hỏng trên đường gửi đến bo mạch. Hãy thử lại.';
+
+  @override
+  String otaFailBoard(String status) {
+    return 'Bo mạch từ chối bản cập nhật ($status).';
+  }
+
+  @override
+  String get otaFailNetwork =>
+      'Không kết nối được máy chủ firmware. Hãy kiểm tra Internet rồi thử lại.';
+
+  @override
+  String get otaFailNoManifest => 'Không tìm thấy bản phát hành firmware nào.';
+
+  @override
+  String get otaFailDownloadCorrupt => 'Firmware tải về không khớp với bản phát hành. Hãy thử lại.';
+
+  @override
+  String get otaFailUnsigned => 'Tệp này không phải firmware đã ký nên bo mạch sẽ từ chối.';
+
+  @override
+  String get otaFailNotImage => 'Tệp này không phải ảnh firmware.';
+
+  @override
+  String otaFailPhoneBattery(int level, int minimum) {
+    return 'Pin điện thoại còn $level %. Hãy sạc lên ít nhất $minimum % hoặc cắm sạc rồi thử lại.';
+  }
+
+  @override
+  String get otaFailBoardLost =>
+      'Bo mạch không kết nối lại kịp. Hãy kiểm tra bo mạch đang bật và ở gần, rồi xem lại phiên bản firmware.';
+
+  @override
+  String get otaFailNoVersion => 'Tệp này không chứa phiên bản firmware.';
+
+  @override
+  String otaBoardBattery(int level) {
+    return 'Pin bo mạch: $level %';
+  }
+
+  @override
+  String get otaDeveloperMode => 'Chế độ nhà phát triển';
+
+  @override
+  String get otaDeveloperModeHint =>
+      'Trong phiên dùng ứng dụng này: bản thử nghiệm, tệp trên điện thoại và ảnh chưa ký.';
+
+  @override
+  String get otaPickFile => 'Chọn tệp firmware';
+
+  @override
+  String otaLocalFile(String name) {
+    return 'Tệp: $name';
+  }
+
+  @override
+  String otaLocalVersion(String version) {
+    return 'Phiên bản trong tệp: $version';
+  }
+
+  @override
+  String get otaLocalSigned => 'Ảnh đã ký';
+
+  @override
+  String get otaLocalUnsigned => 'Ảnh chưa ký: bo mạch có kiểm tra chữ ký sẽ từ chối.';
+
+  @override
+  String get otaLocalInvalid => 'Không phải ảnh firmware: bo mạch sẽ từ chối.';
+
+  @override
+  String get otaUpdateFirmwareAction => 'Cập nhật firmware';
 }

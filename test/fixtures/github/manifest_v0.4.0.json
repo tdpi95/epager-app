@@ -1,0 +1,22 @@
+{
+  "manifest_version": 1,
+  "version": "0.4.0",
+  "contract_version": "0.19.0",
+  "images": [
+    {
+      "board_id": "waveshare_s3_epaper_154_v2",
+      "variant": "paper",
+      "file": "epager-waveshare_s3_epaper_154_v2-0.4.0.bin",
+      "size": 1642496,
+      "sha256": "098ba2bdc33739ae9094f46c66f9b98278f52ec2f351697edcad790034edc6bd"
+    },
+    {
+      "board_id": "ostb_xiaozhi_3st",
+      "variant": "lcd",
+      "file": "epager-ostb_xiaozhi_3st-0.4.0.bin",
+      "size": 2953216,
+      "sha256": "06644a827b7d11a26f923a0b5952985b2885942de2ba449ea3c08d6088c12cf0"
+    }
+  ],
+  "notes_url": "https://github.com/tdpi95/epager-firmware/releases/tag/v0.4.0"
+}

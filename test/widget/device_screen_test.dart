@@ -153,13 +153,13 @@ void main() {
     final wifiTile = find.widgetWithText(Card, l.wifiNetworks);
     final phonesTile = find.widgetWithText(Card, l.bondedCount);
     final powerTile = find.widgetWithText(Card, l.externalPower);
-    final otaTile = find.widgetWithText(Card, l.otaState);
     await tester.scrollUntilVisible(wifiTile, 100);
-    expect(tester.getTopLeft(phonesTile).dy, tester.getTopLeft(powerTile).dy);
-    expect(tester.getTopLeft(wifiTile).dy, greaterThan(tester.getBottomLeft(phonesTile).dy));
-    expect(tester.getTopLeft(wifiTile).dx, tester.getTopLeft(phonesTile).dx);
-    expect(tester.getTopRight(wifiTile).dx, tester.getTopRight(powerTile).dx);
-    expect(tester.getTopLeft(otaTile).dy, greaterThan(tester.getBottomLeft(wifiTile).dy));
+    // Saved networks and paired phones share the top row; power starts the next one.
+    expect(tester.getTopLeft(wifiTile).dy, tester.getTopLeft(phonesTile).dy);
+    expect(tester.getTopRight(wifiTile).dx, lessThan(tester.getTopLeft(phonesTile).dx));
+    expect(tester.getTopLeft(powerTile).dy, greaterThan(tester.getBottomLeft(wifiTile).dy));
+    expect(tester.getTopLeft(powerTile).dx, tester.getTopLeft(wifiTile).dx);
+    expect(find.byIcon(Icons.system_update), findsNothing, reason: 'no firmware update tile');
     expect(find.descendant(of: wifiTile, matching: find.text(l.wifiUnconfigured)), findsOneWidget);
     await tester.tap(wifiTile);
     await tester.pumpAndSettle();

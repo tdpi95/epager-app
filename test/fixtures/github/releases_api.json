@@ -1,0 +1,275 @@
+[
+  {
+    "tag_name": "v0.4.0",
+    "name": "ePager firmware v0.4.0",
+    "prerelease": false,
+    "draft": false,
+    "published_at": "2026-12-03T07:35:28Z",
+    "assets": [
+      {
+        "name": "epager-lcd-0.4.0.elf",
+        "size": 18282364,
+        "browser_download_url": "https://github.com/tdpi95/epager-firmware/releases/download/v0.4.0/epager-lcd-0.4.0.elf"
+      },
+      {
+        "name": "epager-ostb_xiaozhi_3st-0.4.0.bin",
+        "size": 2953216,
+        "browser_download_url": "https://github.com/tdpi95/epager-firmware/releases/download/v0.4.0/epager-ostb_xiaozhi_3st-0.4.0.bin"
+      },
+      {
+        "name": "epager-paper-0.4.0.elf",
+        "size": 16915100,
+        "browser_download_url": "https://github.com/tdpi95/epager-firmware/releases/download/v0.4.0/epager-paper-0.4.0.elf"
+      },
+      {
+        "name": "epager-waveshare_s3_epaper_154_v2-0.4.0.bin",
+        "size": 1642496,
+        "browser_download_url": "https://github.com/tdpi95/epager-firmware/releases/download/v0.4.0/epager-waveshare_s3_epaper_154_v2-0.4.0.bin"
+      },
+      {
+        "name": "manifest.json",
+        "size": 666,
+        "browser_download_url": "https://github.com/tdpi95/epager-firmware/releases/download/v0.4.0/manifest.json"
+      },
+      {
+        "name": "SHA256SUMS",
+        "size": 466,
+        "browser_download_url": "https://github.com/tdpi95/epager-firmware/releases/download/v0.4.0/SHA256SUMS"
+      }
+    ]
+  },
+  {
+    "tag_name": "v0.3.2",
+    "name": "ePager firmware v0.3.2",
+    "prerelease": false,
+    "draft": false,
+    "published_at": "2026-11-17T16:16:49Z",
+    "assets": [
+      {
+        "name": "epager-lcd-0.3.2.elf",
+        "size": 18256464,
+        "browser_download_url": "https://github.com/tdpi95/epager-firmware/releases/download/v0.3.2/epager-lcd-0.3.2.elf"
+      },
+      {
+        "name": "epager-ostb_xiaozhi_3st-0.3.2.bin",
+        "size": 2953216,
+        "browser_download_url": "https://github.com/tdpi95/epager-firmware/releases/download/v0.3.2/epager-ostb_xiaozhi_3st-0.3.2.bin"
+      },
+      {
+        "name": "epager-paper-0.3.2.elf",
+        "size": 16889232,
+        "browser_download_url": "https://github.com/tdpi95/epager-firmware/releases/download/v0.3.2/epager-paper-0.3.2.elf"
+      },
+      {
+        "name": "epager-waveshare_s3_epaper_154_v2-0.3.2.bin",
+        "size": 1642496,
+        "browser_download_url": "https://github.com/tdpi95/epager-firmware/releases/download/v0.3.2/epager-waveshare_s3_epaper_154_v2-0.3.2.bin"
+      },
+      {
+        "name": "manifest.json",
+        "size": 666,
+        "browser_download_url": "https://github.com/tdpi95/epager-firmware/releases/download/v0.3.2/manifest.json"
+      },
+      {
+        "name": "SHA256SUMS",
+        "size": 466,
+        "browser_download_url": "https://github.com/tdpi95/epager-firmware/releases/download/v0.3.2/SHA256SUMS"
+      }
+    ]
+  },
+  {
+    "tag_name": "v0.3.1",
+    "name": "ePager firmware v0.3.1",
+    "prerelease": false,
+    "draft": false,
+    "published_at": "2026-11-16T15:39:37Z",
+    "assets": [
+      {
+        "name": "epager-lcd-0.3.1.elf",
+        "size": 18256368,
+        "browser_download_url": "https://github.com/tdpi95/epager-firmware/releases/download/v0.3.1/epager-lcd-0.3.1.elf"
+      },
+      {
+        "name": "epager-ostb_xiaozhi_3st-0.3.1.bin",
+        "size": 2953216,
+        "browser_download_url": "https://github.com/tdpi95/epager-firmware/releases/download/v0.3.1/epager-ostb_xiaozhi_3st-0.3.1.bin"
+      },
+      {
+        "name": "epager-paper-0.3.1.elf",
+        "size": 16889136,
+        "browser_download_url": "https://github.com/tdpi95/epager-firmware/releases/download/v0.3.1/epager-paper-0.3.1.elf"
+      },
+      {
+        "name": "epager-waveshare_s3_epaper_154_v2-0.3.1.bin",
+        "size": 1642496,
+        "browser_download_url": "https://github.com/tdpi95/epager-firmware/releases/download/v0.3.1/epager-waveshare_s3_epaper_154_v2-0.3.1.bin"
+      },
+      {
+        "name": "manifest.json",
+        "size": 666,
+        "browser_download_url": "https://github.com/tdpi95/epager-firmware/releases/download/v0.3.1/manifest.json"
+      },
+      {
+        "name": "SHA256SUMS",
+        "size": 466,
+        "browser_download_url": "https://github.com/tdpi95/epager-firmware/releases/download/v0.3.1/SHA256SUMS"
+      }
+    ]
+  },
+  {
+    "tag_name": "v0.3.0",
+    "name": "ePager firmware v0.3.0",
+    "prerelease": false,
+    "draft": false,
+    "published_at": "2026-11-16T15:05:41Z",
+    "assets": [
+      {
+        "name": "epager-lcd-0.3.0.elf",
+        "size": 18254964,
+        "browser_download_url": "https://github.com/tdpi95/epager-firmware/releases/download/v0.3.0/epager-lcd-0.3.0.elf"
+      },
+      {
+        "name": "epager-ostb_xiaozhi_3st-0.3.0.bin",
+        "size": 2953216,
+        "browser_download_url": "https://github.com/tdpi95/epager-firmware/releases/download/v0.3.0/epager-ostb_xiaozhi_3st-0.3.0.bin"
+      },
+      {
+        "name": "epager-paper-0.3.0.elf",
+        "size": 16887732,
+        "browser_download_url": "https://github.com/tdpi95/epager-firmware/releases/download/v0.3.0/epager-paper-0.3.0.elf"
+      },
+      {
+        "name": "epager-waveshare_s3_epaper_154_v2-0.3.0.bin",
+        "size": 1642496,
+        "browser_download_url": "https://github.com/tdpi95/epager-firmware/releases/download/v0.3.0/epager-waveshare_s3_epaper_154_v2-0.3.0.bin"
+      },
+      {
+        "name": "manifest.json",
+        "size": 666,
+        "browser_download_url": "https://github.com/tdpi95/epager-firmware/releases/download/v0.3.0/manifest.json"
+      },
+      {
+        "name": "SHA256SUMS",
+        "size": 466,
+        "browser_download_url": "https://github.com/tdpi95/epager-firmware/releases/download/v0.3.0/SHA256SUMS"
+      }
+    ]
+  },
+  {
+    "tag_name": "v0.2.0",
+    "name": "ePager firmware v0.2.0",
+    "prerelease": false,
+    "draft": false,
+    "published_at": "2026-11-03T09:35:54Z",
+    "assets": [
+      {
+        "name": "epager-lcd-0.2.0.elf",
+        "size": 17952212,
+        "browser_download_url": "https://github.com/tdpi95/epager-firmware/releases/download/v0.2.0/epager-lcd-0.2.0.elf"
+      },
+      {
+        "name": "epager-ostb_xiaozhi_3st-0.2.0.bin",
+        "size": 2887680,
+        "browser_download_url": "https://github.com/tdpi95/epager-firmware/releases/download/v0.2.0/epager-ostb_xiaozhi_3st-0.2.0.bin"
+      },
+      {
+        "name": "epager-paper-0.2.0.elf",
+        "size": 16471956,
+        "browser_download_url": "https://github.com/tdpi95/epager-firmware/releases/download/v0.2.0/epager-paper-0.2.0.elf"
+      },
+      {
+        "name": "epager-waveshare_s3_epaper_154_v2-0.2.0.bin",
+        "size": 1576960,
+        "browser_download_url": "https://github.com/tdpi95/epager-firmware/releases/download/v0.2.0/epager-waveshare_s3_epaper_154_v2-0.2.0.bin"
+      },
+      {
+        "name": "manifest.json",
+        "size": 666,
+        "browser_download_url": "https://github.com/tdpi95/epager-firmware/releases/download/v0.2.0/manifest.json"
+      },
+      {
+        "name": "SHA256SUMS",
+        "size": 466,
+        "browser_download_url": "https://github.com/tdpi95/epager-firmware/releases/download/v0.2.0/SHA256SUMS"
+      }
+    ]
+  },
+  {
+    "tag_name": "v0.1.1",
+    "name": "ePager firmware v0.1.1",
+    "prerelease": false,
+    "draft": false,
+    "published_at": "2026-11-03T06:05:29Z",
+    "assets": [
+      {
+        "name": "epager-lcd-0.1.1.elf",
+        "size": 17587636,
+        "browser_download_url": "https://github.com/tdpi95/epager-firmware/releases/download/v0.1.1/epager-lcd-0.1.1.elf"
+      },
+      {
+        "name": "epager-ostb_xiaozhi_3st-0.1.1.bin",
+        "size": 2822144,
+        "browser_download_url": "https://github.com/tdpi95/epager-firmware/releases/download/v0.1.1/epager-ostb_xiaozhi_3st-0.1.1.bin"
+      },
+      {
+        "name": "epager-paper-0.1.1.elf",
+        "size": 16111644,
+        "browser_download_url": "https://github.com/tdpi95/epager-firmware/releases/download/v0.1.1/epager-paper-0.1.1.elf"
+      },
+      {
+        "name": "epager-waveshare_s3_epaper_154_v2-0.1.1.bin",
+        "size": 1511424,
+        "browser_download_url": "https://github.com/tdpi95/epager-firmware/releases/download/v0.1.1/epager-waveshare_s3_epaper_154_v2-0.1.1.bin"
+      },
+      {
+        "name": "manifest.json",
+        "size": 666,
+        "browser_download_url": "https://github.com/tdpi95/epager-firmware/releases/download/v0.1.1/manifest.json"
+      },
+      {
+        "name": "SHA256SUMS",
+        "size": 466,
+        "browser_download_url": "https://github.com/tdpi95/epager-firmware/releases/download/v0.1.1/SHA256SUMS"
+      }
+    ]
+  },
+  {
+    "tag_name": "v0.1.0",
+    "name": "ePager firmware v0.1.0",
+    "prerelease": false,
+    "draft": false,
+    "published_at": "2026-11-02T16:32:06Z",
+    "assets": [
+      {
+        "name": "epager-lcd-0.1.0.elf",
+        "size": 17587636,
+        "browser_download_url": "https://github.com/tdpi95/epager-firmware/releases/download/v0.1.0/epager-lcd-0.1.0.elf"
+      },
+      {
+        "name": "epager-ostb_xiaozhi_3st-0.1.0.bin",
+        "size": 2822144,
+        "browser_download_url": "https://github.com/tdpi95/epager-firmware/releases/download/v0.1.0/epager-ostb_xiaozhi_3st-0.1.0.bin"
+      },
+      {
+        "name": "epager-paper-0.1.0.elf",
+        "size": 16111644,
+        "browser_download_url": "https://github.com/tdpi95/epager-firmware/releases/download/v0.1.0/epager-paper-0.1.0.elf"
+      },
+      {
+        "name": "epager-waveshare_s3_epaper_154_v2-0.1.0.bin",
+        "size": 1511424,
+        "browser_download_url": "https://github.com/tdpi95/epager-firmware/releases/download/v0.1.0/epager-waveshare_s3_epaper_154_v2-0.1.0.bin"
+      },
+      {
+        "name": "manifest.json",
+        "size": 666,
+        "browser_download_url": "https://github.com/tdpi95/epager-firmware/releases/download/v0.1.0/manifest.json"
+      },
+      {
+        "name": "SHA256SUMS",
+        "size": 466,
+        "browser_download_url": "https://github.com/tdpi95/epager-firmware/releases/download/v0.1.0/SHA256SUMS"
+      }
+    ]
+  }
+]

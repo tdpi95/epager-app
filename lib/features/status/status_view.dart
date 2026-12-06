@@ -15,6 +15,7 @@ import '../devices/board_controller.dart';
 import '../devices/board_management_screen.dart';
 import '../forwarding/forwarding_screen.dart';
 import '../forwarding/notification_platform.dart';
+import '../ota/ota_screen.dart';
 
 class StatusView extends ConsumerWidget {
   const StatusView({super.key, required this.controller});
@@ -38,22 +39,22 @@ class StatusView extends ConsumerWidget {
     final manageBonds = canConfigure && caps.has(Features.bonds);
     final bondedCount = status?.bondedCount;
     final canWrite = controller.canWrite;
-    final wifi = manageWifi
-        ? _Stat(
-            Icons.wifi,
-            l.wifiNetworks,
-            status?.wifiSsid ?? wifiStatusLabel(l, status?.wifiState),
-            singleLineValue: true,
-            onTap: canWrite
-                ? () => Navigator.of(context).push(
-                    MaterialPageRoute<void>(
-                      builder: (_) => WifiNetworksScreen(controller: controller),
-                    ),
-                  )
-                : null,
-          )
-        : null;
+    // Saved networks and paired phones first, so they share the top row.
     final stats = [
+      if (manageWifi)
+        _Stat(
+          Icons.wifi,
+          l.wifiNetworks,
+          status?.wifiSsid ?? wifiStatusLabel(l, status?.wifiState),
+          singleLineValue: true,
+          onTap: canWrite
+              ? () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => WifiNetworksScreen(controller: controller),
+                  ),
+                )
+              : null,
+        ),
       if (manageBonds)
         _Stat(
           Icons.smartphone,
@@ -74,7 +75,6 @@ class StatusView extends ConsumerWidget {
               : _Stat(Icons.power_off_outlined, l.externalPower, l.powerNo),
         if (!manageBonds && bondedCount != null)
           _Stat(Icons.smartphone, l.bondedCount, '$bondedCount'),
-        if (caps.has(Features.ota)) _Stat(Icons.system_update, l.otaState, _ota(l, status)),
       ],
     ];
     return ListView(
@@ -110,11 +110,17 @@ class StatusView extends ConsumerWidget {
             board: ref.watch(demoBoardsProvider).of(variant),
             canForward: platform.canForwardNotifications,
           ),
-        if (stats.isNotEmpty || wifi != null) _StatGrid(stats, wifi: wifi),
+        if (stats.isNotEmpty) _StatGrid(stats),
         SectionCard(
           title: l.statusAbout,
           children: [
-            _InfoRow(Icons.memory, l.firmwareVersion, caps.firmwareVersion),
+            _InfoRow(
+              Icons.memory,
+              l.firmwareVersion,
+              caps.firmwareVersion,
+              key: const ValueKey('status-firmware'),
+              onTap: canOfferOta(controller) ? () => openOtaScreen(context, controller) : null,
+            ),
             _InfoRow(Icons.handshake_outlined, l.contractVersion, caps.contractVersion),
             if (status?.uptimeS != null)
               _InfoRow(Icons.timer_outlined, l.uptime, _duration(status!.uptimeS!)),
@@ -123,13 +129,6 @@ class StatusView extends ConsumerWidget {
       ],
     );
   }
-
-  static String _ota(AppLocalizations l, DeviceStatus s) => switch (s.otaState) {
-    OtaState.pendingVerify => l.otaPendingVerify,
-    OtaState.rolledBack => l.otaRolledBack,
-    OtaState.updated => l.otaUpdated,
-    _ => l.otaNone,
-  };
 
   static String _displayKind(AppLocalizations l, DisplayInfo d) => switch (d.resolvedType) {
     DisplayType.epaperBw => l.displayEpaper,
@@ -400,16 +399,15 @@ class _Stat {
   final VoidCallback? onTap;
 }
 
-/// Two-column board status grid with a full-width Wi-Fi row.
+/// Two-column board status grid.
 class _StatGrid extends StatelessWidget {
-  const _StatGrid(this.stats, {required this.wifi});
+  const _StatGrid(this.stats);
 
   final List<_Stat> stats;
-  final _Stat? wifi;
 
   @override
   Widget build(BuildContext context) {
-    final rows = <Widget>[
+    final rows = [
       for (var i = 0; i < stats.length; i += 2)
         IntrinsicHeight(
           child: Row(
@@ -422,9 +420,6 @@ class _StatGrid extends StatelessWidget {
           ),
         ),
     ];
-    if (wifi case final stat?) {
-      rows.insert(rows.isEmpty ? 0 : 1, _StatTile(stat));
-    }
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, spacing: 12, children: rows),
@@ -483,20 +478,27 @@ class _StatTile extends StatelessWidget {
 }
 
 class _InfoRow extends StatelessWidget {
-  const _InfoRow(this.icon, this.label, this.value);
+  const _InfoRow(this.icon, this.label, this.value, {super.key, this.onTap});
 
   final IconData icon;
   final String label;
   final String value;
+  final VoidCallback? onTap;
 
   @override
-  Widget build(BuildContext context) => ListTile(
-    leading: Icon(icon),
-    title: Text(label),
-    trailing: Text(
+  Widget build(BuildContext context) {
+    final text = Text(
       value,
       style: Theme.of(context).textTheme.bodyLarge
           ?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
-    ),
-  );
+    );
+    return ListTile(
+      leading: Icon(icon),
+      title: Text(label),
+      onTap: onTap,
+      trailing: onTap == null
+          ? text
+          : Row(mainAxisSize: MainAxisSize.min, children: [text, const Icon(Icons.chevron_right)]),
+    );
+  }
 }

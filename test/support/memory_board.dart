@@ -28,6 +28,7 @@ Uint8List capabilitiesValue({
   int width = 200,
   int height = 200,
   String name = 'ePager-TEST',
+  String firmwareVersion = '0.1.0',
 
   /// Non-null: the board shows clock faces (a `clock_face` asset_support entry) and lists these
   /// built-in faces (`builtin_face`, omitted when empty).
@@ -41,7 +42,7 @@ Uint8List capabilitiesValue({
         'device_name': name,
         'board_id': 'test_board',
         'variant': variant,
-        'firmware_version': '0.1.0',
+        'firmware_version': firmwareVersion,
         'display': {
           'type': displayType,
           'width': width,
@@ -150,6 +151,22 @@ class MemoryBoard implements BoardLink {
   int? failBeginWith;
   int aborts = 0;
 
+  /// `DEVICE_STATUS.ota_state`; absent when null.
+  int? otaState;
+
+  /// The firmware image of the last XFER_FINISH that succeeded, and its `version`.
+  Uint8List? firmware;
+  String? firmwareVersion;
+
+  /// After a firmware XFER_FINISH answered OK the board "restarts": the link closes shortly after.
+  bool restartAfterFirmware = false;
+
+  /// The link closes as the next XFER_FINISH arrives: with [finishLost] it is never processed (the
+  /// received bytes go to [journalAtClose]), otherwise it is processed but the answer is lost.
+  bool closeOnFinish = false;
+  bool finishLost = false;
+  Uint8List? journalAtClose;
+
   /// Most bytes received since the last ack, over all transfers.
   int maxUnacked = 0;
   int begins = 0;
@@ -196,6 +213,7 @@ class MemoryBoard implements BoardLink {
           'battery_pct': ?batteryPct,
           'external_power': ExternalPower.no,
           'notif_count': 3,
+          'ota_state': ?otaState,
           if (_caps.has(Features.wifi)) ..._connectivity.wifiStatus,
           if (_caps.has(Features.bonds)) 'bonded_count': _connectivity.bondedCount,
         },
@@ -404,7 +422,7 @@ extension on MemoryBoard {
     }
     final size = f['size']! as int;
     final stored = journal;
-    final resume = f['restart'] != true && stored != null && stored.length < size;
+    final resume = f['restart'] != true && stored != null && stored.length <= size;
     _xferBegin = f;
     _xferData = Uint8List(size);
     _xferNext = resume ? stored.length : 0;
@@ -455,6 +473,11 @@ extension on MemoryBoard {
   void _xferFinish(BoardChar char, Message req) {
     final begin = _xferBegin!;
     final data = _xferData!;
+    if (closeOnFinish && finishLost) {
+      journalAtClose = Uint8List.sublistView(data, 0, _xferNext);
+      unawaited(close());
+      return;
+    }
     var status = failFinishWith ?? StatusCode.ok;
     if (status == StatusCode.ok && _xferNext < data.length) status = StatusCode.badOffset;
     if (status == StatusCode.ok && crc32(data) != begin['crc32']) status = StatusCode.crcMismatch;
@@ -462,10 +485,20 @@ extension on MemoryBoard {
         sha256.convert(data).toString() != toHex(begin['sha256']! as Uint8List)) {
       status = StatusCode.hashMismatch;
     }
-    if (status == StatusCode.ok) {
+    if (status == StatusCode.ok && begin['kind'] == TransferKind.firmware) {
+      firmware = data;
+      firmwareVersion = begin['version'] as String?;
+    } else if (status == StatusCode.ok) {
       assets['${begin['asset_type']}/${begin['id']}'] = data;
     }
+    if (closeOnFinish) {
+      unawaited(close());
+      return;
+    }
     _reply(char, req, {'status': status});
+    if (status == StatusCode.ok && firmware == data && restartAfterFirmware) {
+      unawaited(Future<void>.delayed(const Duration(milliseconds: 10), close));
+    }
   }
 }
 

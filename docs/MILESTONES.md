@@ -10,7 +10,7 @@ Status values: `planned` · `in progress` · `done` · `blocked`. One milestone 
 | M3 | Fake-board integration, settings UI, config, seen apps | done, awaiting review (BLE not run on hardware) | [M3.md](milestone-notes/M3.md) |
 | M4 | Transfer engine and app-icon upload | done (2026-11-30: scope cut to app icons, accepted by the user; image upload moved to M9) | [M4.md](milestone-notes/M4.md) |
 | M5 | Android forwarding, onboarding, foreground service, reconnect | done, awaiting review (core BLE path exercised on Android 16) | [M5.md](milestone-notes/M5.md), including the Android launcher icon follow-up |
-| M6 | OTA over BLE | planned |  |
+| M6 | OTA over BLE | done, awaiting review (2026-12-06; not run on hardware) | [M6.md](milestone-notes/M6.md) |
 | M7 | Throughput benchmark + hardware verification notes | planned |  |
 | M8 | iOS | blocked: needs a Mac |  |
 | M9 | Image assets (backgrounds, upload UI, asset list) | planned (deferred from M4 on 2026-11-30) |  |
