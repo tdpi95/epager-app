@@ -38,21 +38,22 @@ class StatusView extends ConsumerWidget {
     final manageBonds = canConfigure && caps.has(Features.bonds);
     final bondedCount = status?.bondedCount;
     final canWrite = controller.canWrite;
+    final wifi = manageWifi
+        ? _Stat(
+            Icons.wifi,
+            l.wifiNetworks,
+            status?.wifiSsid ?? wifiStatusLabel(l, status?.wifiState),
+            singleLineValue: true,
+            onTap: canWrite
+                ? () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => WifiNetworksScreen(controller: controller),
+                    ),
+                  )
+                : null,
+          )
+        : null;
     final stats = [
-      if (manageWifi)
-        _Stat(
-          Icons.wifi,
-          l.wifiNetworks,
-          status?.wifiSsid ?? wifiStatusLabel(l, status?.wifiState),
-          singleLineValue: true,
-          onTap: canWrite
-              ? () => Navigator.of(context).push(
-                  MaterialPageRoute<void>(
-                    builder: (_) => WifiNetworksScreen(controller: controller),
-                  ),
-                )
-              : null,
-        ),
       if (manageBonds)
         _Stat(
           Icons.smartphone,
@@ -109,7 +110,7 @@ class StatusView extends ConsumerWidget {
             board: ref.watch(demoBoardsProvider).of(variant),
             canForward: platform.canForwardNotifications,
           ),
-        if (stats.isNotEmpty) _StatGrid(stats),
+        if (stats.isNotEmpty || wifi != null) _StatGrid(stats, wifi: wifi),
         SectionCard(
           title: l.statusAbout,
           children: [
@@ -399,36 +400,36 @@ class _Stat {
   final VoidCallback? onTap;
 }
 
-/// Board status and management tiles, two per row.
+/// Two-column board status grid with a full-width Wi-Fi row.
 class _StatGrid extends StatelessWidget {
-  const _StatGrid(this.stats);
+  const _StatGrid(this.stats, {required this.wifi});
 
   final List<_Stat> stats;
+  final _Stat? wifi;
 
   @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
-    child: Column(
-      children: [
-        for (var i = 0; i < stats.length; i += 2)
-          Padding(
-            padding: EdgeInsets.only(top: i == 0 ? 0 : 12),
-            child: IntrinsicHeight(
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Expanded(child: _StatTile(stats[i])),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: i + 1 < stats.length ? _StatTile(stats[i + 1]) : const SizedBox(),
-                  ),
-                ],
-              ),
-            ),
+  Widget build(BuildContext context) {
+    final rows = <Widget>[
+      for (var i = 0; i < stats.length; i += 2)
+        IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Expanded(child: _StatTile(stats[i])),
+              const SizedBox(width: 12),
+              Expanded(child: i + 1 < stats.length ? _StatTile(stats[i + 1]) : const SizedBox()),
+            ],
           ),
-      ],
-    ),
-  );
+        ),
+    ];
+    if (wifi case final stat?) {
+      rows.insert(rows.isEmpty ? 0 : 1, _StatTile(stat));
+    }
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, spacing: 12, children: rows),
+    );
+  }
 }
 
 class _StatTile extends StatelessWidget {

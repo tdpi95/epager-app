@@ -114,17 +114,23 @@ void main() {
     final phones = find.widgetWithText(Card, l.bondedCount);
     await tester.scrollUntilVisible(wifi, 100);
     final height = tester.getSize(wifi).height;
-    const ssid = 'NPHome_2G';
+    final phonesHeight = tester.getSize(phones).height;
+    const ssid = 'NPHome_2G-Network-For-Long-Names';
     board.emit(
       BoardChar.status,
       Message(
         MsgType.deviceStatus,
-        fields: {'wifi_ssid': ssid, 'wifi_state': WifiState.connected, 'bonded_count': 2},
+        fields: {
+          'wifi_ssid': ssid,
+          'wifi_state': WifiState.connected,
+          'bonded_count': 2,
+          'external_power': ExternalPower.no,
+        },
       ),
     );
     await settle(tester);
     expect(tester.getSize(wifi).height, height);
-    expect(tester.getSize(phones).height, height);
+    expect(tester.getSize(phones).height, phonesHeight);
     expect(tester.widget<Text>(find.text(ssid)).overflow, TextOverflow.ellipsis);
 
     await tester.ensureVisible(wifi);
@@ -136,15 +142,24 @@ void main() {
   testWidgets('Wi-Fi screen validates UTF-8 input, shows result and refreshes saved networks', (
     tester,
   ) async {
-    final board = await pumpDevice(tester, board: paper(features: Features.wifi | Features.bonds));
+    final board = await pumpDevice(
+      tester,
+      board: paper(features: Features.wifi | Features.bonds | Features.ota),
+    );
     await openTab(tester, l.tabSettings);
     expect(find.text(l.wifiNetworks), findsNothing);
     expect(find.text(l.bondedCount), findsNothing);
     await openTab(tester, l.tabStatus);
     final wifiTile = find.widgetWithText(Card, l.wifiNetworks);
     final phonesTile = find.widgetWithText(Card, l.bondedCount);
+    final powerTile = find.widgetWithText(Card, l.externalPower);
+    final otaTile = find.widgetWithText(Card, l.otaState);
     await tester.scrollUntilVisible(wifiTile, 100);
-    expect(tester.getTopLeft(wifiTile).dy, tester.getTopLeft(phonesTile).dy);
+    expect(tester.getTopLeft(phonesTile).dy, tester.getTopLeft(powerTile).dy);
+    expect(tester.getTopLeft(wifiTile).dy, greaterThan(tester.getBottomLeft(phonesTile).dy));
+    expect(tester.getTopLeft(wifiTile).dx, tester.getTopLeft(phonesTile).dx);
+    expect(tester.getTopRight(wifiTile).dx, tester.getTopRight(powerTile).dx);
+    expect(tester.getTopLeft(otaTile).dy, greaterThan(tester.getBottomLeft(wifiTile).dy));
     expect(find.descendant(of: wifiTile, matching: find.text(l.wifiUnconfigured)), findsOneWidget);
     await tester.tap(wifiTile);
     await tester.pumpAndSettle();
