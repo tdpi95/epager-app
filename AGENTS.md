@@ -39,7 +39,7 @@ test/         unit (incl. contract vectors), widget; test/integration/ runs agai
               test/support/ (fake board process, in-memory board for widget tests)
 tools/        check_contracts, bump_contract, fake_board_run, codegen/ (registry.json + gatt.json → Dart)
 docs/         PLAN.md, MILESTONES.md, milestone-notes/M<n>.md, setup.md, contract-requests.md,
-              play-review.md, store-listing.md (store forms ↔ site pages)
+              store-listing.md (store forms ↔ site pages)
 site/         public website (GitHub Pages): landing page, privacy policy, data & permissions, support.
               Static HTML/CSS, no scripts or third-party requests; must match what the app does
 contracts.lock   pinned firmware commit + CONTRACT_VERSION

@@ -39,10 +39,13 @@ phone and reach the developer or a provider, so they are collection. In the same
   BLE bond, which Google's end-to-end-encryption exception covers (unreadable by anyone but sender and
   recipient, the developer included). If Google disagrees, declare "Messages → Other in-app messages"
   and "Personal info → Other info" (the phone's name) as collected, not shared, encrypted in transit, required for forwarding.
-- **App access**: `docs/play-review.md`.
-- **Foreground service** (`connectedDevice`): `site/declarations.html` §6 and `docs/play-review.md`.
-- **Notification access / prominent disclosure**: open item in `docs/play-review.md`. The site quotes the
-  in-app strings `forwardingNotificationAccessBody` and `forwardingPrivacy`; keep them in sync.
+- **App access** for Play reviewers requires no account or hardware. On the Boards screen, scroll
+  to **Try without a board** and select **Demo board: Paper** or **Demo board: LCD**.
+- **Foreground service** (`connectedDevice`) guidance is in the
+  [background connection declaration](../site/declarations.html#fgs).
+- **Notification access and prominent disclosure** still need review before submission. Keep the
+  [notification access declaration](../site/declarations.html#notification-access) in sync with
+  `forwardingNotificationAccessBody` and `forwardingPrivacy`.
 - **Ads**: no. **Target audience**: 13+ (not children). **Account deletion**: not applicable (no
   accounts). **Government / financial / health / news**: no.
 - **Content rating (IARC)**: utility, no user content, no sharing of location or personal data.
