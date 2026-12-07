@@ -145,15 +145,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get unknown => 'Không rõ';
 
   @override
-  String get externalPower => 'Nguồn ngoài';
-
-  @override
-  String get powerYes => 'Đang cắm';
-
-  @override
-  String get powerNo => 'Không cắm';
-
-  @override
   String get bondedCount => 'Điện thoại đã ghép đôi';
 
   @override

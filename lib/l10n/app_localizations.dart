@@ -339,24 +339,6 @@ abstract class AppLocalizations {
   /// **'Unknown'**
   String get unknown;
 
-  /// No description provided for @externalPower.
-  ///
-  /// In en, this message translates to:
-  /// **'External power'**
-  String get externalPower;
-
-  /// No description provided for @powerYes.
-  ///
-  /// In en, this message translates to:
-  /// **'Connected'**
-  String get powerYes;
-
-  /// No description provided for @powerNo.
-  ///
-  /// In en, this message translates to:
-  /// **'Not connected'**
-  String get powerNo;
-
   /// No description provided for @bondedCount.
   ///
   /// In en, this message translates to:

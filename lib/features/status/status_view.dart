@@ -68,14 +68,9 @@ class StatusView extends ConsumerWidget {
                 )
               : null,
         ),
-      if (status != null) ...[
-        if (status.externalPower != ExternalPower.unknown)
-          status.externalPower == ExternalPower.yes
-              ? _Stat(Icons.power, l.externalPower, l.powerYes)
-              : _Stat(Icons.power_off_outlined, l.externalPower, l.powerNo),
-        if (!manageBonds && bondedCount != null)
-          _Stat(Icons.smartphone, l.bondedCount, '$bondedCount'),
-      ],
+      // External power has no tile: the battery ring shows it as a charging bolt.
+      if (!manageBonds && bondedCount != null)
+        _Stat(Icons.smartphone, l.bondedCount, '$bondedCount'),
     ];
     return ListView(
       padding: const EdgeInsets.only(top: 8, bottom: 24),

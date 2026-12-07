@@ -152,13 +152,12 @@ void main() {
     await openTab(tester, l.tabStatus);
     final wifiTile = find.widgetWithText(Card, l.wifiNetworks);
     final phonesTile = find.widgetWithText(Card, l.bondedCount);
-    final powerTile = find.widgetWithText(Card, l.externalPower);
     await tester.scrollUntilVisible(wifiTile, 100);
-    // Saved networks and paired phones share the top row; power starts the next one.
+    // Saved networks and paired phones share the top row.
     expect(tester.getTopLeft(wifiTile).dy, tester.getTopLeft(phonesTile).dy);
     expect(tester.getTopRight(wifiTile).dx, lessThan(tester.getTopLeft(phonesTile).dx));
-    expect(tester.getTopLeft(powerTile).dy, greaterThan(tester.getBottomLeft(wifiTile).dy));
-    expect(tester.getTopLeft(powerTile).dx, tester.getTopLeft(wifiTile).dx);
+    expect(find.byIcon(Icons.power), findsNothing, reason: 'external power shows on the battery');
+    expect(find.byIcon(Icons.power_off_outlined), findsNothing);
     expect(find.byIcon(Icons.system_update), findsNothing, reason: 'no firmware update tile');
     expect(find.descendant(of: wifiTile, matching: find.text(l.wifiUnconfigured)), findsOneWidget);
     await tester.tap(wifiTile);

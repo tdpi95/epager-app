@@ -145,15 +145,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get unknown => 'Unknown';
 
   @override
-  String get externalPower => 'External power';
-
-  @override
-  String get powerYes => 'Connected';
-
-  @override
-  String get powerNo => 'Not connected';
-
-  @override
   String get bondedCount => 'Paired phones';
 
   @override
