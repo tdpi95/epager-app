@@ -41,7 +41,7 @@ tools/        check_contracts, bump_contract, fake_board_run, codegen/ (registry
 docs/         PLAN.md, MILESTONES.md, milestone-notes/M<n>.md, setup.md, contract-requests.md,
               store-listing.md (store forms ↔ site pages)
 site/         public website (GitHub Pages): landing page, privacy policy, data & permissions, support.
-              Static HTML/CSS, no scripts or third-party requests; must match what the app does
+              Static HTML/CSS, light by default with a light/dark toggle (`theme.js`, localStorage); no third-party requests; must match what the app does
 contracts.lock   pinned firmware commit + CONTRACT_VERSION
 ```
 
