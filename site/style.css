@@ -1,11 +1,11 @@
 /* ePager site. No web fonts, scripts or third-party requests: the privacy policy says so. */
 :root {
-  --paper: #f3f0e8;
-  --paper-2: #e9e5da;
-  --card: #fbfaf6;
-  --ink: #1c1b19;
-  --ink-2: #55524b;
-  --rule: #d6d1c4;
+  --paper: #ffffff;
+  --paper-2: #f5f5f7;
+  --card: #ffffff;
+  --ink: #1a1a1a;
+  --ink-2: #5a5a62;
+  --rule: #e2e2e6;
   --accent: #b8471f;
   --accent-ink: #ffffff;
   --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
@@ -46,7 +46,7 @@ img { height: auto; }
 .top { border-bottom: 1px solid var(--rule); }
 .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; flex-wrap: wrap; }
 .brand { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font: 600 20px/1 var(--serif); }
-.brand svg { width: 28px; height: 28px; }
+.brand img { width: 32px; height: 32px; border-radius: 8px; box-shadow: 0 2px 6px rgba(63, 81, 216, .25); }
 .nav { display: flex; gap: 18px; flex-wrap: wrap; font-size: 15px; }
 .nav a { color: var(--ink-2); text-decoration: none; }
 .nav a:hover, .nav a[aria-current="page"] { color: var(--ink); text-decoration: underline; }
@@ -200,15 +200,15 @@ figcaption { font-size: 14px; color: var(--ink-2); margin-top: 10px; }
 .board-card ul { margin: 0; padding-left: 18px; font-size: 15px; color: var(--ink-2); }
 
 /* Privacy band: dark in both themes */
-.dark { background: #161513; color: #ece8de; }
+.dark { background: #141416; color: #ededf0; }
 @media (prefers-color-scheme: dark) { .dark { background: #0d0c0b; border-block: 1px solid var(--rule); } }
 .dark .eyebrow { color: #e0774c; }
 .dark a { color: #f0a07e; }
 .dark h2 { max-width: 20em; }
 .privacy-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; margin: 36px 0 28px; }
-.privacy-grid > div { border-top: 1px solid #3a3833; padding-top: 18px; }
+.privacy-grid > div { border-top: 1px solid #38383d; padding-top: 18px; }
 .privacy-grid h3 { margin: 0 0 6px; font-size: 19px; }
-.privacy-grid p { margin: 0; color: #a9a497; font-size: 15px; }
+.privacy-grid p { margin: 0; color: #a6a6ae; font-size: 15px; }
 
 /* Final CTA */
 .final { text-align: center; }
