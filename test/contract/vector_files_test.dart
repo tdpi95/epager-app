@@ -72,4 +72,11 @@ void main() {
     ]);
     expect(result.exitCode, 0, reason: '${result.stdout}${result.stderr}');
   });
+
+  test('the clock face previews are from the pinned firmware', () {
+    final python = '$firmwareDir/tools/.venv/bin/python';
+    expect(File(python).existsSync(), isTrue, reason: '$python not found (docs/setup.md)');
+    final result = Process.runSync(python, ['tools/codegen/gen_face_previews.py', '--check']);
+    expect(result.exitCode, 0, reason: '${result.stdout}${result.stderr}');
+  });
 }

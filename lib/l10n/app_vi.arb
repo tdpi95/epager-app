@@ -84,6 +84,7 @@
   "keyQuietRadioOffHint": "Tiết kiệm pin. Thiết bị không kết nối trong giờ yên lặng; sẽ kết nối lại khi hết giờ hoặc khi bạn bấm một phím trên thiết bị",
   "keyClockFace": "Mặt đồng hồ",
   "clockFaceClassic": "Cổ điển",
+  "clockFaceOptionsTitle": "Tùy chọn {face}",
   "keyMaskNumbers": "Ẩn số dài",
   "keyMaskNumbersHint": "Hiện các số từ 4 chữ số trở lên thành **** trên mọi thông báo",
   "keyOrientation": "Xoay màn hình",

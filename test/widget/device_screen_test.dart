@@ -481,7 +481,7 @@ void main() {
     await unmount(tester);
   });
 
-  testWidgets('clock face: built-in faces by name; choosing one writes ui.clock_face_id', (
+  testWidgets('clock face: the settings row opens the face screen; tapping a face writes it', (
     tester,
   ) async {
     final board = MemoryBoard(
@@ -492,14 +492,170 @@ void main() {
     await openTab(tester, l.tabSettings);
     expect(find.text(l.sectionClockFace), findsOneWidget);
     expect(find.text(l.keyClockFace), findsOneWidget);
-    await tester.tap(find.text(l.clockFaceClassic));
+    expect(find.text(l.clockFaceClassic), findsOneWidget); // the face in use, as the subtitle
+    await tester.tap(find.text(l.keyClockFace));
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1)); // the route animation
     await settle(tester);
-    expect(find.text('Big'), findsOneWidget);
-    await tester.tap(find.text('Minimal'));
-    await tester.pump(const Duration(seconds: 1)); // the menu fades out
-    await settle(tester);
+
+    // Every face has a tile with its name and preview; Classic is the selected one.
+    final faces = [('', l.clockFaceClassic), ('epager.big', 'Big'), ('epager.minimal', 'Minimal')];
+    for (final (id, name) in faces) {
+      final tile = find.byKey(ValueKey('clock-face-$id'));
+      expect(find.descendant(of: tile, matching: find.text(name)), findsOneWidget);
+      final image = tester.widget<Image>(find.descendant(of: tile, matching: find.byType(Image)));
+      expect(
+        (image.image as AssetImage).assetName,
+        'assets/clock_faces/paper/${id.isEmpty ? 'classic' : id}.png',
+      );
+    }
+    expect(_selectedFace(tester), l.clockFaceClassic);
+
+    await _tapFace(tester, 'Minimal');
     expect(board.config[ConfigKey.uiClockFaceId], 'epager.minimal');
+    expect(_selectedFace(tester), 'Minimal');
+    expect(_sheet, findsOneWidget, reason: 'Minimal has options');
+    await _closeOptions(tester);
+
+    // Back in settings, the row shows the new face.
+    await tester.pageBack();
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    await settle(tester);
     expect(find.text('Minimal'), findsOneWidget);
+    await unmount(tester);
+  });
+
+  testWidgets('clock face: a refused write keeps the face and says why', (tester) async {
+    final board = MemoryBoard(
+      capabilities: capabilitiesValue(builtinFaces: ['epager.big']),
+      config: defaultConfig('paper'),
+    );
+    await pumpDevice(tester, board: board);
+    await openTab(tester, l.tabSettings);
+    await tester.tap(find.text(l.keyClockFace));
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    await settle(tester);
+    board.conflictNext = true;
+    await tester.tap(find.text('Big'));
+    await settle(tester);
+    expect(find.text(l.writeConflict), findsOneWidget);
+    expect(board.config[ConfigKey.uiClockFaceId], '');
+    expect(_selectedFace(tester), l.clockFaceClassic);
+    expect(_sheet, findsNothing, reason: 'no options of a face not in use');
+    await unmount(tester);
+  });
+
+  testWidgets('clock face options: tapping a face opens its options; each face keeps its own', (
+    tester,
+  ) async {
+    final board = MemoryBoard(
+      capabilities: capabilitiesValue(builtinFaces: ['epager.big', 'epager.minimal']),
+      config: {...defaultConfig('paper'), ConfigKey.uiClockFaceId: 'epager.big'},
+    );
+    await pumpDevice(tester, board: board);
+    await _openFaces(tester);
+
+    final optionsPreview = find.byKey(const ValueKey('face-options-preview'));
+    final bigTile = find.byKey(const ValueKey('clock-face-epager.big'));
+    String preview(Finder of) =>
+        (tester.widget<Image>(find.descendant(of: of, matching: find.byType(Image))).image
+                as AssetImage)
+            .assetName;
+    SwitchListTile toggle(String name) =>
+        tester.widget<SwitchListTile>(find.widgetWithText(SwitchListTile, name));
+
+    expect(_sheet, findsNothing);
+    // Faces with options are marked.
+    expect(find.descendant(of: bigTile, matching: find.byIcon(Icons.tune)), findsOneWidget);
+    expect(
+      find.descendant(
+        of: find.byKey(const ValueKey('clock-face-')),
+        matching: find.byIcon(Icons.tune),
+      ),
+      findsNothing,
+    );
+
+    // The face in use: tapping it opens its options.
+    await _tapFace(tester, 'Big');
+    expect(find.text(l.clockFaceOptionsTitle('Big')), findsOneWidget);
+    expect(toggle('Weather').value, isTrue, reason: 'nothing stored: the default');
+    expect(toggle('Date').value, isTrue);
+    expect(find.text('Digits'), findsNothing, reason: 'Paper draws the digits in black');
+    expect(preview(optionsPreview), 'assets/clock_faces/paper/epager.big.png');
+
+    await tester.tap(find.widgetWithText(SwitchListTile, 'Date'));
+    await settle(tester);
+    expect(board.config[ConfigKey.uiClockFaceOpts], '0200');
+    expect(toggle('Date').value, isFalse);
+    // The previews of the face in use follow its options.
+    expect(preview(optionsPreview), 'assets/clock_faces/paper/epager.big_1-1_2-0.png');
+    await _closeOptions(tester);
+    expect(preview(bigTile), 'assets/clock_faces/paper/epager.big_1-1_2-0.png');
+
+    // Another face: used at once and its options open, none stored yet.
+    await _tapFace(tester, 'Minimal');
+    expect(board.config[ConfigKey.uiClockFaceId], 'epager.minimal');
+    expect(board.config[ConfigKey.uiClockFaceOpts], '');
+    expect(find.text(l.clockFaceOptionsTitle('Minimal')), findsOneWidget);
+    expect(find.text('Light'), findsOneWidget); // Style, the default
+    expect(toggle('Date').value, isTrue);
+    await _closeOptions(tester);
+
+    // Back to Big: the app re-reads the values the board loaded for it.
+    await _tapFace(tester, 'Big');
+    expect(board.config[ConfigKey.uiClockFaceOpts], '0200');
+    expect(toggle('Date').value, isFalse);
+    await _closeOptions(tester);
+
+    // Classic has no options: it is used, no sheet opens.
+    await _tapFace(tester, l.clockFaceClassic);
+    expect(board.config[ConfigKey.uiClockFaceId], '');
+    expect(_sheet, findsNothing);
+    await unmount(tester);
+  });
+
+  testWidgets('clock face options: LCD colour swatches; a refused write is shown in the sheet', (
+    tester,
+  ) async {
+    final base = lcd();
+    final board = MemoryBoard(
+      batteryPct: null,
+      capabilities: capabilitiesValue(
+        variant: Variant.lcd,
+        displayType: DisplayType.lcdColor,
+        width: 296,
+        height: 240,
+        builtinFaces: ['epager.big', 'epager.night'],
+      ),
+      config: {...base.config, ConfigKey.uiClockFaceId: 'epager.big'},
+    );
+    await pumpDevice(tester, board: board);
+    await _openFaces(tester);
+    await _tapFace(tester, 'Big');
+    expect(find.text('Digits'), findsOneWidget);
+    expect(find.text('Cyan'), findsOneWidget, reason: 'the default colour, named');
+    await tester.tap(find.bySemanticsLabel('Amber'));
+    await settle(tester);
+    expect(board.config[ConfigKey.uiClockFaceOpts], '0301');
+    expect(find.text('Amber'), findsOneWidget);
+    expect(
+      tester.getSemantics(find.bySemanticsLabel('Amber')),
+      isSemantics(isSelected: true, isButton: true),
+    );
+
+    board.conflictNext = true;
+    await tester.tap(find.bySemanticsLabel('Green'));
+    await settle(tester);
+    expect(board.config[ConfigKey.uiClockFaceOpts], '0301');
+    expect(
+      find.descendant(
+        of: find.byKey(const ValueKey('face-options-sheet')),
+        matching: find.text(l.writeConflict),
+      ),
+      findsOneWidget,
+    );
     await unmount(tester);
   });
 
@@ -519,9 +675,20 @@ void main() {
     await pumpDevice(tester, board: board, locale: const Locale('vi'));
     await openTab(tester, vi.tabSettings);
     await tester.tap(find.text('Số lớn'));
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
     await settle(tester);
     expect(find.text(vi.clockFaceClassic), findsOneWidget);
+    expect(_selectedFace(tester), 'Số lớn');
+    // No preview of a face this app does not know: a placeholder.
     expect(find.text('vendor.future'), findsOneWidget);
+    expect(
+      find.descendant(
+        of: find.byKey(const ValueKey('clock-face-vendor.future')),
+        matching: find.byIcon(Icons.watch_outlined),
+      ),
+      findsOneWidget,
+    );
     await unmount(tester);
   });
 
@@ -637,4 +804,54 @@ class _DroppingConnector implements LinkConnector {
   @override
   Future<BoardLink> connect(BoardEndpoint endpoint) =>
       Future.error(const PairedPhoneDroppedException('PlatformException(deviceDisconnected)'));
+}
+
+/// Name of the face the clock face screen marks as selected.
+String _selectedFace(WidgetTester tester) => tester
+    .widgetList<Semantics>(
+      find.ancestor(of: find.byType(InkWell), matching: find.byType(Semantics)),
+    )
+    .where((s) => s.properties.selected == true && s.properties.button == true)
+    .single
+    .properties
+    .label!;
+
+/// Opens the clock face screen from the Settings tab.
+Future<void> _openFaces(WidgetTester tester) async {
+  await openTab(tester, l.tabSettings);
+  await tester.tap(find.text(l.keyClockFace));
+  await tester.pump();
+  await tester.pump(const Duration(seconds: 1)); // the route animation
+  await settle(tester);
+}
+
+/// Scrolls the clock face screen to the face card [name] and taps it.
+final _sheet = find.byKey(const ValueKey('face-options-sheet'));
+
+Future<void> _closeOptions(WidgetTester tester) async {
+  Navigator.of(tester.element(_sheet)).pop();
+  await tester.pump();
+  await tester.pump(const Duration(seconds: 1));
+  await settle(tester);
+}
+
+Future<void> _tapFace(WidgetTester tester, String name) async {
+  final card = find.descendant(
+    of: find.byKey(const ValueKey('clock-face-grid')),
+    matching: find.bySemanticsLabel(name),
+  );
+  await tester.scrollUntilVisible(
+    card,
+    200,
+    scrollable: find.descendant(
+      of: find.byKey(const ValueKey('clock-face-grid')),
+      matching: find.byType(Scrollable),
+    ),
+  );
+  await tester.ensureVisible(card); // built is not yet on screen
+  await tester.pump();
+  await tester.tap(card);
+  await settle(tester);
+  await tester.pump(const Duration(seconds: 1)); // the options sheet, if one opens
+  await settle(tester);
 }

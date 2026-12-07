@@ -111,6 +111,17 @@ void main() {
     expect(controller.apps, isEmpty);
   });
 
+  test('each face keeps its options: switching faces reloads ui.clock_face_opts', () async {
+    await controller.connect();
+    // Without its screen the fake board lists no built-in faces; the core stores options by id anyway.
+    expect(await controller.setConfig(ConfigKey.uiClockFaceId, 'epager.big'), WriteOutcome.ok);
+    expect(await controller.setConfig(ConfigKey.uiClockFaceOpts, '0200'), WriteOutcome.ok);
+    expect(await controller.setConfig(ConfigKey.uiClockFaceId, 'epager.minimal'), WriteOutcome.ok);
+    expect(controller.config[ConfigKey.uiClockFaceOpts], '', reason: 'Minimal has none stored');
+    expect(await controller.setConfig(ConfigKey.uiClockFaceId, 'epager.big'), WriteOutcome.ok);
+    expect(controller.config[ConfigKey.uiClockFaceOpts], '0200');
+  });
+
   test('reset restores defaults', () async {
     await controller.connect();
     await controller.setConfig(ConfigKey.uiLanguage, Language.vi);

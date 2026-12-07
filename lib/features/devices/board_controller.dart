@@ -361,6 +361,12 @@ class BoardController extends ChangeNotifier {
     }
   }
 
+  /// Keys the board sets itself when a key is written (protocol.md §5): selecting a face loads that
+  /// face's stored option values into `ui.clock_face_opts`.
+  static const _changedAlong = {
+    ConfigKey.uiClockFaceId: [ConfigKey.uiClockFaceOpts],
+  };
+
   /// Writes one key with `expected_revision`; on a conflict the config is reloaded.
   Future<WriteOutcome> setConfig(int key, Object value) =>
       _write(() => _session!.configSet({key: value}, expectedRevision: _revision));
@@ -387,8 +393,15 @@ class BoardController extends ChangeNotifier {
       if (reloadAfter) {
         await _reloadConfig();
       } else {
-        // Only keys the board accepted; UNKNOWN_KEY entries were skipped by the board.
-        final snapshot = await _session!.configGet(result.keyStatus.keys.toList());
+        // Only keys the board accepted; UNKNOWN_KEY entries were skipped by the board. Plus the keys
+        // the board changes along with them: its CONFIG_CHANGED for this revision is ignored.
+        final written = result.keyStatus.keys;
+        final snapshot = await _session!.configGet([
+          ...{
+            ...written,
+            for (final k in written) ...?_changedAlong[k]?.where(_config.containsKey),
+          },
+        ]);
         _config = {..._config, ...snapshot.values};
         _revision = snapshot.revision;
         _notify();

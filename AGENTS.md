@@ -27,8 +27,8 @@ lib/
   ble/        BoardLink interface; BLE link + scanner (universal_ble) and TCP link (fake board, §10)
   session/    BoardSession (Capabilities first, compat gate, req_id matching, events) + typed requests
   features/   devices (BoardController), settings (schema builder), apps (incl. app-icon render + upload),
-              assets (transfer engine), status, forwarding (Android), clock_faces (built-in face
-              names, generated); later onboarding, ota, benchmark
+              assets (transfer engine), status, forwarding (Android), clock_faces (picker screen;
+              built-in face names, options and previews, generated); later onboarding, ota, benchmark
   ui/         shared widgets, labels for registry values
   l10n/       app_en.arb (template), app_vi.arb; generated app_localizations*.dart (gen-l10n)
   platform_features.dart   the one place for platform checks
@@ -66,9 +66,14 @@ contracts.lock   pinned firmware commit + CONTRACT_VERSION
 - CI: `.github/workflows/ci.yml` [UNVERIFIED: no GitHub remote yet; needs secret `FIRMWARE_DEPLOY_KEY`, docs/setup.md]
 - Regenerate protocol tables [VERIFIED M11]: `dart run tools/codegen/gen_registry.dart` (`--check` = drift
   check, also run by `flutter test`); output `lib/protocol/generated/registry.g.dart`, never hand-edit
-- Regenerate built-in clock-face names [VERIFIED M11]: `dart run tools/codegen/gen_builtin_faces.dart`
+- Regenerate built-in clock-face names and options [VERIFIED M11; options 2026-12-07]: `dart run tools/codegen/gen_builtin_faces.dart`
   (`--check` also run by `flutter test`); reads the pinned firmware's `components/ui_common/faces/`,
   output `lib/features/clock_faces/builtin_faces.g.dart`. Rerun after every contract bump
+- Regenerate clock-face previews [VERIFIED 2026-12-07]: `"$EPAGER_FIRMWARE_DIR/tools/.venv/bin/python"
+  tools/codegen/gen_face_previews.py` (`--check` also run by `flutter test`); renders Classic and every
+  built-in face per board at 10:10, with every combination of the options that board uses (up to 64
+  per face, else defaults only), with the pinned firmware's simulator into `assets/clock_faces/<board>/` and
+  `lib/features/clock_faces/face_previews.g.dart`. Rerun after every contract bump
 - Integration vs fake board [VERIFIED M11]: `flutter test test/integration` (each test starts its own
   `fake_board --no-screen` on a free port; needs `$EPAGER_FIRMWARE_DIR/tools/.venv` and cmake + ninja
   for the first core build, docs/setup.md). Also part of `flutter test` (tag `integration`;

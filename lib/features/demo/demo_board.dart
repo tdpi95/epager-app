@@ -372,7 +372,23 @@ class DemoBoard {
       _reply(char, req, {'status': StatusCode.revisionConflict});
       return;
     }
+    _faceOptions(values);
     _commit(char, req, values, keyStatus: keyStatus);
+  }
+
+  /// Each face keeps its own option values (protocol.md §5): a write of `ui.clock_face_opts` stores
+  /// them for the face in use; selecting another face without writing them loads its stored values.
+  final _storedFaceOptions = <String, String>{};
+
+  void _faceOptions(Map<int, Object> values) {
+    if (!config.containsKey(ConfigKey.uiClockFaceOpts)) return;
+    final newId = values[ConfigKey.uiClockFaceId] as String?;
+    final id = newId ?? config[ConfigKey.uiClockFaceId] as String? ?? '';
+    if (values[ConfigKey.uiClockFaceOpts] case final String opts) {
+      if (id.isNotEmpty) _storedFaceOptions[id] = opts;
+    } else if (newId != null && newId != config[ConfigKey.uiClockFaceId]) {
+      values[ConfigKey.uiClockFaceOpts] = _storedFaceOptions[newId] ?? '';
+    }
   }
 
   void _commit(

@@ -151,8 +151,22 @@ Answered 2026-10-12:
   offering Classic (`""`), the ids `CAPABILITIES.builtin_face` lists (0.16.0) and the face in use if
   it is none of those. Names come from the pinned firmware's `components/ui_common/faces/*/face.json`
   (`tools/codegen/gen_builtin_faces.dart` → `lib/features/clock_faces/builtin_faces.g.dart`, drift
-  checked by `flutter test`); an unknown id shows as itself. Still not done: face options
-  (`ui.clock_face_opts` stays hidden), installing faces, the gallery, `clock_faces.json`.
+  checked by `flutter test`); an unknown id shows as itself. Since 2026-12-07 the selector is its own
+  screen (Settings → Clock face) with a preview of each face: PNGs rendered by the pinned firmware's
+  simulator (`tools/codegen/gen_face_previews.py` → `assets/clock_faces/<board>/`, drift checked by
+  `flutter test`); a face without a preview (installed, or newer than the app) gets a placeholder.
+  The same screen edits the **options of the face in use** (`ui.clock_face_opts`, toggles, choice
+  menus, colour swatches) in a bottom sheet with a live preview: tapping a face uses it and, if it
+  has options, opens the sheet; tapping the face in use opens it again (faces with options carry a
+  tune icon). Nothing above the grid changes with the face, so switching faces never moves it. from the face sources' `options`, per board only those the board's
+  elements use (`visible_if` / `colour_option`; e.g. Big's digit colour is LCD only). A change
+  rewrites only its own pair and keeps the others; after a face write the app re-reads
+  `ui.clock_face_opts`, which the board loads for the new face (integration-tested against the fake
+  board). The previews are at 10:10, one per combination of the options a board uses (46 PNGs,
+  ~280 KB; a face over 64 combinations gets its default only): the face in use (its tile, a larger
+  preview in the options sheet, the Settings row) is shown with its stored options, the others with
+  their defaults. Still not done: installing faces, the gallery,
+  options of installed faces, `clock_faces.json`.
 
 Answered 2026-11-30 (M10, demo board; the user chose the plan's defaults):
 

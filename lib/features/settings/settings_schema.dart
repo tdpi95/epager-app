@@ -2,6 +2,7 @@
 // CONFIG_GET and this app's registry knows get an editor, gated by Capabilities feature bits.
 // Pure Dart; labels are added by the UI.
 import '../../protocol/protocol.dart';
+import '../clock_faces/face_options.dart';
 
 enum SettingsSectionId { clockFace, notifications, quietHours, display, weather, general, other }
 
@@ -66,10 +67,14 @@ class TextEditor extends SettingEditor {
 }
 
 /// `ui.clock_face_id`: one of [faces], ids in display order; `""` is the built-in Classic face.
+/// [board] is the variant name and [options] the stored option values of the face in use
+/// (`ui.clock_face_opts`), which pick its preview.
 class ClockFaceEditor extends SettingEditor {
-  const ClockFaceEditor(this.faces);
+  const ClockFaceEditor(this.faces, {required this.board, this.options = const {}});
 
   final List<String> faces;
+  final String board;
+  final Map<int, int> options;
 }
 
 class SettingItem {
@@ -192,7 +197,7 @@ final Map<int, _Rule> _rules = {
 /// Keys never shown as generic settings: the time zone is set by TIME_SYNC on every connection;
 /// theme and font and background ids select uploaded assets (pickers with the asset UI, M9; the
 /// background one only when Capabilities lists `asset_support` for `background`). The clock-face id
-/// has its own editor ([_clockFace]); its option bytes (a `bytes` value no generic editor can edit)
+/// has its own editor ([clockFaceChoices]); its option bytes (a `bytes` value no generic editor can edit)
 /// wait for the face options editor.
 const Set<int> _hidden = {
   ConfigKey.timeTzOffsetMin,
@@ -231,11 +236,11 @@ SettingEditor _ruleDefault(ConfigKeySpec spec) => spec.id == ConfigKey.displayBr
 /// The faces offered for `ui.clock_face_id`: Classic, the built-in faces the board lists, and the
 /// current value when it is none of those (an installed face; the gallery comes later), so the
 /// selection is always shown.
-ClockFaceEditor _clockFace(Capabilities caps, Object current) => ClockFaceEditor([
+List<String> clockFaceChoices(Capabilities caps, Object current) => [
   '',
   ...caps.builtinFaces.where((id) => id.isNotEmpty),
   if (current is String && current.isNotEmpty && !caps.builtinFaces.contains(current)) current,
-]);
+];
 
 /// Sections in display order; empty sections are left out. [values] are the board's typed values.
 List<SettingsSection> buildSettingsSchema(Capabilities caps, Map<int, Object> values) {
@@ -248,7 +253,18 @@ List<SettingsSection> buildSettingsSchema(Capabilities caps, Map<int, Object> va
   final faceSpec = configKeySpecs[ConfigKey.uiClockFaceId];
   final face = values[ConfigKey.uiClockFaceId];
   if (faceSpec != null && face != null && caps.hasClockFaces) {
-    add(SettingsSectionId.clockFace, faceSpec, _clockFace(caps, face));
+    add(
+      SettingsSectionId.clockFace,
+      faceSpec,
+      ClockFaceEditor(
+        clockFaceChoices(caps, face),
+        board: caps.variantName,
+        options: switch (values[ConfigKey.uiClockFaceOpts]) {
+          final String hex => decodeFaceOptions(hex),
+          _ => const {},
+        },
+      ),
+    );
   }
 
   for (final MapEntry(key: key, value: rule) in _rules.entries) {

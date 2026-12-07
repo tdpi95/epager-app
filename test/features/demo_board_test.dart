@@ -124,6 +124,28 @@ void main() {
     await session.close();
   });
 
+  test('clock faces keep their own options; selecting a face loads them', () async {
+    final session = await _open(_boards(), Variant.lcd);
+    Future<Object?> opts() async =>
+        (await session.configGet([ConfigKey.uiClockFaceOpts])).values[ConfigKey.uiClockFaceOpts];
+    await session.configSet({ConfigKey.uiClockFaceId: 'epager.big'});
+    await session.configSet({ConfigKey.uiClockFaceOpts: '0301'});
+    await session.configSet({ConfigKey.uiClockFaceId: 'epager.night'});
+    expect(await opts(), '');
+    await session.configSet({ConfigKey.uiClockFaceOpts: '0200'});
+    await session.configSet({ConfigKey.uiClockFaceId: 'epager.big'});
+    expect(await opts(), '0301');
+    // Writing both in one batch: the written options win and are stored for the new face.
+    await session.configSet({
+      ConfigKey.uiClockFaceId: 'epager.night',
+      ConfigKey.uiClockFaceOpts: '0100',
+    });
+    expect(await opts(), '0100');
+    await session.configSet({ConfigKey.uiClockFaceId: 'epager.big'});
+    await session.configSet({ConfigKey.uiClockFaceId: 'epager.night'});
+    expect(await opts(), '0100');
+  });
+
   test('seen apps: seeded, policy change emits CONFIG_CHANGED, forget drops the icon', () async {
     final boards = _boards();
     final session = await _open(boards, Variant.paper);

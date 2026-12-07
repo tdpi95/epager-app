@@ -6,6 +6,7 @@ import '../../l10n/app_localizations.dart';
 import '../../protocol/protocol.dart';
 import '../../ui/labels.dart';
 import '../../ui/widgets.dart';
+import '../clock_faces/clock_face_screen.dart';
 import '../devices/board_controller.dart';
 import 'settings_schema.dart';
 
@@ -39,6 +40,11 @@ class SettingsView extends StatelessWidget {
                   item: item,
                   enabled: enabled,
                   onChanged: (value) => _write(context, item.key, value),
+                  onOpen: () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => ClockFaceScreen(controller: controller),
+                    ),
+                  ),
                 ),
             ],
           ),
@@ -93,16 +99,20 @@ class SettingsView extends StatelessWidget {
   }
 
   void _report(ScaffoldMessengerState messenger, AppLocalizations l, WriteOutcome outcome) {
-    final status = controller.lastWriteStatus;
-    final text = switch (outcome) {
+    final text = writeOutcomeMessage(l, outcome, controller.lastWriteStatus);
+    if (text != null) messenger.showSnackBar(SnackBar(content: Text(text)));
+  }
+}
+
+/// What to tell the user after a config write, or null when it worked. [status] is
+/// [BoardController.lastWriteStatus].
+String? writeOutcomeMessage(AppLocalizations l, WriteOutcome outcome, int? status) =>
+    switch (outcome) {
       WriteOutcome.ok => null,
       WriteOutcome.conflict => l.writeConflict,
       WriteOutcome.failed when status != null => l.writeFailed(statusLabel(status)),
       WriteOutcome.failed => l.writeFailedLink,
     };
-    if (text != null) messenger.showSnackBar(SnackBar(content: Text(text)));
-  }
-}
 
 /// One config key with the editor the schema chose.
 class SettingTile extends StatelessWidget {
@@ -111,6 +121,7 @@ class SettingTile extends StatelessWidget {
     required this.item,
     required this.enabled,
     required this.onChanged,
+    this.onOpen,
   });
 
   final SettingItem item;
@@ -118,6 +129,9 @@ class SettingTile extends StatelessWidget {
 
   /// Writes the value; completes when the board has answered.
   final Future<void> Function(Object value) onChanged;
+
+  /// Opens the editor's own screen (the clock face picker).
+  final VoidCallback? onOpen;
 
   @override
   Widget build(BuildContext context) {
@@ -154,18 +168,28 @@ class SettingTile extends StatelessWidget {
             onChanged: enabled ? onChanged : null,
           ),
         );
-      case ClockFaceEditor(:final faces):
-        // Selecting a face uses it at once; the board restores that face's own options.
+      case ClockFaceEditor(:final board, :final options):
+        final id = value as String;
         return ListTile(
           leading: icon,
           title: title,
+          subtitle: Text(clockFaceLabel(l, id)),
           enabled: enabled,
-          trailing: ChoiceMenu<String>(
-            value: value as String,
-            options: faces,
-            label: (id) => clockFaceLabel(l, id),
-            onChanged: enabled ? onChanged : null,
+          trailing: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              SizedBox(
+                width: 48,
+                height: 40,
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(4),
+                  child: FacePreview(id: id, board: board, options: options),
+                ),
+              ),
+              const Icon(Icons.chevron_right),
+            ],
           ),
+          onTap: onOpen,
         );
       case BitmaskEditor(:final bitmask, :final bits):
         final mask = value as int;

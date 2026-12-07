@@ -243,6 +243,22 @@ class MemoryBoard implements BoardLink {
     }
   }
 
+  /// Each face keeps its own option values (protocol.md §5): a write of `ui.clock_face_opts` stores
+  /// them for the face in use; selecting another face without writing them loads its stored values.
+  /// Option values stored per face id.
+  final storedFaceOptions = <String, String>{};
+
+  void _faceOptions(Map<int, Object> values) {
+    if (!config.containsKey(ConfigKey.uiClockFaceOpts)) return;
+    final newId = values[ConfigKey.uiClockFaceId] as String?;
+    final id = newId ?? config[ConfigKey.uiClockFaceId] as String? ?? '';
+    if (values[ConfigKey.uiClockFaceOpts] case final String opts) {
+      if (id.isNotEmpty) storedFaceOptions[id] = opts;
+    } else if (newId != null && newId != config[ConfigKey.uiClockFaceId]) {
+      values[ConfigKey.uiClockFaceOpts] = storedFaceOptions[newId] ?? '';
+    }
+  }
+
   void _reply(BoardChar char, Message req, Map<String, Object> fields) =>
       emit(char, Message(req.type | 0x80, reqId: req.reqId, fields: fields));
 
@@ -288,16 +304,20 @@ class MemoryBoard implements BoardLink {
         final entries = (f['entry']! as List).cast<Map<String, Object>>();
         final changed = <int>[];
         final keyStatus = <Map<String, Object>>[];
+        final values = <int, Object>{};
         for (final e in entries) {
           final key = e['key']! as int;
           if (!config.containsKey(key)) {
             keyStatus.add({'key': key, 'status': StatusCode.unknownKey});
             continue;
           }
-          final value = decodeConfigValue(configKeySpecs[key]!, e['value']! as Uint8List);
+          values[key] = decodeConfigValue(configKeySpecs[key]!, e['value']! as Uint8List);
+          keyStatus.add({'key': key, 'status': StatusCode.ok});
+        }
+        _faceOptions(values);
+        for (final MapEntry(:key, :value) in values.entries) {
           if (config[key] != value) changed.add(key);
           config[key] = value;
-          keyStatus.add({'key': key, 'status': StatusCode.ok});
         }
         if (changed.isNotEmpty) revision++;
         _reply(char, req, {'status': StatusCode.ok, 'revision': revision, 'key_status': keyStatus});

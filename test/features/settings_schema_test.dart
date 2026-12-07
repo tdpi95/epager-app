@@ -167,7 +167,9 @@ void main() {
     expect(item.key, ConfigKey.uiClockFaceId);
     expect(
       item.editor,
-      isA<ClockFaceEditor>().having((e) => e.faces, 'faces', ['', 'epager.night', 'epager.big']),
+      isA<ClockFaceEditor>()
+          .having((e) => e.faces, 'faces', ['', 'epager.night', 'epager.big'])
+          .having((e) => e.board, 'board', 'paper'),
     );
   });
 

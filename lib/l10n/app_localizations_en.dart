@@ -287,6 +287,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get clockFaceClassic => 'Classic';
 
   @override
+  String clockFaceOptionsTitle(String face) {
+    return '$face options';
+  }
+
+  @override
   String get keyOrientation => 'Rotation';
 
   @override

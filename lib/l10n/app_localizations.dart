@@ -609,6 +609,12 @@ abstract class AppLocalizations {
   /// **'Classic'**
   String get clockFaceClassic;
 
+  /// No description provided for @clockFaceOptionsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{face} options'**
+  String clockFaceOptionsTitle(String face);
+
   /// No description provided for @keyOrientation.
   ///
   /// In en, this message translates to:

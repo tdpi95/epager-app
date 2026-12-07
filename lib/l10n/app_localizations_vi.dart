@@ -286,6 +286,11 @@ class AppLocalizationsVi extends AppLocalizations {
   String get clockFaceClassic => 'Cổ điển';
 
   @override
+  String clockFaceOptionsTitle(String face) {
+    return 'Tùy chọn $face';
+  }
+
+  @override
   String get keyOrientation => 'Xoay màn hình';
 
   @override
