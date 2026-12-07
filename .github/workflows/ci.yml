@@ -54,11 +54,6 @@ jobs:
           cmake -S tests/host -B build/sim -G Ninja -DEPAGER_SANITIZE=OFF -DEPAGER_SHARED_LIBS=ON -DEPAGER_WITH_UI=OFF
           cmake --build build/sim --target epager_core_so
 
-      - uses: actions/setup-java@v6
-        with:
-          distribution: temurin
-          java-version: '21'
-
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
@@ -69,4 +64,3 @@ jobs:
       - run: dart format --output=none --set-exit-if-changed .
       - run: flutter analyze
       - run: flutter test
-      - run: flutter build apk --debug

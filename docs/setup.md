@@ -132,9 +132,9 @@ lost upload key can be reset in Play Console (slow), so back up the keystore and
 ## CI (GitHub Actions)
 
 `.github/workflows/ci.yml` checks out this repo as `epager-app` and the firmware at the pinned commit
-as `epager-firmware` (same sibling layout), then runs `check_contracts`, format, analyze, tests and a
-debug APK build with Flutter 3.47.7 and JDK 21. Before the tests it creates the firmware tools venv
-and builds only the fake board's core library (`-DEPAGER_WITH_UI=OFF`: no LVGL download).
+as `epager-firmware` (same sibling layout), then runs `check_contracts`, formatting, analysis and
+tests with Flutter 3.47.7. Before the tests it creates the firmware tools venv and builds only the
+fake board's core library (`-DEPAGER_WITH_UI=OFF`, which avoids downloading LVGL).
 
 The firmware repo is private, so CI needs a **read-only deploy key**:
 1. `ssh-keygen -t ed25519 -N '' -C epager-app-ci -f epager_app_ci`
