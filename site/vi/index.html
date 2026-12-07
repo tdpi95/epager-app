@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ePager – Thông báo trên màn hình để bàn</title>
+  <meta name="description" content="Xem thông báo điện thoại trên màn hình nhỏ để bàn. Firmware mã nguồn mở cho bo mạch màn hình giấy điện tử và LCD màu, kèm ứng dụng ePager.">
+  <meta property="og:title" content="ePager – Thông báo trên màn hình để bàn">
+  <meta property="og:description" content="Xem thông báo điện thoại trên màn hình nhỏ để bàn.">
+  <meta property="og:image" content="../img/og.jpg">
+  <link rel="alternate" hreflang="en" href="../">
+  <link rel="alternate" hreflang="vi" href="./">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="home">
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="./"><img src="../favicon.svg" alt="" width="32" height="32">ePager</a>
+      <nav class="nav" aria-label="Điều hướng trang web">
+        <a href="./" aria-current="page">Trang chủ</a>
+        <a href="../privacy.html" hreflang="en">Quyền riêng tư</a>
+        <a href="../declarations.html" hreflang="en">Dữ liệu và quyền</a>
+        <a href="../support.html" hreflang="en">Hỗ trợ</a>
+        <a href="../" lang="en" hreflang="en">English</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero-band">
+      <div class="wrap hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Firmware mã nguồn mở và ứng dụng đi kèm</p>
+          <h1>Xem thông báo điện thoại ngay trên bàn.</h1>
+          <p class="lede">ePager biến bo mạch màn hình giấy điện tử hoặc LCD màu thành màn hình phụ nhỏ gọn.
+            Bạn có thể xem tin nhắn đến mà không cần cầm điện thoại. Khi không có thông báo, màn hình hiển thị giờ và thời tiết.</p>
+          <div class="cta">
+            <a class="btn primary" href="https://tdpi95.github.io/epager-firmware/">Cài firmware</a>
+            <a class="btn" href="#how">Cách hoạt động</a>
+          </div>
+          <ul class="pills" aria-label="Điểm nổi bật">
+            <li>Không cần tài khoản</li><li>Không quảng cáo</li><li>Không theo dõi</li><li>Mã nguồn mở (MIT)</li>
+          </ul>
+        </div>
+        <div class="collage">
+          <img class="shot shot-a" src="../img/paper-2.webp" width="612" height="800"
+               alt="ePager Paper hiển thị mặt đồng hồ Điện tử, thời tiết, nhiệt độ và độ ẩm trong phòng">
+          <img class="shot shot-b" src="../img/lcd-2.webp" width="800" height="731"
+               alt="ePager LCD hiển thị mặt đồng hồ Số lớn trên màn hình màu">
+        </div>
+      </div>
+    </section>
+
+    <!-- Notifications -->
+    <section class="section">
+      <div class="wrap split">
+        <div>
+          <p class="eyebrow">Thông báo</p>
+          <h2>Đọc tin nhắn mà không cần mở điện thoại.</h2>
+          <p class="lead-sm">Tin nhắn mới hiện trên màn hình cùng biểu tượng ứng dụng, tiêu đề, nội dung và emoji.
+            Chỉ cần liếc qua để biết có cần trả lời ngay không. Bạn có thể để điện thoại úp trên bàn.</p>
+          <ul class="ticks">
+            <li>Chọn ứng dụng nào được gửi thông báo đến ePager và chặn các ứng dụng còn lại.</li>
+            <li>Đặt giờ yên lặng để tránh bị thông báo làm phiền vào ban đêm.</li>
+            <li>Có thể ẩn các dãy số dài, chẳng hạn như mã dùng một lần, trước khi gửi thông báo từ điện thoại.</li>
+            <li>Khi bạn xóa thông báo trên điện thoại, thông báo đó cũng biến mất khỏi ePager.</li>
+          </ul>
+        </div>
+        <div class="pair">
+          <figure>
+            <img src="../img/paper-3.webp" width="616" height="800" loading="lazy"
+                 alt="Thẻ thông báo trên màn hình giấy điện tử, có biểu tượng ứng dụng và emoji">
+            <figcaption>Paper · Màn hình giấy điện tử sắc nét, dễ đọc dưới ánh sáng ban ngày</figcaption>
+          </figure>
+          <figure>
+            <img src="../img/lcd-3.webp" width="800" height="735" loading="lazy"
+                 alt="Thẻ thông báo trên màn hình LCD màu, có biểu tượng ứng dụng và emoji">
+            <figcaption>LCD · Biểu tượng ứng dụng hiển thị đầy đủ màu sắc</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="section band" id="how">
+      <div class="wrap">
+        <p class="eyebrow">Cách hoạt động</p>
+        <h2>Thiết lập qua ba bước.</h2>
+        <ol class="steps">
+          <li>
+            <span class="num">1</span>
+            <h3>Nạp firmware cho bo mạch</h3>
+            <p>Cắm bo mạch được hỗ trợ vào máy tính rồi mở
+              <a href="https://tdpi95.github.io/epager-firmware/">trang nạp firmware</a> bằng Chrome hoặc Edge.
+              Bạn có thể nạp ePager ngay trong trình duyệt mà không cần cài thêm phần mềm.</p>
+          </li>
+          <li>
+            <span class="num">2</span>
+            <h3>Ghép đôi bằng ứng dụng</h3>
+            <p>Mở ứng dụng ePager, chọn thiết bị rồi nhập mã hiện trên màn hình của thiết bị.
+              Sau khi ghép đôi, kết nối sẽ được mã hóa.</p>
+          </li>
+          <li>
+            <span class="num">3</span>
+            <h3>Chọn thông báo muốn xem</h3>
+            <p>Chọn ứng dụng được gửi thông báo, đặt giờ yên lặng, chọn mặt đồng hồ và kết nối Wi-Fi để xem thời tiết.
+              Sau đó, thông báo sẽ bắt đầu hiện trên ePager.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Clock faces -->
+    <section class="section">
+      <div class="wrap">
+        <p class="eyebrow">Khi không có thông báo</p>
+        <h2>Mặt đồng hồ cho bàn làm việc.</h2>
+        <p class="lead-sm prose">Chọn một mặt đồng hồ trong ứng dụng: Cổ điển có thời tiết, Điện tử hoặc Số lớn.
+          Các hình bên dưới được tạo từ chính mã chạy trên bo mạch.</p>
+        <div class="faces">
+          <figure class="face sq"><img src="../img/paper-clock.png" width="400" height="400" loading="lazy" alt="Paper với mặt Cổ điển hiển thị giờ, ngày, thời tiết, nhiệt độ và độ ẩm trong phòng"><figcaption>Paper · Cổ điển</figcaption></figure>
+          <figure class="face sq"><img src="../img/paper-face-digital.png" width="400" height="400" loading="lazy" alt="Paper với mặt Điện tử"><figcaption>Paper · Điện tử</figcaption></figure>
+          <figure class="face sq"><img src="../img/paper-face-big.png" width="400" height="400" loading="lazy" alt="Paper với mặt Số lớn"><figcaption>Paper · Số lớn</figcaption></figure>
+          <figure class="face wide"><img src="../img/lcd-clock.png" width="592" height="480" loading="lazy" alt="LCD với mặt Cổ điển hiển thị giờ, ngày và thời tiết"><figcaption>LCD · Cổ điển</figcaption></figure>
+          <figure class="face wide"><img src="../img/lcd-face-digital.png" width="592" height="480" loading="lazy" alt="LCD với mặt Điện tử dùng chữ số bảy đoạn"><figcaption>LCD · Điện tử</figcaption></figure>
+          <figure class="face wide"><img src="../img/lcd-face-big.png" width="592" height="480" loading="lazy" alt="LCD với mặt Số lớn"><figcaption>LCD · Số lớn</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- App features -->
+    <section class="section band">
+      <div class="wrap">
+        <p class="eyebrow">Ứng dụng ePager</p>
+        <h2>Quản lý ePager từ điện thoại.</h2>
+        <div class="features">
+          <div class="feature">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10-5 5V2l5 5L7 17"/></svg>
+            <h3>Ghép đôi và kết nối</h3>
+            <p>Tìm thiết bị ở gần và ghép đôi bằng mã. Ứng dụng tự kết nối lại khi bạn quay về trong phạm vi Bluetooth.</p>
+          </div>
+          <div class="feature">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>
+            <h3>Cài đặt theo thiết bị</h3>
+            <p>Tùy chỉnh bộ lọc, giờ yên lặng, màn hình, mặt đồng hồ và thời tiết. Ứng dụng chỉ hiện các tùy chọn mà thiết bị hỗ trợ.</p>
+          </div>
+          <div class="feature">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 17.5h7"/></svg>
+            <h3>Lọc theo ứng dụng</h3>
+            <p>Cho phép hoặc chặn từng ứng dụng mà thiết bị đã nhận thông báo. Trên Android, thông báo bị chặn ở điện thoại sẽ không được chuyển tiếp.</p>
+          </div>
+          <div class="feature">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>
+            <h3>Cập nhật firmware</h3>
+            <p>Cài firmware mới cho thiết bị qua Bluetooth. Thiết bị chỉ chấp nhận bản firmware đã được ký số.</p>
+          </div>
+          <div class="feature">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="17" height="10" rx="2"/><path d="M22 11v2M6 10v4M10 10v4"/></svg>
+            <h3>Xem trạng thái</h3>
+            <p>Kiểm tra pin, bộ nhớ, kết nối Wi-Fi và trạng thái cập nhật thời tiết của thiết bị.</p>
+          </div>
+          <div class="feature">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l5 3.5-5 3.5z"/></svg>
+            <h3>Thiết bị mô phỏng</h3>
+            <p>Trải nghiệm ePager ngay trong ứng dụng, kể cả khi bạn chưa có thiết bị.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Boards -->
+    <section class="section">
+      <div class="wrap">
+        <p class="eyebrow">Phần cứng</p>
+        <h2>Hai mẫu bo mạch được hỗ trợ.</h2>
+        <div class="boards">
+          <article class="board-card">
+            <img src="../img/paper-2.webp" width="612" height="800" loading="lazy" alt="Bo mạch Paper">
+            <div>
+              <h3>Paper</h3>
+              <p class="muted small">Waveshare ESP32-S3-ePaper-1.54 V2</p>
+              <ul>
+                <li>Màn hình giấy điện tử đen trắng 200 × 200</li>
+                <li>Giữ nguyên hình ảnh khi ngắt nguồn</li>
+                <li>Đồng hồ thời gian thực, cảm biến nhiệt độ và độ ẩm</li>
+              </ul>
+            </div>
+          </article>
+          <article class="board-card">
+            <img src="../img/lcd-2.webp" width="800" height="731" loading="lazy" alt="Bo mạch LCD">
+            <div>
+              <h3>LCD</h3>
+              <p class="muted small">ostb-xiaozhi-3st</p>
+              <ul>
+                <li>Màn hình cảm ứng LCD màu 296 × 240</li>
+                <li>Biểu tượng ứng dụng có màu và hiệu ứng chuyển động</li>
+                <li>Ba nút bấm ở cạnh trên</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+        <p class="small muted">Muốn chạy ePager trên một bo mạch ESP32-S3 khác? Kho
+          <a href="https://github.com/tdpi95/epager-firmware">mã nguồn firmware</a> có hướng dẫn thêm bo mạch mới.</p>
+      </div>
+    </section>
+
+    <!-- Android / iPhone -->
+    <section class="section band">
+      <div class="wrap">
+        <p class="eyebrow">Android và iPhone</p>
+        <h2>Cách ePager nhận thông báo.</h2>
+        <p class="lead-sm prose">Trên Android, ứng dụng ePager chuyển tiếp thông báo. Trên iPhone, iOS chia sẻ thông báo
+          trực tiếp với thiết bị qua Bluetooth. Ứng dụng ePager cho iPhone sẽ ra mắt sau.</p>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th scope="col">Tính năng</th><th scope="col">Android</th><th scope="col">iPhone</th></tr></thead>
+            <tbody>
+              <tr><td>Ghép đôi, cài đặt, quản lý ứng dụng, xem trạng thái, cập nhật firmware</td><td>Có</td><td>Dự kiến có trong ứng dụng</td></tr>
+              <tr><td>Hiển thị thông báo trên ePager</td><td>Ứng dụng chuyển tiếp (cần cấp quyền truy cập thông báo)</td><td>iOS chia sẻ trực tiếp (cho phép trong cài đặt Bluetooth)</td></tr>
+              <tr><td>Ẩn số dài trước khi gửi thông báo từ điện thoại</td><td>Có</td><td class="no">Thiết bị tự lọc sau khi nhận</td></tr>
+              <tr><td>Tải ứng dụng</td><td>Sắp có trên Google Play</td><td class="no">Ra mắt sau</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Privacy -->
+    <section class="section dark">
+      <div class="wrap">
+        <p class="eyebrow">Quyền riêng tư</p>
+        <h2>Thông báo chỉ đi từ điện thoại đến ePager của bạn.</h2>
+        <div class="privacy-grid">
+          <div><h3>Không dùng máy chủ</h3><p>ePager không có dịch vụ đám mây. Thông báo chỉ được truyền qua kết nối Bluetooth đã mã hóa.</p></div>
+          <div><h3>Không thu thập dữ liệu</h3><p>Không cần đăng nhập, không phân tích hành vi, không quảng cáo và không theo dõi.
+            Nhà phát triển không nhận dữ liệu của bạn.</p></div>
+          <div><h3>Chỉ giữ trong RAM</h3><p>Thiết bị chỉ giữ thông báo trong RAM, không ghi vào bộ nhớ flash hay nhật ký hoạt động.</p></div>
+          <div><h3>Chỉ lên mạng để cập nhật</h3><p>Ứng dụng chỉ truy cập Internet khi bạn kiểm tra firmware.
+            Các yêu cầu này không gửi kèm dữ liệu của bạn.</p></div>
+        </div>
+        <p><a href="../privacy.html" hreflang="en">Đọc chính sách quyền riêng tư</a> · <a href="../declarations.html" hreflang="en">Dữ liệu và quyền</a></p>
+      </div>
+    </section>
+
+    <!-- Final call to action -->
+    <section class="section final">
+      <div class="wrap">
+        <h2>Bắt đầu với ePager.</h2>
+        <p class="lead-sm">Bạn có thể nạp firmware ngay hôm nay. Ứng dụng Android sẽ sớm có trên Google Play.</p>
+        <div class="cta center">
+          <a class="btn primary" href="https://tdpi95.github.io/epager-firmware/">Cài firmware</a>
+          <a class="btn" href="https://github.com/tdpi95/epager-firmware">Firmware trên GitHub</a>
+          <a class="btn" href="https://github.com/tdpi95/epager-app">Ứng dụng trên GitHub</a>
+        </div>
+        <div class="stores">
+          <span class="store" aria-disabled="true">Google Play · Sắp ra mắt</span>
+          <span class="store" aria-disabled="true">App Store · Ra mắt sau</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2026 tdpi · ePager</span>
+      <span><a href="../privacy.html" hreflang="en">Chính sách quyền riêng tư</a> · <a href="../declarations.html" hreflang="en">Dữ liệu và quyền</a> · <a href="../support.html" hreflang="en">Hỗ trợ</a></span>
+    </div>
+  </footer>
+</body>
+</html>
