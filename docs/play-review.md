@@ -40,6 +40,8 @@ background forwarding. Use the video above (step 3-4) as the demonstration.
 
 ## Notification access and Data safety
 
+Proposed answers, privacy policy and permission reasons: `docs/store-listing.md` and `site/`.
+
 - The Notification forwarding screen shows `forwardingPrivacy` ("Notification content stays on this
   phone and your board…") and, at the access step, "Allow ePager to read notifications so it can
   forward them." Not yet checked against Google's prominent-disclosure rules: they may want a

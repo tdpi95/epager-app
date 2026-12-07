@@ -38,7 +38,10 @@ ios/          (M8, not created yet) Runner only, no Swift plugin unless needed
 test/         unit (incl. contract vectors), widget; test/integration/ runs against the fake board over TCP;
               test/support/ (fake board process, in-memory board for widget tests)
 tools/        check_contracts, bump_contract, fake_board_run, codegen/ (registry.json + gatt.json → Dart)
-docs/         PLAN.md, MILESTONES.md, milestone-notes/M<n>.md, setup.md, contract-requests.md
+docs/         PLAN.md, MILESTONES.md, milestone-notes/M<n>.md, setup.md, contract-requests.md,
+              play-review.md, store-listing.md (store forms ↔ site pages)
+site/         public website (GitHub Pages): landing page, privacy policy, data & permissions, support.
+              Static HTML/CSS, no scripts or third-party requests; must match what the app does
 contracts.lock   pinned firmware commit + CONTRACT_VERSION
 ```
 
@@ -58,6 +61,8 @@ contracts.lock   pinned firmware commit + CONTRACT_VERSION
 - Play release bundle [VERIFIED 2026-12-06, signed with a throwaway key]: `flutter build appbundle --release`;
   signed with the upload key from `android/key.properties` (gitignored; debug key without it),
   docs/setup.md "Release signing"
+- Website [UNVERIFIED: not deployed yet]: `.github/workflows/pages.yml` publishes `site/` on push to
+  `main` (Settings → Pages → Source: GitHub Actions). Preview: `python3 -m http.server 8765 --directory site`
 - CI: `.github/workflows/ci.yml` [UNVERIFIED: no GitHub remote yet; needs secret `FIRMWARE_DEPLOY_KEY`, docs/setup.md]
 - Regenerate protocol tables [VERIFIED M11]: `dart run tools/codegen/gen_registry.dart` (`--check` = drift
   check, also run by `flutter test`); output `lib/protocol/generated/registry.g.dart`, never hand-edit

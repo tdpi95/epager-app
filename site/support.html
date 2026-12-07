@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ePager Support</title>
+  <meta name="description" content="Help with the ePager app and ePager boards: pairing, notifications, firmware updates and contact.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="./"><img src="favicon.svg" alt="" width="28" height="28">ePager</a>
+      <nav class="nav" aria-label="Site">
+        <a href="./">Home</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="declarations.html">Data &amp; permissions</a>
+        <a href="support.html" aria-current="page">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap page">
+    <article class="prose">
+      <p class="eyebrow">Help</p>
+      <h1>Support</h1>
+
+      <h2 id="contact">Contact</h2>
+      <p>Questions, problems or privacy requests: open an issue at
+        <a href="https://github.com/tdpi95/epager-app/issues">github.com/tdpi95/epager-app/issues</a>.
+        Please don't include notification content, Wi-Fi passwords or other personal details.</p>
+
+      <h2 id="pairing">Pairing</h2>
+      <h3>The app doesn't find my board</h3>
+      <ul>
+        <li>Turn on Bluetooth and allow the app's Bluetooth permission (on Android 11 and earlier, also
+          Location; the app does not read your location).</li>
+        <li>Put the board in pairing mode and keep it close to the phone.</li>
+        <li>A board pairs with one phone at a time while connected; disconnect it from the other phone first.</li>
+      </ul>
+      <h3>Pairing fails after I reset or re-paired the board</h3>
+      <p>Remove the board from your phone's Bluetooth settings ("Forget"), then pair again from the app. The
+        phone may still hold keys the board no longer has.</p>
+
+      <h2 id="notifications">Notifications</h2>
+      <h3>Android: notifications don't reach the board</h3>
+      <ul>
+        <li>In the app, open <em>Notification forwarding</em> and check that notification access is on and the app
+          isn't blocked in the filter.</li>
+        <li>For notifications with the app closed, turn on background forwarding and allow the companion device
+          request.</li>
+        <li>Some phones stop background apps to save battery. If forwarding stops after a while, exclude ePager
+          from battery optimisation in your phone's settings.</li>
+        <li>Check the board's own filters and quiet hours on the Settings tab.</li>
+      </ul>
+      <h3>iPhone: notifications don't reach the board</h3>
+      <!-- TODO(hw-verify): exact iOS wording and steps (docs/PLAN.md §9), before the iOS release. -->
+      <p>On iPhone, iOS sends notifications to the board, not the app. In <em>Settings → Bluetooth</em>, open
+        your board's details and allow it to share system notifications.</p>
+
+      <h2 id="updates">Firmware updates</h2>
+      <ul>
+        <li>Keep the phone charged (at least 20 %, or plugged in) and the board near the phone until it
+          restarts.</li>
+        <li>If the board's battery is too low, it refuses the update; plug it in and try again.</li>
+        <li>If the connection drops during an update, the board keeps running its current firmware. Start the
+          update again when it is back in range.</li>
+      </ul>
+
+      <h2 id="demo">Trying the app without a board</h2>
+      <p>On the Boards screen, scroll to <em>Try without a board</em> and open a demo board. It runs entirely on
+        your phone.</p>
+
+      <h2 id="privacy">Privacy</h2>
+      <p>The app collects no data. See the <a href="privacy.html">privacy policy</a> and
+        <a href="declarations.html">data and permissions</a>.</p>
+    </article>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2026 tdpi · ePager</span>
+      <span><a href="privacy.html">Privacy policy</a> · <a href="declarations.html">Data &amp; permissions</a> · <a href="support.html">Support</a></span>
+    </div>
+  </footer>
+</body>
+</html>

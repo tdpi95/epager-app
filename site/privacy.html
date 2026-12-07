@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ePager Privacy Policy</title>
+  <meta name="description" content="Privacy policy of the ePager companion app for Android and iOS.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="./"><img src="favicon.svg" alt="" width="28" height="28">ePager</a>
+      <nav class="nav" aria-label="Site">
+        <a href="./">Home</a>
+        <a href="privacy.html" aria-current="page">Privacy</a>
+        <a href="declarations.html">Data &amp; permissions</a>
+        <a href="support.html">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap page">
+    <article class="prose">
+      <p class="eyebrow">Legal</p>
+      <h1>Privacy Policy</h1>
+      <dl class="facts">
+        <dt>App</dt><dd>ePager (Android package <code>one.tdpi.epager</code>; iOS app to follow)</dd>
+        <dt>Developer</dt><dd>tdpi</dd>
+        <dt>Effective</dt><dd>7 December 2026</dd>
+        <dt>Contact</dt><dd><a href="support.html#contact">See Support</a></dd>
+      </dl>
+
+      <div class="note">
+        <p><strong>In short:</strong> the ePager app has no account, no analytics, no advertising and no
+          server. The developer receives none of your data. Notification content travels only from your phone
+          to your own ePager board, over an encrypted Bluetooth link. The app goes online only to check for and
+          download board firmware from GitHub, and those requests carry none of your data.</p>
+      </div>
+
+      <nav class="toc" aria-label="Contents">
+        <strong>Contents</strong>
+        <ol>
+          <li><a href="#scope">Scope</a></li>
+          <li><a href="#notifications">Notifications</a></li>
+          <li><a href="#board">What the app sends to your board</a></li>
+          <li><a href="#phone">What stays on your phone</a></li>
+          <li><a href="#internet">Internet use</a></li>
+          <li><a href="#permissions">Permissions</a></li>
+          <li><a href="#board-data">Data kept on the board</a></li>
+          <li><a href="#board-online">The board's own internet use</a></li>
+          <li><a href="#sharing">Sharing, selling and tracking</a></li>
+          <li><a href="#security">Security</a></li>
+          <li><a href="#deletion">Retention and deletion</a></li>
+          <li><a href="#children">Children</a></li>
+          <li><a href="#rights">Your rights</a></li>
+          <li><a href="#website">This website</a></li>
+          <li><a href="#changes">Changes and contact</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="scope">1. Scope</h2>
+      <p>This policy covers the ePager companion app for Android and iOS ("the app") and describes what happens
+        to information the app handles. The app works with ePager boards (Paper and LCD), which are Bluetooth
+        accessories you own. "We" means the developer of the app.</p>
+      <p>The app does not collect personal data for the developer: nothing you do in the app is sent to us
+        or to anyone acting for us.</p>
+
+      <h2 id="notifications">2. Notifications</h2>
+      <h3>Android</h3>
+      <p>If you turn on notification forwarding and grant <em>Notification access</em>, the app reads the
+        notifications your phone shows so it can send them to your paired board. For each notification it sends
+        the app's name and package name, the title, subtitle and text, the time, and its category and
+        priority. On boards that show app icons, it also sends a small icon for each app.</p>
+      <ul>
+        <li>Notifications are sent only to your own paired board, over the encrypted Bluetooth link. They are
+          never sent to a server.</li>
+        <li>Apps you block in the app's forwarding filter are dropped on the phone: their notifications never
+          leave it. You can also have numbers of four or more digits (such as one-time codes) replaced with
+          <code>****</code> before a notification leaves the phone.</li>
+        <li>The app does not store notification text. It keeps a small copy of an app's notification icon on
+          the phone so it can make that app's icon for the board (see <a href="#phone">section 4</a>).</li>
+        <li>The app does not write notification content to logs.</li>
+        <li>You can turn forwarding off in the app, or remove notification access in Android settings, at any
+          time.</li>
+      </ul>
+      <h3>iPhone</h3>
+      <p>The iOS app never reads, receives or sends your notifications. When you allow it in the iPhone's
+        Bluetooth settings, iOS itself shares notifications with your board using Apple's Notification Center
+        Service. That sharing is between iOS and the board and is governed by Apple's settings.</p>
+
+      <h2 id="board">3. What the app sends to your board</h2>
+      <p>Besides notifications (Android only), the app sends the board what it needs to work. All of it goes
+        over the encrypted Bluetooth link to the board you paired, and nowhere else:</p>
+      <ul>
+        <li><strong>The current time and time zone</strong>, so the board's clock is right.</li>
+        <li><strong>Your phone's name</strong> (on Android, the device name in Settings), so the board can
+          show which phones are paired with it.</li>
+        <li><strong>Settings you change</strong>, such as quiet hours, filters, display, clock face and the city
+          for the weather.</li>
+        <li><strong>Wi-Fi network names and passwords you enter</strong>, so the board can get the weather and
+          check for updates. The app passes them to the board and does not keep them. The board never sends a
+          password back.</li>
+        <li><strong>Apps you allow or block</strong> on the board, and app icons for the apps the board has
+          seen.</li>
+        <li><strong>Firmware and other files</strong> you choose to install, including firmware the app
+          downloads for you.</li>
+      </ul>
+      <p>The app reads from the board its model, firmware version, settings, battery level, status and the list
+        of apps it has seen, to show them to you.</p>
+
+      <h2 id="phone">4. What stays on your phone</h2>
+      <p>The app stores a few things in its private storage on your phone. None of it is sent anywhere:</p>
+      <ul>
+        <li>The boards you have paired: Bluetooth address, name and model.</li>
+        <li>Your forwarding filters (Android): the package names of apps you blocked or chose to mask.</li>
+        <li>Small images of apps' notification icons, used to make board icons (Android).</li>
+        <li>App preferences, and firmware files while they are being installed.</li>
+      </ul>
+      <p>The app also reads your phone's battery level, only on the phone, so it does not start a firmware
+        update when the battery is low.</p>
+
+      <h2 id="internet">5. Internet use</h2>
+      <p>The app connects to the internet only when you check for or install a board firmware update. It then
+        reads the list of releases and downloads the firmware from GitHub (<code>github.com</code>,
+        <code>api.github.com</code> and GitHub's download servers). These requests contain no personal or
+        notification data. As with any web request, GitHub receives your IP address and standard technical
+        information such as the app's network library and version; GitHub's handling of that is described in
+        the <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub
+        Privacy Statement</a>.</p>
+      <p>If you tap a release-notes link, it opens in your browser.</p>
+      <p>The app contains no analytics, crash-reporting or advertising software.</p>
+
+      <h2 id="permissions">6. Permissions</h2>
+      <p>The app asks only for what it needs. Each permission and its purpose is listed on the
+        <a href="declarations.html#permissions">Data &amp; permissions</a> page. In short:</p>
+      <ul>
+        <li><strong>Bluetooth</strong>: find, pair with and talk to your board. On Android 12 and later the app
+          declares that it does not use Bluetooth scans to find your location.</li>
+        <li><strong>Location (Android 11 and earlier only)</strong>: older Android versions require it for any
+          Bluetooth scan. The app does not read your location.</li>
+        <li><strong>Notification access (Android)</strong>: forward notifications to your board, as described in
+          section 2.</li>
+        <li><strong>Notifications (Android)</strong>: show the ongoing notification while the app keeps the
+          board connected in the background.</li>
+        <li><strong>Companion device and background service (Android)</strong>: keep the connection to your board
+          when it comes into range, so notifications keep arriving with the app closed.</li>
+        <li><strong>Internet</strong>: firmware updates, as described in section 5.</li>
+      </ul>
+
+      <h2 id="board-data">7. Data kept on the board</h2>
+      <p>Your board holds the notifications it is showing in memory only: it never writes them to flash or to
+        its logs, and a restart clears them. It stores, on the board itself: the list of apps it has seen
+        and whether each is allowed, app icons, the names of paired phones, saved Wi-Fi networks and their
+        passwords, and its settings. It does not send them to us. You can remove them from the app (forget
+        apps, forget Wi-Fi networks, forget a paired phone) or on the board.</p>
+
+      <h2 id="board-online">8. The board's own internet use</h2>
+      <p>The board goes online only if you give it a Wi-Fi network. It then contacts these services directly,
+        not through the app and not through us:</p>
+      <ul>
+        <li><strong>Weather</strong>, if turned on: the board looks up the city you set with
+          <a href="https://open-meteo.com/">Open-Meteo</a> and fetches the forecast from it. If you leave the city
+          empty, it estimates its location from the network's public IP address using
+          <a href="https://ipinfo.io/">ipinfo.io</a>.</li>
+        <li><strong>Firmware update check</strong>, if turned on: about once a day the board reads the release
+          list from GitHub, sending its IP address and a user agent with its firmware version and board model. It
+          installs nothing unless you choose to.</li>
+      </ul>
+      <p>You can turn both off in the board's settings in the app, or forget the Wi-Fi network.</p>
+
+      <h2 id="sharing">9. Sharing, selling and tracking</h2>
+      <p>We do not sell, rent or share your data, because we do not receive it. The app does not use
+        advertising identifiers, does not track you across apps or websites, and contains no third-party SDKs
+        that collect data.</p>
+
+      <h2 id="security">10. Security</h2>
+      <p>The board pairs with your phone using a passkey shown on the board. After pairing, notifications,
+        settings and Wi-Fi details travel only over the encrypted, bonded Bluetooth link. Firmware is downloaded
+        over HTTPS, checked against the published size and checksum, and the board installs only images
+        signed by the developer.</p>
+
+      <h2 id="deletion">11. Retention and deletion</h2>
+      <p>We keep no data about you, so there is nothing for us to delete. To delete what is on your devices:</p>
+      <ul>
+        <li><strong>On the phone</strong>: remove a board in the app, clear the app's storage in your phone's
+          settings, or uninstall the app.</li>
+        <li><strong>On the board</strong>: forget apps, Wi-Fi networks or paired phones from the app, or on the
+          board itself.</li>
+      </ul>
+      <p>The app has no accounts, so there is no account to delete.</p>
+
+      <h2 id="children">12. Children</h2>
+      <p>The app is a general-audience utility and is not directed at children under 13. It collects no data
+        from anyone, including children.</p>
+
+      <h2 id="rights">13. Your rights</h2>
+      <p>Depending on where you live (for example under the GDPR in the EU and UK, or the CCPA in California),
+        you may have rights to access, correct or delete personal data and to object to its use. Because the app
+        sends us no personal data, we hold nothing to provide, correct or delete; your data stays on your phone
+        and board, where you control it as described above. You can still contact us with any question.</p>
+
+      <h2 id="website">14. This website</h2>
+      <p>This website is hosted on GitHub Pages. It sets no cookies and uses no analytics, scripts or web fonts
+        from other sites. GitHub may log visitors' IP addresses for security, as described in the
+        <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub
+        Privacy Statement</a>.</p>
+
+      <h2 id="changes">15. Changes and contact</h2>
+      <p>If the app's handling of data changes, we will update this page and its effective date before the
+        change reaches the app.</p>
+      <p>Questions about privacy: see <a href="support.html#contact">how to contact us</a>.</p>
+    </article>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2026 tdpi · ePager</span>
+      <span><a href="privacy.html">Privacy policy</a> · <a href="declarations.html">Data &amp; permissions</a> · <a href="support.html">Support</a></span>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ePager Data and Permissions</title>
+  <meta name="description" content="How the ePager app uses data and permissions, with its Google Play Data safety and App Store privacy declarations.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="./"><img src="favicon.svg" alt="" width="28" height="28">ePager</a>
+      <nav class="nav" aria-label="Site">
+        <a href="./">Home</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="declarations.html" aria-current="page">Data &amp; permissions</a>
+        <a href="support.html">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap page">
+    <article class="prose">
+      <p class="eyebrow">Declarations</p>
+      <h1>Data and permissions</h1>
+      <p class="lede">What the ePager app declares to Google Play and the App Store, and why it asks for each
+        permission. The <a href="privacy.html">privacy policy</a> has the full detail.</p>
+
+      <nav class="toc" aria-label="Contents">
+        <strong>Contents</strong>
+        <ol>
+          <li><a href="#summary">Summary</a></li>
+          <li><a href="#play">Google Play: Data safety</a></li>
+          <li><a href="#appstore">App Store: App Privacy</a></li>
+          <li><a href="#permissions">Android permissions</a></li>
+          <li><a href="#notification-access">Notification access</a></li>
+          <li><a href="#fgs">Background connection</a></li>
+          <li><a href="#ios">iOS permissions</a></li>
+          <li><a href="#other">Other declarations</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="summary">1. Summary</h2>
+      <div class="table-scroll">
+        <table>
+          <tbody>
+            <tr><th scope="row">Data collected by the developer</th><td>None</td></tr>
+            <tr><th scope="row">Data shared with third parties</th><td>None</td></tr>
+            <tr><th scope="row">Tracking</th><td>None; no advertising identifier is used</td></tr>
+            <tr><th scope="row">Ads</th><td>None</td></tr>
+            <tr><th scope="row">Account or sign-in</th><td>None, so no account deletion is needed</td></tr>
+            <tr><th scope="row">In-app purchases</th><td>None</td></tr>
+            <tr><th scope="row">Third-party SDKs that collect data</th><td>None (no analytics, crash reporting or ads)</td></tr>
+            <tr><th scope="row">Network use</th><td>Firmware update check and download from GitHub, only when you ask; no user data in the requests</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="play">2. Google Play: Data safety</h2>
+      <dl class="facts">
+        <dt>Collects user data</dt><dd>No</dd>
+        <dt>Shares user data</dt><dd>No</dd>
+        <dt>Privacy policy</dt><dd><a href="privacy.html">privacy.html</a> on this site</dd>
+      </dl>
+      <p>Why no data is collected:</p>
+      <ul>
+        <li><strong>Notification content (Android)</strong> is read on the phone and sent only to the user's own
+          paired ePager board, over a Bluetooth link encrypted between the phone and the board. Nobody else, the
+          developer included, can read it. It never reaches a server.</li>
+        <li><strong>The phone's name, settings and Wi-Fi details</strong> the user enters go the same way, to the
+          board only.</li>
+        <li><strong>Paired boards and forwarding filters</strong> are stored on the phone and processed only
+          there.</li>
+        <li><strong>Firmware requests to GitHub</strong> carry no user data. They are made only when the user
+          checks for or installs an update.</li>
+      </ul>
+
+      <h2 id="appstore">3. App Store: App Privacy</h2>
+      <dl class="facts">
+        <dt>Privacy label</dt><dd>Data Not Collected</dd>
+        <dt>Tracking</dt><dd>No; the app does not ask for tracking permission</dd>
+        <dt>Privacy policy</dt><dd><a href="privacy.html">privacy.html</a> on this site</dd>
+      </dl>
+      <p>The iOS app does not read, receive or send notifications. iOS shares notifications with the board
+        itself (Apple Notification Center Service) once the user allows it in the iPhone's Bluetooth settings.
+        Everything the app sends to the board goes over the encrypted Bluetooth link and is not available to the
+        developer. The iOS app is not released yet; this section describes how it will work.</p>
+
+      <h2 id="permissions">4. Android permissions</h2>
+      <div class="table-scroll">
+        <table class="perm">
+          <thead><tr><th scope="col">Permission</th><th scope="col">Why</th></tr></thead>
+          <tbody>
+            <tr><td><code>BLUETOOTH_SCAN</code> (Android 12+)</td><td>Find ePager boards nearby. Declared with
+              <code>neverForLocation</code>: scans are not used to find the user's location.</td></tr>
+            <tr><td><code>BLUETOOTH_CONNECT</code> (Android 12+)</td><td>Pair with and talk to the board.</td></tr>
+            <tr><td><code>BLUETOOTH</code>, <code>BLUETOOTH_ADMIN</code> (Android 11 and earlier)</td><td>The same,
+              on older Android versions.</td></tr>
+            <tr><td><code>ACCESS_FINE_LOCATION</code> (Android 11 and earlier only)</td><td>Older Android versions
+              require it for any Bluetooth scan. The app never reads the location, and never in the
+              background.</td></tr>
+            <tr><td>Notification access (<code>BIND_NOTIFICATION_LISTENER_SERVICE</code>)</td><td>Read
+              notifications to forward them to the user's board. Granted by the user in system settings; see
+              <a href="#notification-access">below</a>.</td></tr>
+            <tr><td><code>POST_NOTIFICATIONS</code></td><td>Show the ongoing notification required while the app
+              keeps the board connected in the background.</td></tr>
+            <tr><td><code>FOREGROUND_SERVICE</code>, <code>FOREGROUND_SERVICE_CONNECTED_DEVICE</code></td><td>Keep the
+              Bluetooth connection to the board while forwarding runs in the background; see
+              <a href="#fgs">below</a>.</td></tr>
+            <tr><td><code>REQUEST_OBSERVE_COMPANION_DEVICE_PRESENCE</code>, <code>REQUEST_COMPANION_RUN_IN_BACKGROUND</code>,
+              <code>REQUEST_COMPANION_START_FOREGROUND_SERVICES_FROM_BACKGROUND</code></td><td>The board is
+              associated as a companion device, so Android tells the app when the board comes into range and lets
+              it reconnect and resume forwarding without the app being open.</td></tr>
+            <tr><td><code>INTERNET</code></td><td>Check for and download board firmware from GitHub, when the user
+              asks.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small muted">The app does not request contacts, SMS, call log, camera, microphone, background
+        location, all-files access or the list of installed apps.</p>
+
+      <h2 id="notification-access">5. Notification access</h2>
+      <p>Forwarding is off until the user turns it on. Before the system's Notification access screen opens,
+        the app explains what it will do:</p>
+      <div class="note">
+        <p>“Allow ePager to read notifications so it can forward them.”</p>
+        <p>“Notification content stays on this phone and your board. ePager does not send it to a server or write
+          it to logs.”</p>
+      </div>
+      <p>The user can block apps (their notifications never leave the phone), hide numbers of four or more digits,
+        turn forwarding off, or remove access in Android settings at any time.</p>
+
+      <h2 id="fgs">6. Background connection (foreground service)</h2>
+      <p>Foreground service type <code>connectedDevice</code>. When the user turns on background forwarding, the
+        app keeps the Bluetooth connection to their paired board, so notifications reach the board while the app
+        is closed or the phone is locked. Android shows an ongoing notification while it runs. It stops when the
+        user turns background forwarding off.</p>
+
+      <h2 id="ios">7. iOS permissions</h2>
+      <div class="table-scroll">
+        <table class="perm">
+          <thead><tr><th scope="col">Permission</th><th scope="col">Why</th></tr></thead>
+          <tbody>
+            <tr><td>Bluetooth</td><td>Find, pair with and talk to ePager boards: settings, status, apps and
+              firmware updates.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small muted">The iOS app does not request notification, location, contacts, photos, camera or
+        tracking permission.</p>
+
+      <h2 id="other">8. Other declarations</h2>
+      <div class="table-scroll">
+        <table>
+          <tbody>
+            <tr><th scope="row">Target audience</th><td>General audience, 13 and over; not designed for children</td></tr>
+            <tr><th scope="row">Content</th><td>Utility app: no user-generated content, social features, web
+              browsing, gambling or mature content</td></tr>
+            <tr><th scope="row">Accounts</th><td>None; no login is needed, including for app review (a demo board is
+              built in)</td></tr>
+            <tr><th scope="row">Encryption</th><td>Only standard encryption provided by the operating system
+              (HTTPS, Bluetooth pairing) and checksum/signature checks of firmware; no proprietary
+              encryption</td></tr>
+            <tr><th scope="row">Health, financial, government, news</th><td>None of these</td></tr>
+            <tr><th scope="row">Hardware</th><td>Needs Bluetooth Low Energy and an ePager board for most
+              features</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2026 tdpi · ePager</span>
+      <span><a href="privacy.html">Privacy policy</a> · <a href="declarations.html">Data &amp; permissions</a> · <a href="support.html">Support</a></span>
+    </div>
+  </footer>
+</body>
+</html>

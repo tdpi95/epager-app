@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ePager</title>
+  <meta name="description" content="Your phone's notifications on a small desk display. Open-source firmware for e-paper and colour LCD boards, and the ePager companion app.">
+  <meta property="og:title" content="ePager">
+  <meta property="og:description" content="Your phone's notifications on a small desk display.">
+  <meta property="og:image" content="img/og.jpg">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="home">
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="./"><img src="favicon.svg" alt="" width="28" height="28">ePager</a>
+      <nav class="nav" aria-label="Site">
+        <a href="./" aria-current="page">Home</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="declarations.html">Data &amp; permissions</a>
+        <a href="support.html">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero-band">
+      <div class="wrap hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Open-source firmware + companion app</p>
+          <h1>Your phone's notifications, on a small desk display.</h1>
+          <p class="lede">ePager turns a little e-paper or colour LCD board into a calm second screen. Messages
+            arrive without you reaching for your phone, and between them it shows the time and the weather.</p>
+          <div class="cta">
+            <a class="btn primary" href="https://tdpi95.github.io/epager-firmware/">Install the firmware</a>
+            <a class="btn" href="#how">How it works</a>
+          </div>
+          <ul class="pills" aria-label="Highlights">
+            <li>No account</li><li>No ads</li><li>No tracking</li><li>Open source, MIT</li>
+          </ul>
+        </div>
+        <div class="collage">
+          <img class="shot shot-a" src="img/paper-2.webp" width="612" height="800"
+               alt="ePager Paper showing the Digital clock face with the weather and room climate">
+          <img class="shot shot-b" src="img/lcd-2.webp" width="800" height="731"
+               alt="ePager LCD showing the Big clock face in colour">
+        </div>
+      </div>
+    </section>
+
+    <!-- Notifications -->
+    <section class="section">
+      <div class="wrap split">
+        <div>
+          <p class="eyebrow">At a glance</p>
+          <h2>Look up, not down.</h2>
+          <p class="lead-sm">A new message shows up on the board with its app's icon, title and text, emoji
+            included. Glance, decide, carry on. Your phone can stay face down.</p>
+          <ul class="ticks">
+            <li>Choose which apps may reach the board, and block the rest.</li>
+            <li>Quiet hours keep the screen calm at night.</li>
+            <li>Long numbers, like one-time codes, can be hidden before they leave the phone.</li>
+            <li>Remove a notification on the phone and it leaves the board too.</li>
+          </ul>
+        </div>
+        <div class="pair">
+          <figure>
+            <img src="img/paper-3.webp" width="616" height="800" loading="lazy"
+                 alt="A notification card on the e-paper board, with app icon and emoji">
+            <figcaption>Paper: crisp e-ink, readable in daylight</figcaption>
+          </figure>
+          <figure>
+            <img src="img/lcd-3.webp" width="800" height="735" loading="lazy"
+                 alt="A notification card on the colour LCD board, with app icon and emoji">
+            <figcaption>LCD: full colour app icons</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="section band" id="how">
+      <div class="wrap">
+        <p class="eyebrow">How it works</p>
+        <h2>Three steps to a calmer desk.</h2>
+        <ol class="steps">
+          <li>
+            <span class="num">1</span>
+            <h3>Flash the board</h3>
+            <p>Plug a supported board into your computer and install ePager from the
+              <a href="https://tdpi95.github.io/epager-firmware/">flashing page</a> in Chrome or Edge. Nothing to
+              install.</p>
+          </li>
+          <li>
+            <span class="num">2</span>
+            <h3>Pair with the app</h3>
+            <p>Open the ePager app, pick your board and type the passkey it shows. From then on the link is
+              encrypted.</p>
+          </li>
+          <li>
+            <span class="num">3</span>
+            <h3>Choose what reaches it</h3>
+            <p>Pick the apps, set quiet hours, a clock face and Wi-Fi for the weather. Notifications start
+              arriving.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Clock faces -->
+    <section class="section">
+      <div class="wrap">
+        <p class="eyebrow">Between messages</p>
+        <h2>A clock worth looking at.</h2>
+        <p class="lead-sm prose">Pick a face in the app: Classic with the weather, Digital, or Big.
+          The screens below are rendered from the same code the boards run.</p>
+        <div class="faces">
+          <figure class="face sq"><img src="img/paper-clock.png" width="400" height="400" loading="lazy" alt="Paper, Classic face: time, date, weather and room climate"><figcaption>Paper · Classic</figcaption></figure>
+          <figure class="face sq"><img src="img/paper-face-digital.png" width="400" height="400" loading="lazy" alt="Paper, Digital face"><figcaption>Paper · Digital</figcaption></figure>
+          <figure class="face sq"><img src="img/paper-face-big.png" width="400" height="400" loading="lazy" alt="Paper, Big face"><figcaption>Paper · Big</figcaption></figure>
+          <figure class="face wide"><img src="img/lcd-clock.png" width="592" height="480" loading="lazy" alt="LCD, Classic face: time, date and weather"><figcaption>LCD · Classic</figcaption></figure>
+          <figure class="face wide"><img src="img/lcd-face-digital.png" width="592" height="480" loading="lazy" alt="LCD, Digital face with seven-segment digits"><figcaption>LCD · Digital</figcaption></figure>
+          <figure class="face wide"><img src="img/lcd-face-big.png" width="592" height="480" loading="lazy" alt="LCD, Big face"><figcaption>LCD · Big</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- App features -->
+    <section class="section band">
+      <div class="wrap">
+        <p class="eyebrow">The app</p>
+        <h2>Everything the board needs, in your pocket.</h2>
+        <div class="features">
+          <div class="feature">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10-5 5V2l5 5L7 17"/></svg>
+            <h3>Pair and connect</h3>
+            <p>Find boards nearby and pair with a passkey. Reconnects on its own when you come home.</p>
+          </div>
+          <div class="feature">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>
+            <h3>Settings that fit</h3>
+            <p>Filters, quiet hours, display, clock face and weather. Only what your board supports is shown.</p>
+          </div>
+          <div class="feature">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 17.5h7"/></svg>
+            <h3>Per-app control</h3>
+            <p>Allow or block each app the board has seen. Blocked apps never leave the phone.</p>
+          </div>
+          <div class="feature">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>
+            <h3>Firmware updates</h3>
+            <p>New board firmware installs over Bluetooth. The board accepts only signed images.</p>
+          </div>
+          <div class="feature">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="17" height="10" rx="2"/><path d="M22 11v2M6 10v4M10 10v4"/></svg>
+            <h3>Status at a glance</h3>
+            <p>Battery, storage, Wi-Fi and weather state of your board.</p>
+          </div>
+          <div class="feature">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l5 3.5-5 3.5z"/></svg>
+            <h3>Demo board</h3>
+            <p>A simulated board runs inside the app, so you can look around before yours arrives.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Boards -->
+    <section class="section">
+      <div class="wrap">
+        <p class="eyebrow">Hardware</p>
+        <h2>Runs on two boards you can buy.</h2>
+        <div class="boards">
+          <article class="board-card">
+            <img src="img/paper-2.webp" width="612" height="800" loading="lazy" alt="The Paper board">
+            <div>
+              <h3>Paper</h3>
+              <p class="muted small">Waveshare ESP32-S3-ePaper-1.54 V2</p>
+              <ul>
+                <li>200 × 200 black-and-white e-paper</li>
+                <li>Keeps its picture without power</li>
+                <li>Real-time clock, temperature and humidity sensor</li>
+              </ul>
+            </div>
+          </article>
+          <article class="board-card">
+            <img src="img/lcd-2.webp" width="800" height="731" loading="lazy" alt="The LCD board">
+            <div>
+              <h3>LCD</h3>
+              <p class="muted small">ostb-xiaozhi-3st</p>
+              <ul>
+                <li>296 × 240 colour LCD with touch</li>
+                <li>Colour app icons and animations</li>
+                <li>Three buttons on top</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+        <p class="small muted">Want ePager on another ESP32-S3 board? The
+          <a href="https://github.com/tdpi95/epager-firmware">firmware</a> is open source and documents how to add one.</p>
+      </div>
+    </section>
+
+    <!-- Android / iPhone -->
+    <section class="section band">
+      <div class="wrap">
+        <p class="eyebrow">Android and iPhone</p>
+        <h2>Works with your phone.</h2>
+        <p class="lead-sm prose">On Android the app forwards notifications. On iPhone, iOS shares them with the
+          board directly, so the app never sees them.</p>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th scope="col">Feature</th><th scope="col">Android</th><th scope="col">iPhone</th></tr></thead>
+            <tbody>
+              <tr><td>Pair, settings, apps, status, firmware updates</td><td>Yes</td><td>Yes</td></tr>
+              <tr><td>Notifications on the board</td><td>Forwarded by the app (needs notification access)</td><td>Shared by iOS directly (allow it in Bluetooth settings)</td></tr>
+              <tr><td>Hide long numbers before they leave the phone</td><td>Yes</td><td class="no">The board's own filter</td></tr>
+              <tr><td>App availability</td><td>Google Play, coming soon</td><td class="no">Later</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Privacy -->
+    <section class="section dark">
+      <div class="wrap">
+        <p class="eyebrow">Private by design</p>
+        <h2>Your messages go from your phone to your board. That's it.</h2>
+        <div class="privacy-grid">
+          <div><h3>No server</h3><p>There is no ePager cloud. Notifications travel over an encrypted Bluetooth
+            link and nowhere else.</p></div>
+          <div><h3>Nothing collected</h3><p>No sign-in, no analytics, no ads, no tracking. The developer
+            receives none of your data.</p></div>
+          <div><h3>Kept in memory</h3><p>The board holds notifications in memory only, never writes them to flash,
+            and keeps them out of its logs.</p></div>
+          <div><h3>Online only for updates</h3><p>The app goes online only when you check for firmware, and those
+            requests carry none of your data.</p></div>
+        </div>
+        <p><a href="privacy.html">Read the privacy policy</a> · <a href="declarations.html">Data and permissions</a></p>
+      </div>
+    </section>
+
+    <!-- Final call to action -->
+    <section class="section final">
+      <div class="wrap">
+        <h2>Ready when your board is.</h2>
+        <p class="lead-sm">Flash the firmware today. The Android app is coming to Google Play soon.</p>
+        <div class="cta center">
+          <a class="btn primary" href="https://tdpi95.github.io/epager-firmware/">Install the firmware</a>
+          <a class="btn" href="https://github.com/tdpi95/epager-firmware">Source on GitHub</a>
+        </div>
+        <div class="stores">
+          <span class="store" aria-disabled="true">Google Play · coming soon</span>
+          <span class="store" aria-disabled="true">App Store · later</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2026 tdpi · ePager</span>
+      <span><a href="privacy.html">Privacy policy</a> · <a href="declarations.html">Data &amp; permissions</a> · <a href="support.html">Support</a></span>
+    </div>
+  </footer>
+</body>
+</html>
