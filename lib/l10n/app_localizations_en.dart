@@ -13,6 +13,33 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appTitle => 'ePager';
 
   @override
+  String get appSettingsTitle => 'App settings';
+
+  @override
+  String get appSettingsLanguage => 'Language';
+
+  @override
+  String get appSettingsTheme => 'Theme';
+
+  @override
+  String get appSettingsSystem => 'Use phone settings';
+
+  @override
+  String get appSettingsLight => 'Light';
+
+  @override
+  String get appSettingsDark => 'Dark';
+
+  @override
+  String get appSettingsLoadFailed => 'Couldn’t load app settings.';
+
+  @override
+  String get appSettingsSaveFailed => 'Couldn’t save app settings. Try again.';
+
+  @override
+  String get appSettingsRetry => 'Retry';
+
+  @override
   String get devicesTitle => 'Boards';
 
   @override

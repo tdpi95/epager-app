@@ -72,8 +72,8 @@ Key points:
 | BLE | `universal_ble` (2.3.0, BSD-3-Clause, navideck.com) | Maintained (releases every few weeks), explicit pair/isPaired on Android and iOS, write without response, notifications, MTU request on Android |
 | State | `flutter_riverpod` 3 (dependency injection only; per-board state is a `ChangeNotifier`) | Easy overrides for fake links in tests |
 | Navigation | `Navigator` (M3: `go_router` not needed for three screens) | Fewer dependencies |
-| Storage | `shared_preferences` (known boards: address, name, variant) |  |
-| Localisation | `flutter_localizations` + gen-l10n (en, vi) |  |
+| Storage | `shared_preferences` (known boards and app language/theme preferences) |  |
+| Localisation | `flutter_localizations` + gen-l10n (en, vi) | App settings can override the phone language. |
 | Images | `image` | Pure Dart decode/resize/dither, testable on the VM |
 | Hashes | `crypto` (SHA-256); CRC-32 own (vector-tested, incremental) |  |
 | Permissions | Bluetooth: `UniversalBle.requestPermissions` (M3); `permission_handler` only if M5 needs it; Kotlin for notification access, CDM, battery optimisation |  |

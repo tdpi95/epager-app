@@ -99,6 +99,60 @@ abstract class AppLocalizations {
   /// **'ePager'**
   String get appTitle;
 
+  /// No description provided for @appSettingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'App settings'**
+  String get appSettingsTitle;
+
+  /// No description provided for @appSettingsLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get appSettingsLanguage;
+
+  /// No description provided for @appSettingsTheme.
+  ///
+  /// In en, this message translates to:
+  /// **'Theme'**
+  String get appSettingsTheme;
+
+  /// No description provided for @appSettingsSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'Use phone settings'**
+  String get appSettingsSystem;
+
+  /// No description provided for @appSettingsLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get appSettingsLight;
+
+  /// No description provided for @appSettingsDark.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get appSettingsDark;
+
+  /// No description provided for @appSettingsLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t load app settings.'**
+  String get appSettingsLoadFailed;
+
+  /// No description provided for @appSettingsSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t save app settings. Try again.'**
+  String get appSettingsSaveFailed;
+
+  /// No description provided for @appSettingsRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get appSettingsRetry;
+
   /// No description provided for @devicesTitle.
   ///
   /// In en, this message translates to:

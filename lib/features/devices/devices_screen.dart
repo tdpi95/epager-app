@@ -10,6 +10,7 @@ import '../../ble/tcp_link.dart';
 import '../../l10n/app_localizations.dart';
 import '../../ui/labels.dart';
 import '../../ui/widgets.dart';
+import '../app_settings/app_settings_screen.dart';
 import '../demo/demo_views.dart';
 import '../forwarding/forwarding_screen.dart';
 import '../forwarding/notification_forwarder.dart';
@@ -255,6 +256,15 @@ class _DevicesScreenState extends ConsumerState<DevicesScreen> {
       appBar: AppBar(
         title: Text(l.devicesTitle, style: theme.textTheme.headlineSmall),
         toolbarHeight: 72,
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.settings_outlined),
+            tooltip: l.appSettingsTitle,
+            onPressed: () =>
+                Navigator.of(context)
+                    .push(MaterialPageRoute<void>(builder: (_) => const AppSettingsScreen())),
+          ),
+        ],
       ),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: scanning ? _stopScan : _startScan,

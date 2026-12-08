@@ -110,6 +110,7 @@ Scope cut on 2026-11-30 (user decision): image upload moved to M9; app icons acc
 - **Depends on:** M3 and M10, and firmware contract 0.19.0 merged to firmware main.
 - **Deliverables:** verified pin and regenerated tables, typed Config requests, capability-gated screens accessible from Status, Android device name registration, reconnect suppression after self-forget, simulated board support and English and Vietnamese strings.
 - **Acceptance:** the saved network list follows board order, reports the join state and supports adding and forgetting profiles. Bond management marks this phone, confirms removal, and gives Android Bluetooth instructions after self-forget. Older firmware keeps its existing settings and hides unavailable screens. Contract vectors, demo, widget and TCP fake-board checks pass. Real BLE checks are recorded in PLAN §9.
+- [App settings follow-up](milestone-notes/M11.md#app-settings-follow-up-2026-12-08) adds local language and theme controls to the Boards screen.
 
 
 ## Future work (not scheduled)

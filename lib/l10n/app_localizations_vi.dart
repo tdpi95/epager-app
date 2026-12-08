@@ -13,6 +13,33 @@ class AppLocalizationsVi extends AppLocalizations {
   String get appTitle => 'ePager';
 
   @override
+  String get appSettingsTitle => 'Cài đặt ứng dụng';
+
+  @override
+  String get appSettingsLanguage => 'Ngôn ngữ';
+
+  @override
+  String get appSettingsTheme => 'Giao diện';
+
+  @override
+  String get appSettingsSystem => 'Theo cài đặt điện thoại';
+
+  @override
+  String get appSettingsLight => 'Sáng';
+
+  @override
+  String get appSettingsDark => 'Tối';
+
+  @override
+  String get appSettingsLoadFailed => 'Không thể tải cài đặt ứng dụng.';
+
+  @override
+  String get appSettingsSaveFailed => 'Không thể lưu cài đặt ứng dụng. Hãy thử lại.';
+
+  @override
+  String get appSettingsRetry => 'Thử lại';
+
+  @override
   String get devicesTitle => 'Thiết bị';
 
   @override

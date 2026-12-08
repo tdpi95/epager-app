@@ -4,6 +4,7 @@ import 'package:epager_app/app.dart';
 import 'package:epager_app/app_providers.dart';
 import 'package:epager_app/ble/ble_link.dart';
 import 'package:epager_app/ble/board_link.dart';
+import 'package:epager_app/features/app_settings/app_settings.dart';
 import 'package:epager_app/features/demo/demo_board.dart';
 import 'package:epager_app/features/devices/known_boards.dart';
 import 'package:epager_app/features/forwarding/notification_forwarder.dart';
@@ -12,6 +13,7 @@ import 'package:epager_app/protocol/protocol.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../support/fake_notification_platform.dart';
 import '../support/memory_board.dart';
@@ -37,6 +39,22 @@ class FakeScanner implements BoardScanner {
   Future<void> unpair(BoardEndpoint endpoint) async => unpaired.add(endpoint);
 }
 
+class FakeAppSettingsPreferences extends Fake implements SharedPreferencesAsync {
+  FakeAppSettingsPreferences({this.shouldFailWrites});
+
+  final Map<String, List<String>> _values = {};
+  final bool Function()? shouldFailWrites;
+
+  @override
+  Future<List<String>?> getStringList(String key) async => _values[key];
+
+  @override
+  Future<void> setStringList(String key, List<String> value) async {
+    if (shouldFailWrites?.call() ?? false) throw StateError('App settings write failed');
+    _values[key] = List.of(value);
+  }
+}
+
 Future<(FakeScanner, MemoryKnownBoardStore)> pumpApp(
   WidgetTester tester, {
   List<KnownBoard> known = const [],
@@ -44,6 +62,7 @@ Future<(FakeScanner, MemoryKnownBoardStore)> pumpApp(
   LinkConnector? connector,
   NotificationForwarder? forwarder,
   DemoBoards? demo,
+  FakeAppSettingsPreferences? appSettings,
 }) async {
   final scanner = FakeScanner();
   final store = MemoryKnownBoardStore(known);
@@ -51,6 +70,9 @@ Future<(FakeScanner, MemoryKnownBoardStore)> pumpApp(
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
+        appSettingsPreferencesProvider.overrideWithValue(
+          appSettings ?? FakeAppSettingsPreferences(),
+        ),
         boardScannerProvider.overrideWithValue(scanner),
         knownBoardsProvider.overrideWithValue(KnownBoards(store)),
         developerFeaturesProvider.overrideWithValue(developer),
@@ -68,6 +90,66 @@ Future<(FakeScanner, MemoryKnownBoardStore)> pumpApp(
 }
 
 void main() {
+  testWidgets('app language and theme change immediately and survive a restart', (tester) async {
+    final vi = lookupAppLocalizations(const Locale('vi'));
+    final preferences = FakeAppSettingsPreferences();
+    final platform = tester.binding.platformDispatcher;
+    platform.localesTestValue = const [Locale('en')];
+    platform.platformBrightnessTestValue = Brightness.light;
+    addTearDown(platform.clearLocalesTestValue);
+    addTearDown(platform.clearPlatformBrightnessTestValue);
+
+    Brightness brightness() => Theme.of(tester.element(find.byType(AppBar))).brightness;
+    Future<void> tap(Finder finder) async {
+      await tester.tap(finder);
+      await tester.pumpAndSettle();
+    }
+
+    await pumpApp(tester, appSettings: preferences);
+    expect(find.text(l.devicesTitle), findsOneWidget);
+    expect(brightness(), Brightness.light);
+    await tap(find.byTooltip(l.appSettingsTitle));
+    await tap(find.text('Tiếng Việt'));
+    expect(find.text(vi.appSettingsTitle), findsOneWidget);
+    await tap(find.text(vi.appSettingsDark));
+    expect(brightness(), Brightness.dark);
+    tester.state<NavigatorState>(find.byType(Navigator)).pop();
+    await tester.pumpAndSettle();
+    expect(find.text(vi.devicesTitle), findsOneWidget);
+
+    await tester.pumpWidget(const SizedBox());
+    await pumpApp(tester, appSettings: preferences);
+    expect(find.text(vi.devicesTitle), findsOneWidget);
+    expect(brightness(), Brightness.dark);
+
+    await tap(find.byTooltip(vi.appSettingsTitle));
+    await tap(find.widgetWithText(RadioListTile<AppLanguage>, vi.appSettingsSystem));
+    expect(find.text(l.appSettingsTitle), findsOneWidget);
+    platform.platformBrightnessTestValue = Brightness.dark;
+    await tap(find.text(l.appSettingsLight));
+    expect(brightness(), Brightness.light);
+    await tap(find.widgetWithText(RadioListTile<ThemeMode>, l.appSettingsSystem));
+    expect(brightness(), Brightness.dark);
+  });
+
+  testWidgets('a failed save keeps the previous app settings and allows retrying', (tester) async {
+    var failWrites = true;
+    final preferences = FakeAppSettingsPreferences(shouldFailWrites: () => failWrites);
+    await pumpApp(tester, appSettings: preferences);
+    await tester.tap(find.byTooltip(l.appSettingsTitle));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Tiếng Việt'));
+    await tester.pumpAndSettle();
+    expect(find.text(l.appSettingsSaveFailed), findsOneWidget);
+    expect(find.text(l.appSettingsTitle), findsOneWidget);
+
+    failWrites = false;
+    await tester.tap(find.text('Tiếng Việt'));
+    await tester.pumpAndSettle();
+    final vi = lookupAppLocalizations(const Locale('vi'));
+    expect(find.text(vi.appSettingsTitle), findsOneWidget);
+  });
+
   testWidgets('first start: no boards, no fake board in release builds', (tester) async {
     await pumpApp(tester);
     expect(find.text(l.devicesTitle), findsOneWidget);
