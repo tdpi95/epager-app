@@ -110,3 +110,16 @@ Scope cut on 2026-11-30 (user decision): image upload moved to M9; app icons acc
 - **Depends on:** M3 and M10, and firmware contract 0.19.0 merged to firmware main.
 - **Deliverables:** verified pin and regenerated tables, typed Config requests, capability-gated screens accessible from Status, Android device name registration, reconnect suppression after self-forget, simulated board support and English and Vietnamese strings.
 - **Acceptance:** the saved network list follows board order, reports the join state and supports adding and forgetting profiles. Bond management marks this phone, confirms removal, and gives Android Bluetooth instructions after self-forget. Older firmware keeps its existing settings and hides unavailable screens. Contract vectors, demo, widget and TCP fake-board checks pass. Real BLE checks are recorded in PLAN §9.
+
+
+## Future work (not scheduled)
+
+Ideas that are not milestones yet. Each needs a plan and the user's approval before it becomes one.
+
+### Boards running forked firmware (noted 2026-12-08)
+
+Today a fork works if it keeps the ePager service UUID or the `ePager-` name prefix and the same contract major: the UI is driven by Capabilities and the config keys the board returns, and unknown messages, tags, keys and enum values are skipped. Gaps:
+
+- **Firmware updates:** `GithubFirmwareSource` only reads `tdpi95/epager-firmware` (`lib/features/ota/firmware_source.dart`) and matches by `board_id`, so a fork's board gets "no image for this board". Only a local file works, and only in developer mode. Option: a configurable firmware source (per board, or announced by the board), with the trust model written down (the board checks the signature key; the app only checks that a signature block is there).
+- **Unknown board types:** a `variant` not in the registry shows as `unknown`, with the default icon and labels.
+- **Clock faces:** built-in face names, options and previews are generated from the pinned firmware for `paper` and `lcd` only. A new board type gets no previews, and faces a fork adds are not listed. Option: the board reports its faces (and maybe small previews) itself. That is a contract change: write it in `docs/contract-requests.md` first.
