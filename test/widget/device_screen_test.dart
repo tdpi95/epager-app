@@ -8,6 +8,7 @@ import 'package:epager_app/l10n/app_localizations.dart';
 import 'package:epager_app/platform_features.dart';
 import 'package:epager_app/protocol/protocol.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -106,6 +107,74 @@ MemoryBoard lcd() => MemoryBoard(
 );
 
 void main() {
+  Future<void> openWifiDialog(WidgetTester tester, {bool iOS = false}) async {
+    await pumpDevice(
+      tester,
+      board: paper(features: Features.wifi),
+      iOS: iOS,
+    );
+    final tile = find.widgetWithText(Card, l.wifiNetworks);
+    await tester.scrollUntilVisible(tile, 100);
+    await tester.tap(tile);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(l.wifiAdd));
+    await tester.pumpAndSettle();
+  }
+
+  testWidgets('Wi-Fi scan is opt-in, handles errors and fills only the selected name', (
+    tester,
+  ) async {
+    const channel = MethodChannel('one.tdpi.epager/notifications');
+    var scans = 0;
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(channel, (call) async {
+      if (call.method != 'scanWifi') return null;
+      return switch (++scans) {
+        1 => throw PlatformException(code: 'permission'),
+        2 => throw PlatformException(code: 'location_off'),
+        3 => throw PlatformException(code: 'wifi_off'),
+        4 => throw PlatformException(code: 'unavailable'),
+        5 => <String>[],
+        6 => throw MissingPluginException(),
+        _ => ['Cafe', 'Home'],
+      };
+    });
+    await openWifiDialog(tester);
+    final fields = find.byType(TextFormField);
+    await tester.enterText(fields.first, 'Manual');
+    expect(scans, 0);
+    for (final message in [
+      l.wifiScanPermission,
+      l.wifiScanLocationOff,
+      l.wifiScanWifiOff,
+      l.wifiScanFailed,
+      l.wifiScanEmpty,
+      l.wifiScanMissing,
+    ]) {
+      await tester.tap(find.text(l.wifiScan));
+      await tester.pumpAndSettle();
+      expect(find.text(message), findsOneWidget);
+      expect(find.text('Manual'), findsOneWidget);
+    }
+    await tester.tap(find.text(l.wifiScan));
+    await tester.pumpAndSettle();
+    expect(find.text('Cafe'), findsOneWidget);
+    await tester.tap(find.text('Home'));
+    await tester.pumpAndSettle();
+    expect(find.text('Home'), findsOneWidget);
+    expect(tester.widget<EditableText>(find.byType(EditableText).last).controller.text, isEmpty);
+    await tester.enterText(fields.last, 'password');
+    await tester.tap(find.text(l.save));
+    await tester.pumpAndSettle();
+    expect(find.text('Home'), findsOneWidget);
+    expect(find.byType(AlertDialog), findsNothing);
+  });
+
+  testWidgets('iOS keeps manual Wi-Fi entry without scan', (tester) async {
+    await openWifiDialog(tester, iOS: true);
+    expect(find.text(l.wifiScan), findsNothing);
+    expect(find.byType(TextFormField), findsNWidgets(2));
+  });
+
   testWidgets('a long Wi-Fi name does not stretch the Status tile row', (tester) async {
     await tester.binding.setSurfaceSize(const Size(360, 760));
     addTearDown(() => tester.binding.setSurfaceSize(null));
@@ -168,7 +237,22 @@ void main() {
       await tester.pumpAndSettle();
       await tester.enterText(find.byType(TextFormField).first, name);
       if (name == 'Office') {
+        final fields = find.byType(TextFormField);
+        expect(
+          tester.getTopLeft(fields.last).dy,
+          greaterThan(tester.getBottomLeft(fields.first).dy),
+        );
+        EditableText password() => tester.widget<EditableText>(find.byType(EditableText).last);
+        expect(password().obscureText, isTrue);
         await tester.enterText(find.byType(TextFormField).last, 'ééé');
+        await tester.tap(find.byTooltip(l.showPassword));
+        await tester.pumpAndSettle();
+        expect(password().obscureText, isFalse);
+        expect(password().controller.text, 'ééé');
+        await tester.tap(find.byTooltip(l.hidePassword));
+        await tester.pumpAndSettle();
+        expect(password().obscureText, isTrue);
+        expect(password().controller.text, 'ééé');
         await tester.tap(find.text(l.save));
         await tester.pumpAndSettle();
         expect(find.text(l.wifiInvalidPassword(63)), findsOneWidget);

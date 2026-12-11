@@ -100,9 +100,13 @@
             <tr><td><code>BLUETOOTH_CONNECT</code> (Android 12+)</td><td>Pair with and talk to the board.</td></tr>
             <tr><td><code>BLUETOOTH</code>, <code>BLUETOOTH_ADMIN</code> (Android 11 and earlier)</td><td>The same,
               on older Android versions.</td></tr>
-            <tr><td><code>ACCESS_FINE_LOCATION</code> (Android 11 and earlier only)</td><td>Older Android versions
-              require it for any Bluetooth scan. The app never reads the location, and never in the
-              background.</td></tr>
+            <tr><td><code>ACCESS_COARSE_LOCATION</code>, <code>ACCESS_FINE_LOCATION</code></td><td>
+              Android requires precise location access to list nearby Wi-Fi names when the user taps
+              Scan nearby networks. Manual entry works without a scan. Android 11 and earlier also
+              require location access for Bluetooth scans.</td></tr>
+            <tr><td><code>ACCESS_WIFI_STATE</code>, <code>CHANGE_WIFI_STATE</code></td><td>
+              Check Wi-Fi availability, request a scan and read its results. The scan list stays on
+              the phone and is discarded after selection or dismissal.</td></tr>
             <tr><td>Notification access (<code>BIND_NOTIFICATION_LISTENER_SERVICE</code>)</td><td>Read
               notifications to forward them to the user's board. Granted by the user in system settings; see
               <a href="#notification-access">below</a>.</td></tr>

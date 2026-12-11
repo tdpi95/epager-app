@@ -140,8 +140,11 @@
       <ul>
         <li><strong>Bluetooth</strong>: find, pair with and talk to your board. On Android 12 and later the app
           declares that it does not use Bluetooth scans to find your location.</li>
-        <li><strong>Location (Android 11 and earlier only)</strong>: older Android versions require it for any
-          Bluetooth scan. The app does not read your location.</li>
+        <li><strong>Location</strong> is required by Android when you tap Scan nearby networks.
+          ePager uses precise location permission to list nearby Wi-Fi names. It does not read GPS
+          coordinates or store the scan list. Only the network you save goes to your board.
+          You can also type the name manually. Android 11 and earlier also require location
+          permission for Bluetooth scanning.</li>
         <li><strong>Notification access (Android)</strong>: forward notifications to your board, as described in
           section 2.</li>
         <li><strong>Notifications (Android)</strong>: show the ongoing notification while the app keeps the

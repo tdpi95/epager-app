@@ -94,7 +94,8 @@ Key points:
 
 ## 4. Android details
 
-- Permissions: `BLUETOOTH_SCAN` (neverForLocation), `BLUETOOTH_CONNECT` (API 31+); legacy `BLUETOOTH`/`BLUETOOTH_ADMIN`/`ACCESS_FINE_LOCATION` with `maxSdkVersion 30`; `POST_NOTIFICATIONS` (33+, for the FGS notification); `FOREGROUND_SERVICE` + `FOREGROUND_SERVICE_CONNECTED_DEVICE` (34+); notification access via the system settings screen; `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS` only as guidance (open the settings page, Play policy).
+- Optional Wi-Fi scanning uses `ACCESS_WIFI_STATE` and `CHANGE_WIFI_STATE`. Only tapping Scan nearby networks requests coarse and fine location for Wi-Fi. Precise access is required to scan. Manual entry remains available.
+- Permissions: `BLUETOOTH_SCAN` (neverForLocation), `BLUETOOTH_CONNECT` (API 31+); legacy `BLUETOOTH`/`BLUETOOTH_ADMIN` with `maxSdkVersion 30` (BLE scanning also needs location through API 30); `POST_NOTIFICATIONS` (33+, for the FGS notification); `FOREGROUND_SERVICE` + `FOREGROUND_SERVICE_CONNECTED_DEVICE` (34+); notification access via the system settings screen; `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS` only as guidance (open the settings page, Play policy).
 - CDM: `associate()` with a `BluetoothLeDeviceFilter` on the ePager service UUID (fallback name prefix `ePager-`, case-insensitive); `startObservingDevicePresence` (API 31+) to restart the service when the board comes in range. `TODO(verify)`: exact FGS-from-background exemptions per API level, and CDM behaviour on API 33/34/35/36.
 - minSdk **26** (user decision); target/compile SDK = what Flutter 3.47.7's template sets (check in M1).
 - Forwarding rules: **every app is forwarded by default** (user decision); the user turns apps off in the phone-side filter. Independent of the app choice, these are skipped by default (configurable): our own notifications, ongoing/foreground-service ones (music, navigation), group summaries (their children are sent instead); `onNotificationRemoved` → `NOTIF_REMOVE`; listener reconnect → `NOTIF_CLEAR` then re-post active notifications. Category mapping Android → registry `category` and importance → `priority` documented in code with a table test.
@@ -188,7 +189,9 @@ Answered 2026-11-30 (M10, demo board; the user chose the plan's defaults):
 - H5 Android small-icon rendering on the real 24x24 panel (firmware hw-checklist item 6). Also on the LCD: the launcher icon as 32x32 `rgb565a8` (adaptive icons come with the system mask; check that they look right with alpha kept) and the Paper's small icons from apps whose small icon is not a proper alpha silhouette (they come out as a black square).
 - H6 OTA end to end over BLE with a signed release image. **Verified 2026-12-06 on LCD** (Android, debug build): download of a GitHub release on the phone (through GitHub's real redirect), transfer over BLE, reboot, reconnect of the bonded phone, and the app reporting the board updated. `TODO(hw-verify)` still open: the same on Paper, transfer time against H1, the rollback path (a build that fails its self-check), `LOW_BATTERY` at start and finish on battery, resume after walking out of range mid-transfer, a link dropped right at `XFER_FINISH` (the app sends it again when the board comes back unchanged), and the release build's network access (INTERNET permission).
 - H7 Scan filter on the service UUID in the scan response (firmware D7) on Android and iOS.
-- H8 `TODO(hw-verify)` Android with 0.19.0 Paper and LCD (firmware hw-checklist item 90): check
+- H8 `TODO(hw-verify)` On Android, check Wi-Fi scan permission timing on 11 and 12+, approximate
+  and denied access, disabled Location and Wi-Fi, repeated scans and selection on a real phone.
+  Android with 0.19.0 Paper and LCD (firmware hw-checklist item 90): check
   the device name from Android Settings and the board's Paired phones page, remove a second phone,
   and verify that self-forget delivers its acknowledgement before the BLE disconnect. Confirm that
   the app stays disconnected across a relaunch and that re-pairing works after forgetting the board

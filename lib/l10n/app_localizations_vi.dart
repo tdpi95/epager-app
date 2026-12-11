@@ -767,7 +767,39 @@ class AppLocalizationsVi extends AppLocalizations {
   String get wifiNetworkName => 'Tên mạng (SSID)';
 
   @override
+  String get wifiScan => 'Quét Wi-Fi xung quanh';
+
+  @override
+  String get wifiScanMissing =>
+      'Hãy cập nhật ứng dụng Android để quét Wi-Fi hoặc tự nhập tên mạng.';
+
+  @override
+  String get wifiScanTitle => 'Mạng Wi-Fi xung quanh';
+
+  @override
+  String get wifiScanPermission =>
+      'Để quét, hãy cho phép truy cập vị trí chính xác trong cài đặt ứng dụng hoặc tự nhập tên mạng.';
+
+  @override
+  String get wifiScanLocationOff => 'Bật dịch vụ vị trí để quét mạng.';
+
+  @override
+  String get wifiScanWifiOff => 'Bật Wi-Fi để quét mạng.';
+
+  @override
+  String get wifiScanEmpty => 'Không tìm thấy mạng. Hãy thử lại hoặc tự nhập tên mạng.';
+
+  @override
+  String get wifiScanFailed => 'Không thể quét. Hãy thử lại sau hoặc tự nhập tên mạng.';
+
+  @override
   String get wifiPassword => 'Mật khẩu';
+
+  @override
+  String get showPassword => 'Hiện mật khẩu';
+
+  @override
+  String get hidePassword => 'Ẩn mật khẩu';
 
   @override
   String get wifiPasswordHint => 'Để trống nếu mạng không có mật khẩu';

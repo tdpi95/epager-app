@@ -23,6 +23,7 @@ import io.flutter.plugin.common.MethodChannel
 import java.util.UUID
 
 class MainActivity : FlutterActivity() {
+    val wifiScanner = WifiScanner(this)
     private var permissionResult: MethodChannel.Result? = null
     private var associationResult: MethodChannel.Result? = null
 
@@ -37,6 +38,7 @@ class MainActivity : FlutterActivity() {
     }
 
     override fun onStop() {
+        wifiScanner.cancel()
         AndroidNotificationBridge.attachActivity(null)
         super.onStop()
     }
@@ -64,6 +66,7 @@ class MainActivity : FlutterActivity() {
         grantResults: IntArray,
     ) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        if (requestCode == WifiScanner.REQUEST) wifiScanner.onPermissionResult()
         if (requestCode == POST_NOTIFICATIONS_REQUEST) {
             permissionResult?.success(grantResults.firstOrNull() == PackageManager.PERMISSION_GRANTED)
             permissionResult = null

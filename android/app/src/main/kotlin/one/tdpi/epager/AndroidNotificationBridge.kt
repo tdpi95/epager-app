@@ -90,6 +90,7 @@ object AndroidNotificationBridge : MethodChannel.MethodCallHandler, EventChannel
                 result.success(null)
             }
             "onboardingState" -> result.success(onboardingState())
+            "scanWifi" -> requireActivity(result) { it.wifiScanner.scan(result) }
             "phoneDeviceName" -> result.success(phoneDeviceName())
             "openNotificationAccess" -> {
                 appContext.startActivity(

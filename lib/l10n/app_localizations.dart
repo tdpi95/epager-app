@@ -1467,11 +1467,71 @@ abstract class AppLocalizations {
   /// **'Network name (SSID)'**
   String get wifiNetworkName;
 
+  /// No description provided for @wifiScan.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan nearby networks'**
+  String get wifiScan;
+
+  /// No description provided for @wifiScanMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Update the Android app to scan for Wi-Fi, or enter the name manually.'**
+  String get wifiScanMissing;
+
+  /// No description provided for @wifiScanTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nearby Wi-Fi networks'**
+  String get wifiScanTitle;
+
+  /// No description provided for @wifiScanPermission.
+  ///
+  /// In en, this message translates to:
+  /// **'To scan, allow precise location in app settings or enter the network name manually.'**
+  String get wifiScanPermission;
+
+  /// No description provided for @wifiScanLocationOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on Location to scan for networks.'**
+  String get wifiScanLocationOff;
+
+  /// No description provided for @wifiScanWifiOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on Wi-Fi to scan for networks.'**
+  String get wifiScanWifiOff;
+
+  /// No description provided for @wifiScanEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No networks found. Try again or enter the name manually.'**
+  String get wifiScanEmpty;
+
+  /// No description provided for @wifiScanFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t scan. Try again later or enter the name manually.'**
+  String get wifiScanFailed;
+
   /// No description provided for @wifiPassword.
   ///
   /// In en, this message translates to:
   /// **'Password'**
   String get wifiPassword;
+
+  /// No description provided for @showPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Show password'**
+  String get showPassword;
+
+  /// No description provided for @hidePassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide password'**
+  String get hidePassword;
 
   /// No description provided for @wifiPasswordHint.
   ///

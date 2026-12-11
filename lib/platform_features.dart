@@ -21,6 +21,15 @@ class PlatformFeatures {
   /// The board gets notifications from the OS directly (ANCS), without this app.
   bool get osSharesNotifications => isIOS;
 
+  bool get canScanWifi => !isIOS && !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
+
+  Future<List<String>> scanWifi() async {
+    if (!canScanWifi) return const [];
+    return await const MethodChannel('one.tdpi.epager/notifications')
+            .invokeListMethod<String>('scanWifi') ??
+        const [];
+  }
+
   Future<String?> phoneDeviceName() async {
     if (isIOS) return null; // M8 will supply the iOS device name.
     return const MethodChannel('one.tdpi.epager/notifications')

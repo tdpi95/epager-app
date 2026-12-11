@@ -1,7 +1,10 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../app_providers.dart';
 import '../../ble/board_link.dart';
 import '../../l10n/app_localizations.dart';
 import '../../protocol/protocol.dart';
@@ -92,21 +95,88 @@ class _WifiStatus extends StatelessWidget {
   }
 }
 
-class _WifiNetworkDialog extends StatefulWidget {
+class _WifiNetworkDialog extends ConsumerStatefulWidget {
   const _WifiNetworkDialog();
 
   @override
-  State<_WifiNetworkDialog> createState() => _WifiNetworkDialogState();
+  ConsumerState<_WifiNetworkDialog> createState() => _WifiNetworkDialogState();
 }
 
-class _WifiNetworkDialogState extends State<_WifiNetworkDialog> {
+class _WifiNetworkDialogState extends ConsumerState<_WifiNetworkDialog> {
   final _form = GlobalKey<FormState>();
-  String _ssid = '';
+  final _ssid = TextEditingController();
+  final _passwordFocus = FocusNode();
+  bool _scanning = false;
+  String? _scanError;
   String _password = '';
+  bool _showPassword = false;
+
+  @override
+  void dispose() {
+    _ssid.dispose();
+    _passwordFocus.dispose();
+    super.dispose();
+  }
+
+  Future<void> _scan() async {
+    FocusScope.of(context).unfocus();
+    setState(() {
+      _scanning = true;
+      _scanError = null;
+    });
+    final List<String> names;
+    try {
+      names = await ref.read(platformFeaturesProvider).scanWifi();
+    } on MissingPluginException {
+      _scanError = 'missing_scanner';
+      return;
+    } on PlatformException catch (error) {
+      _scanError = error.code;
+      return;
+    } finally {
+      if (mounted) setState(() => _scanning = false);
+    }
+    if (!mounted || ModalRoute.of(context)?.isCurrent != true) return;
+    if (names.isEmpty) {
+      setState(() => _scanError = 'empty');
+      return;
+    }
+    final name = await showDialog<String>(
+      context: context,
+      builder: (context) {
+        final l = AppLocalizations.of(context);
+        return SimpleDialog(
+          title: Text(l.wifiScanTitle),
+          children: [
+            for (final name in names)
+              ListTile(
+                leading: const Icon(Icons.wifi),
+                title: Text(name),
+                onTap: () => Navigator.pop(context, name),
+              ),
+            SimpleDialogOption(onPressed: () => Navigator.pop(context), child: Text(l.cancel)),
+          ],
+        );
+      },
+    );
+    if (!mounted || name == null) return;
+    _ssid.text = name;
+    _passwordFocus.requestFocus();
+  }
 
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
+    final canScan = ref.watch(platformFeaturesProvider).canScanWifi;
+    final scanMessage = switch (_scanError) {
+      null => null,
+      'empty' => l.wifiScanEmpty,
+      'missing_scanner' => l.wifiScanMissing,
+      'permission' => l.wifiScanPermission,
+      'wifi_off' => l.wifiScanWifiOff,
+      'location_off' => l.wifiScanLocationOff,
+      _ => l.wifiScanFailed,
+    };
     final spec = messageSpecs[MsgType.wifiSet]!;
     final ssidLimit = spec.fieldByName('ssid')!.maxLen!;
     final passwordLimit = spec.fieldByName('password')!.maxLen!;
@@ -118,23 +188,44 @@ class _WifiNetworkDialogState extends State<_WifiNetworkDialog> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
+            if (canScan) ...[
+              TextButton.icon(
+                onPressed: _scanning ? null : _scan,
+                icon: _scanning
+                    ? const SizedBox.square(
+                        dimension: 18,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      )
+                    : const Icon(Icons.wifi_find),
+                label: Text(l.wifiScan),
+              ),
+              if (scanMessage != null) Semantics(liveRegion: true, child: Text(scanMessage)),
+              const SizedBox(height: 12),
+            ],
             TextFormField(
-              autofocus: true,
+              controller: _ssid,
+              autofocus: !canScan,
               autocorrect: false,
               decoration: InputDecoration(labelText: l.wifiNetworkName),
-              onChanged: (value) => _ssid = value,
               validator: (value) {
                 final length = utf8.encode(value ?? '').length;
                 return length == 0 || length > ssidLimit ? l.wifiInvalidSsid(ssidLimit) : null;
               },
             ),
+            const SizedBox(height: 16),
             TextFormField(
-              obscureText: true,
+              focusNode: _passwordFocus,
+              obscureText: !_showPassword,
               autocorrect: false,
               enableSuggestions: false,
               decoration: InputDecoration(
                 labelText: l.wifiPassword,
                 helperText: l.wifiPasswordHint,
+                suffixIcon: IconButton(
+                  tooltip: _showPassword ? l.hidePassword : l.showPassword,
+                  icon: Icon(_showPassword ? Icons.visibility_off : Icons.visibility),
+                  onPressed: () => setState(() => _showPassword = !_showPassword),
+                ),
               ),
               onChanged: (value) => _password = value,
               validator: (value) {
@@ -151,7 +242,7 @@ class _WifiNetworkDialogState extends State<_WifiNetworkDialog> {
         TextButton(onPressed: () => Navigator.pop(context), child: Text(l.cancel)),
         FilledButton(
           onPressed: () {
-            if (_form.currentState!.validate()) Navigator.pop(context, (_ssid, _password));
+            if (_form.currentState!.validate()) Navigator.pop(context, (_ssid.text, _password));
           },
           child: Text(l.save),
         ),

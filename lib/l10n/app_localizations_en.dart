@@ -777,7 +777,39 @@ class AppLocalizationsEn extends AppLocalizations {
   String get wifiNetworkName => 'Network name (SSID)';
 
   @override
+  String get wifiScan => 'Scan nearby networks';
+
+  @override
+  String get wifiScanMissing =>
+      'Update the Android app to scan for Wi-Fi, or enter the name manually.';
+
+  @override
+  String get wifiScanTitle => 'Nearby Wi-Fi networks';
+
+  @override
+  String get wifiScanPermission =>
+      'To scan, allow precise location in app settings or enter the network name manually.';
+
+  @override
+  String get wifiScanLocationOff => 'Turn on Location to scan for networks.';
+
+  @override
+  String get wifiScanWifiOff => 'Turn on Wi-Fi to scan for networks.';
+
+  @override
+  String get wifiScanEmpty => 'No networks found. Try again or enter the name manually.';
+
+  @override
+  String get wifiScanFailed => 'Couldn’t scan. Try again later or enter the name manually.';
+
+  @override
   String get wifiPassword => 'Password';
+
+  @override
+  String get showPassword => 'Show password';
+
+  @override
+  String get hidePassword => 'Hide password';
 
   @override
   String get wifiPasswordHint => 'Leave blank for an open network';
