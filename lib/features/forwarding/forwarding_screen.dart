@@ -117,7 +117,12 @@ class _ForwardingScreenState extends State<ForwardingScreen> with WidgetsBinding
     final state = _state;
     final controller = widget.controller;
     return Scaffold(
-      appBar: AppBar(title: Text(l.forwardingTitle)),
+      extendBodyBehindAppBar: true,
+      appBar: AppBar(
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor.withValues(alpha: 0),
+        flexibleSpace: frostedHeader(context),
+        title: Text(l.forwardingTitle),
+      ),
       body: ListenableBuilder(
         listenable: Listenable.merge([
           widget.forwarder,
@@ -170,7 +175,7 @@ class _ForwardingScreenState extends State<ForwardingScreen> with WidgetsBinding
           ];
           final done = steps.where((s) => s.done).length;
           return ListView(
-            padding: const EdgeInsets.only(top: 8, bottom: 24),
+            padding: tabListPadding(context),
             children: [
               NoteCard(icon: Icons.lock_outline, text: l.forwardingPrivacy),
               SectionCard(

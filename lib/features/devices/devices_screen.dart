@@ -253,7 +253,10 @@ class _DevicesScreenState extends ConsumerState<DevicesScreen> {
     final canForward = ref.watch(platformFeaturesProvider).canForwardNotifications;
     final scanning = _scan != null;
     return Scaffold(
+      extendBodyBehindAppBar: true,
       appBar: AppBar(
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor.withValues(alpha: 0),
+        flexibleSpace: frostedHeader(context),
         title: Text(l.devicesTitle, style: theme.textTheme.headlineSmall),
         toolbarHeight: 72,
         actions: [
@@ -277,7 +280,7 @@ class _DevicesScreenState extends ConsumerState<DevicesScreen> {
           final knownKeys = {for (final b in known.boards) b.endpoint.key};
           final nearby = _found.values.where((b) => !knownKeys.contains(b.endpoint.key)).toList();
           return ListView(
-            padding: const EdgeInsets.only(bottom: 96),
+            padding: EdgeInsets.only(top: MediaQuery.paddingOf(context).top, bottom: 96),
             children: [
               if (canForward)
                 SectionCard(

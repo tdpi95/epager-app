@@ -46,7 +46,29 @@ class DemoBoardsSection extends StatelessWidget {
   }
 }
 
-/// Always on a demo board's screen, so nobody mistakes it for a real device.
+/// The first item in a demo tab. The gap lets the list catch up without covering the banner.
+class ScrollingDemoBanner extends StatelessWidget {
+  const ScrollingDemoBanner({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    if (MediaQuery.disableAnimationsOf(context)) return const DemoBanner();
+    const gap = 20.0;
+    final position = Scrollable.of(context).position;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: gap),
+      child: ListenableBuilder(
+        listenable: position,
+        child: const DemoBanner(),
+        builder: (context, child) => Transform.translate(
+          offset: Offset(0, (position.pixels * 0.5).clamp(0.0, gap)),
+          child: child,
+        ),
+      ),
+    );
+  }
+}
+
 class DemoBanner extends StatelessWidget {
   const DemoBanner({super.key});
 

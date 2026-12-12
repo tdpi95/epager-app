@@ -2,12 +2,14 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import '../../ble/board_link.dart';
 import '../../l10n/app_localizations.dart';
 import '../../protocol/protocol.dart';
 import '../../session/board_requests.dart';
 import '../../session/board_session.dart';
 import '../../ui/labels.dart';
 import '../../ui/widgets.dart';
+import '../demo/demo_views.dart';
 import '../devices/board_controller.dart';
 
 /// The board's seen apps with their allow/block/default policy (protocol.md §5).
@@ -50,10 +52,12 @@ class _AppsViewState extends State<AppsView> {
           app,
     ]..sort((a, b) => _title(a).toLowerCase().compareTo(_title(b).toLowerCase()));
     return RefreshIndicator(
+      edgeOffset: MediaQuery.paddingOf(context).top,
       onRefresh: controller.refreshApps,
       child: ListView(
-        padding: const EdgeInsets.only(top: 8, bottom: 24),
+        padding: tabListPadding(context),
         children: [
+          if (controller.endpoint is DemoEndpoint) const ScrollingDemoBanner(),
           Padding(
             padding: const EdgeInsets.fromLTRB(20, 4, 8, 4),
             child: Row(

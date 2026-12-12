@@ -7,7 +7,6 @@ import '../../l10n/app_localizations.dart';
 import '../../protocol/protocol.dart';
 import '../../ui/widgets.dart';
 import '../apps/apps_view.dart';
-import '../demo/demo_views.dart';
 import '../ota/ota_screen.dart';
 import '../settings/settings_view.dart';
 import '../status/status_view.dart';
@@ -43,6 +42,14 @@ class _DeviceScreenState extends State<DeviceScreen> {
   ConnectionPhase? _lastPhase;
   int _tab = 0;
 
+  // Fixed banners need their own space below the toolbar.
+  bool get _hasBanner {
+    final compatibility = _c.compatibility;
+    return (_c.phase != ConnectionPhase.connected && _c.phase != ConnectionPhase.connecting) ||
+        (compatibility != null &&
+            (compatibility.status != CompatibilityStatus.compatible || compatibility.boardIsNewer));
+  }
+
   @override
   void initState() {
     super.initState();
@@ -72,7 +79,11 @@ class _DeviceScreenState extends State<DeviceScreen> {
     return ListenableBuilder(
       listenable: _c,
       builder: (context, _) => Scaffold(
+        extendBody: true,
+        extendBodyBehindAppBar: !_hasBanner,
         appBar: AppBar(
+          backgroundColor: Theme.of(context).scaffoldBackgroundColor.withValues(alpha: 0),
+          flexibleSpace: frostedHeader(context),
           title: _DeviceTitle(
             name: widget.nickname ?? _c.capabilities?.deviceName ?? widget.fallbackName,
             phase: _c.phase,
@@ -86,7 +97,6 @@ class _DeviceScreenState extends State<DeviceScreen> {
         ),
         body: Column(
           children: [
-            if (_c.endpoint is DemoEndpoint) const DemoBanner(),
             ConnectionBar(controller: _c),
             CompatibilityBanner(
               compatibility: _c.compatibility,
@@ -107,26 +117,32 @@ class _DeviceScreenState extends State<DeviceScreen> {
             ),
           ],
         ),
-        bottomNavigationBar: NavigationBar(
-          selectedIndex: _tab,
-          onDestinationSelected: (i) => setState(() => _tab = i),
-          destinations: [
-            NavigationDestination(
-              icon: const Icon(Icons.space_dashboard_outlined),
-              selectedIcon: const Icon(Icons.space_dashboard),
-              label: l.tabStatus,
-            ),
-            NavigationDestination(
-              icon: const Icon(Icons.tune_outlined),
-              selectedIcon: const Icon(Icons.tune),
-              label: l.tabSettings,
-            ),
-            NavigationDestination(
-              icon: const Icon(Icons.apps_outlined),
-              selectedIcon: const Icon(Icons.apps),
-              label: l.tabApps,
-            ),
-          ],
+        bottomNavigationBar: FrostedBar(
+          child: NavigationBar(
+            backgroundColor:
+                (NavigationBarTheme.of(context).backgroundColor ??
+                        Theme.of(context).colorScheme.surfaceContainer)
+                    .withValues(alpha: 0.78),
+            selectedIndex: _tab,
+            onDestinationSelected: (i) => setState(() => _tab = i),
+            destinations: [
+              NavigationDestination(
+                icon: const Icon(Icons.space_dashboard_outlined),
+                selectedIcon: const Icon(Icons.space_dashboard),
+                label: l.tabStatus,
+              ),
+              NavigationDestination(
+                icon: const Icon(Icons.tune_outlined),
+                selectedIcon: const Icon(Icons.tune),
+                label: l.tabSettings,
+              ),
+              NavigationDestination(
+                icon: const Icon(Icons.apps_outlined),
+                selectedIcon: const Icon(Icons.apps),
+                label: l.tabApps,
+              ),
+            ],
+          ),
         ),
       ),
     );

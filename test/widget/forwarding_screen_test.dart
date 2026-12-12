@@ -32,6 +32,10 @@ void main() {
     await tester.pumpAndSettle();
     final l = lookupAppLocalizations(const Locale('en'));
     expect(find.text(l.forwardingPrivacy), findsOneWidget);
+    final header = tester.getRect(find.byType(AppBar));
+    expect(tester.getRect(find.byType(BackdropFilter)), header);
+    expect(tester.getTopLeft(find.byType(ListView)).dy, header.top);
+    expect(tester.getTopLeft(find.text(l.forwardingPrivacy)).dy, greaterThan(header.bottom));
     expect(find.text(l.forwardingNotificationAccess), findsOneWidget);
     expect(find.text(l.forwardingCompanion), findsOneWidget);
 

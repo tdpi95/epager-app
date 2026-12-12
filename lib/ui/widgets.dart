@@ -1,8 +1,34 @@
 // Building blocks shared by the screens: grouped sections, icon badges, empty states and a compact
 // choice menu.
+import 'dart:ui' show ImageFilter;
+
 import 'package:flutter/material.dart';
 
 import '../protocol/protocol.dart';
+
+/// Limit backdrop sampling to the bar and keep its controls sharp.
+class FrostedBar extends StatelessWidget {
+  const FrostedBar({super.key, required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => ClipRect(
+    child: BackdropFilter(filter: ImageFilter.blur(sigmaX: 14, sigmaY: 14), child: child),
+  );
+}
+
+Widget frostedHeader(BuildContext context) => FrostedBar(
+  child: ColoredBox(
+    color: Theme.of(context).scaffoldBackgroundColor.withValues(alpha: 0.76),
+    child: const SizedBox.expand(),
+  ),
+);
+
+EdgeInsets tabListPadding(BuildContext context) {
+  final insets = MediaQuery.paddingOf(context);
+  return EdgeInsets.only(top: insets.top + 8, bottom: insets.bottom + 24);
+}
 
 /// A titled group of rows. Each row sits on its own card; the group's outer corners are round and
 /// the inner ones nearly square, so the rows read as one block.

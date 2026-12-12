@@ -7,14 +7,14 @@ Status values: `planned` · `in progress` · `done` · `blocked`. One milestone 
 | M0 | Plan (AGENTS.md, PLAN.md, MILESTONES.md) | done (approved 2026-10-12) | [M0.md](milestone-notes/M0.md) |
 | M1 | Repo setup, contracts.lock, check_contracts, CI | done (CI not run yet: no remote) | [M1.md](milestone-notes/M1.md) |
 | M2 | Dart protocol layer + all contract vectors | done | [M2.md](milestone-notes/M2.md) |
-| M3 | Fake-board integration, settings UI, config, seen apps | done, awaiting review (BLE not run on hardware) | [M3.md](milestone-notes/M3.md) |
+| M3 | Fake-board integration, settings UI, config, seen apps | done, awaiting review (BLE not run on hardware) | [M3.md](milestone-notes/M3.md), including the frosted header and tab bar follow-up |
 | M4 | Transfer engine and app-icon upload | done (2026-11-30: scope cut to app icons, accepted by the user; image upload moved to M9) | [M4.md](milestone-notes/M4.md) |
-| M5 | Android forwarding, onboarding, foreground service, reconnect | done, awaiting review (core BLE path exercised on Android 16) | [M5.md](milestone-notes/M5.md), including the Android launcher icon follow-up |
+| M5 | Android forwarding, onboarding, foreground service, reconnect | done, awaiting review (core BLE path exercised on Android 16) | [M5.md](milestone-notes/M5.md), including the Android launcher icon and forwarding header follow-ups |
 | M6 | OTA over BLE | done (2026-12-06; full update verified on LCD, rest of H6 open) | [M6.md](milestone-notes/M6.md) |
 | M7 | Throughput benchmark + hardware verification notes | planned |  |
 | M8 | iOS | blocked: needs a Mac |  |
 | M9 | Image assets (backgrounds, upload UI, asset list) | planned (deferred from M4 on 2026-11-30) |  |
-| M10 | Demo board (no hardware; Play review) | done, awaiting review (2026-11-30) | [M10.md](milestone-notes/M10.md) |
+| M10 | Demo board (no hardware; Play review) | done, awaiting review (2026-11-30) | [M10.md](milestone-notes/M10.md), including the scrolling demo banner |
 | M11 | Contract 0.19.0, saved Wi-Fi networks and paired phones | done, awaiting review (2026-12-06) | [M11.md](milestone-notes/M11.md) |
 
 M1-M7 are **Android only** (iOS deferred, PLAN §1). Their Dart code stays platform-neutral.

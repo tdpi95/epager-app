@@ -73,8 +73,9 @@ class StatusView extends ConsumerWidget {
         _Stat(Icons.smartphone, l.bondedCount, '$bondedCount'),
     ];
     return ListView(
-      padding: const EdgeInsets.only(top: 8, bottom: 24),
+      padding: tabListPadding(context),
       children: [
+        if (controller.endpoint is DemoEndpoint) const ScrollingDemoBanner(),
         _BoardHero(
           capabilities: caps,
           battery: caps.has(Features.battery) || battery != null ? (battery,) : null,

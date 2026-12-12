@@ -316,6 +316,24 @@ void main() {
 
     await tester.tap(find.text(l.tabSettings));
     await tester.pumpAndSettle();
+    final banner = find.byKey(const ValueKey('demo-banner'));
+    final header = tester.getRect(find.byType(AppBar));
+    expect(tester.getRect(find.byType(BackdropFilter).first), header);
+    final start = tester.getRect(banner);
+    expect(start.top, greaterThanOrEqualTo(header.bottom));
+    final position = Scrollable.of(tester.element(banner)).position;
+    position.jumpTo(40);
+    await tester.pump();
+    final travel = start.top - tester.getTopLeft(banner).dy;
+    expect(travel, closeTo(20, 0.1));
+    position.jumpTo(start.bottom - header.bottom + 20);
+    await tester.pump();
+    expect(tester.getBottomLeft(banner).dy, lessThanOrEqualTo(header.bottom));
+    expect(tester.getRect(find.byType(AppBar)), header);
+    position.jumpTo(0);
+    await tester.pump();
+    expect(tester.getRect(banner), start);
+
     await tester.scrollUntilVisible(find.text(l.keyBrightness), 200);
     expect(find.text(l.keyBrightness), findsOneWidget);
     expect(demo.of(Variant.lcd).config[ConfigKey.displayBrightness], isNotNull);

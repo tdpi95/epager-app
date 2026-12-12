@@ -2,11 +2,13 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import '../../ble/board_link.dart';
 import '../../l10n/app_localizations.dart';
 import '../../protocol/protocol.dart';
 import '../../ui/labels.dart';
 import '../../ui/widgets.dart';
 import '../clock_faces/clock_face_screen.dart';
+import '../demo/demo_views.dart';
 import '../devices/board_controller.dart';
 import 'settings_schema.dart';
 
@@ -28,8 +30,9 @@ class SettingsView extends StatelessWidget {
     final enabled = controller.canWrite;
     return ListView(
       key: const ValueKey('settings-list'),
-      padding: const EdgeInsets.only(top: 8, bottom: 24),
+      padding: tabListPadding(context),
       children: [
+        if (controller.endpoint is DemoEndpoint) const ScrollingDemoBanner(),
         for (final section in sections)
           SectionCard(
             title: _sectionTitle(l, section.id),

@@ -107,6 +107,28 @@ MemoryBoard lcd() => MemoryBoard(
 );
 
 void main() {
+  testWidgets('the list scrolls behind both frosted bars with room for the end rows', (
+    tester,
+  ) async {
+    await pumpDevice(tester, board: paper());
+    await openTab(tester, l.tabSettings);
+    final header = tester.getRect(find.byType(AppBar));
+    final tabs = tester.getRect(find.byType(NavigationBar));
+    final list = find.byKey(const ValueKey('settings-list'));
+    final filters = find.byType(BackdropFilter);
+    expect(filters, findsNWidgets(2));
+    expect(tester.getRect(filters.first), header);
+    expect(tester.getRect(filters.last), tabs);
+    expect(tester.getRect(list).top, header.top);
+    expect(tester.getRect(list).bottom, tabs.bottom);
+    final padding = tester.widget<ListView>(list).padding!.resolve(TextDirection.ltr);
+    expect(padding.top, greaterThanOrEqualTo(header.height));
+    await tester.drag(list, const Offset(0, -4000));
+    await tester.pumpAndSettle();
+    expect(tester.getBottomLeft(find.text(l.resetSettings)).dy, lessThan(tabs.top));
+    await unmount(tester);
+  });
+
   Future<void> openWifiDialog(WidgetTester tester, {bool iOS = false}) async {
     await pumpDevice(
       tester,
