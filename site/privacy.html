@@ -30,7 +30,7 @@
       <dl class="facts">
         <dt>App</dt><dd>ePager (Android package <code>one.tdpi.epager</code>; iOS app to follow)</dd>
         <dt>Developer</dt><dd>tdpi</dd>
-        <dt>Effective</dt><dd>7 December 2026</dd>
+        <dt>Effective</dt><dd>12 December 2026</dd>
         <dt>Contact</dt><dd><a href="support.html#contact">See Support</a></dd>
       </dl>
 
@@ -101,9 +101,10 @@
           show which phones are paired with it.</li>
         <li><strong>Settings you change</strong>, such as quiet hours, filters, display, clock face and the city
           for the weather.</li>
-        <li><strong>Wi-Fi network names and passwords you enter</strong>, so the board can get the weather and
-          check for updates. The app passes them to the board and does not keep them. The board never sends a
-          password back.</li>
+        <li><strong>Wi-Fi details you save</strong>, so the board can get the weather and check for updates.
+          You can type the network name or select it from a nearby scan on Android. You enter the password
+          yourself. The app passes the saved details to the board and does not keep them. The board never
+          sends a password back.</li>
         <li><strong>Apps you allow or block</strong> on the board, and app icons for the apps the board has
           seen.</li>
         <li><strong>Firmware and other files</strong> you choose to install, including firmware the app
@@ -140,11 +141,13 @@
       <ul>
         <li><strong>Bluetooth</strong>: find, pair with and talk to your board. On Android 12 and later the app
           declares that it does not use Bluetooth scans to find your location.</li>
-        <li><strong>Location</strong> is required by Android when you tap Scan nearby networks.
-          ePager uses precise location permission to list nearby Wi-Fi names. It does not read GPS
-          coordinates or store the scan list. Only the network you save goes to your board.
-          You can also type the name manually. Android 11 and earlier also require location
-          permission for Bluetooth scanning.</li>
+        <li><strong>Precise location (Android)</strong> is required by Android to scan for nearby Wi-Fi
+          networks. If access is needed, ePager asks when you tap <strong>Scan nearby networks</strong>
+          in the Add Wi-Fi network dialog. ePager uses this permission for the Wi-Fi scan and does not
+          access your geographic coordinates. The list is used on your phone while you choose a network.
+          It is discarded when you select a network or dismiss the list. Manual entry is available if
+          you decline access. On Android 11 and earlier, Bluetooth scanning also requires location
+          permission.</li>
         <li><strong>Notification access (Android)</strong>: forward notifications to your board, as described in
           section 2.</li>
         <li><strong>Notifications (Android)</strong>: show the ongoing notification while the app keeps the
