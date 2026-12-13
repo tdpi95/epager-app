@@ -169,6 +169,8 @@
   "forwardingServiceNotificationBody": "Android hiển thị trạng thái cố định khi ePager duy trì kết nối bo mạch.",
   "forwardingCompanion": "Thiết bị đồng hành",
   "forwardingCompanionBody": "Liên kết bo mạch để Android có thể đánh thức ePager khi bo mạch ở gần.",
+  "forwardingCompanionSelectBoard": "Mở bo mạch Bluetooth từ màn hình Bo mạch để liên kết tại đây.",
+  "forwardingCompanionRetry": "Bo mạch chưa được liên kết. Đặt bo mạch ở gần, bật Bluetooth rồi nhấn để thử lại.",
   "forwardingBattery": "Tối ưu hoá pin",
   "forwardingBatteryBody": "Nếu điện thoại dừng ePager ở nền, hãy cho phép dùng pin không hạn chế trong cài đặt hệ thống.",
   "forwardingBackground": "Chuyển tiếp trong nền",

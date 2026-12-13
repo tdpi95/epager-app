@@ -62,6 +62,8 @@ Scope cut on 2026-11-30 (user decision): image upload moved to M9; app icons acc
 - **Deliverables:** spike first (background engine + BLE plugin without an Activity; record result); Kotlin `NotificationListenerService`, foreground service (`connectedDevice`), cached FlutterEngine, CDM association + presence, battery-optimisation guidance; onboarding flow (Bluetooth permissions, notification access, POST_NOTIFICATIONS, CDM, battery); forwarding pipeline (filters, truncation, key hashing, category/priority/flags mapping, remove/clear, re-sync on reconnect); per-app forwarding filter UI; send-test-notification; connection status; auto-reconnect; redacting logger.
 - **Acceptance:** unit tests for mapping/truncation/filters; integration: notifications posted via the Dart pipeline reach the fake board (console shows the NotificationEvent; `NOTIF_POST_RSP.shown` matches board filters); Android instrumentation or manual test of the listener on an emulator; hardware items H4/H5 listed with procedures; no notification content in logs (test greps log output).
 - **Tests:** unit, integration (TCP), Kotlin unit tests where logic lives in Kotlin.
+- [Companion device follow-up](milestone-notes/M5.md#companion-device-setup-2026-12-13) uses the selected board's Bluetooth address for Android association.
+- [Android passkey follow-up](milestone-notes/M5.md#android-passkey-entry-2026-12-13) gives the system pairing prompt time for passkey entry.
 
 ## M6: OTA
 
@@ -112,6 +114,7 @@ Scope cut on 2026-11-30 (user decision): image upload moved to M9; app icons acc
 - **Acceptance:** the saved network list follows board order, reports the join state and supports adding and forgetting profiles. Bond management marks this phone, confirms removal, and gives Android Bluetooth instructions after self-forget. Older firmware keeps its existing settings and hides unavailable screens. Contract vectors, demo, widget and TCP fake-board checks pass. Real BLE checks are recorded in PLAN §9.
 - [Wi-Fi dialog follow-up](milestone-notes/M11.md#wi-fi-dialog-follow-up-2026-12-11) adds optional Android Wi-Fi scanning, field spacing and a password visibility button.
 - [App settings follow-up](milestone-notes/M11.md#app-settings-follow-up-2026-12-08) adds local language and theme controls to the Boards screen.
+- [Bluetooth unpairing follow-up](milestone-notes/M11.md#android-bluetooth-unpairing-2026-12-13) adds automatic phone-side bond removal for associated boards on Android 16 and newer.
 
 
 ## Future work (not scheduled)

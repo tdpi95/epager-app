@@ -578,6 +578,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'Associate the board so Android can wake ePager when it is nearby.';
 
   @override
+  String get forwardingCompanionSelectBoard =>
+      'Open your Bluetooth board from the Boards screen to link it here.';
+
+  @override
+  String get forwardingCompanionRetry =>
+      'The board wasn’t linked. Keep it nearby with Bluetooth on, then tap to try again.';
+
+  @override
   String get forwardingBattery => 'Battery optimisation';
 
   @override

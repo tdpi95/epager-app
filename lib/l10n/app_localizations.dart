@@ -1107,6 +1107,18 @@ abstract class AppLocalizations {
   /// **'Associate the board so Android can wake ePager when it is nearby.'**
   String get forwardingCompanionBody;
 
+  /// No description provided for @forwardingCompanionSelectBoard.
+  ///
+  /// In en, this message translates to:
+  /// **'Open your Bluetooth board from the Boards screen to link it here.'**
+  String get forwardingCompanionSelectBoard;
+
+  /// No description provided for @forwardingCompanionRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'The board wasn’t linked. Keep it nearby with Bluetooth on, then tap to try again.'**
+  String get forwardingCompanionRetry;
+
   /// No description provided for @forwardingBattery.
   ///
   /// In en, this message translates to:

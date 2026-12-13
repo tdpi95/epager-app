@@ -11,6 +11,7 @@ import 'package:epager_app/features/forwarding/notification_forwarder.dart';
 import 'package:epager_app/l10n/app_localizations.dart';
 import 'package:epager_app/protocol/protocol.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -206,6 +207,49 @@ void main() {
     expect(find.text('ePager-00AA'), findsNothing);
     expect(store.boards, isEmpty);
     expect(scanner.unpaired, [const BleEndpoint('AA')]);
+  });
+
+  testWidgets('forgetting this phone unpairs the selected Android board after disconnect', (
+    tester,
+  ) async {
+    const endpoint = BleEndpoint('12:34:56:78:90:AB');
+    final board = MemoryBoard(
+      capabilities: capabilitiesValue(features: Features.bonds),
+      config: defaultConfig('paper'),
+    );
+    const channel = MethodChannel('one.tdpi.epager/notifications');
+    final messenger = tester.binding.defaultBinaryMessenger;
+    final removedAddresses = <String>[];
+    messenger.setMockMethodCallHandler(channel, (call) async {
+      if (call.method == 'removeCompanionBond') {
+        expect(board.isClosed, isTrue);
+        final arguments = call.arguments as Map<Object?, Object?>;
+        removedAddresses.add(arguments['deviceAddress'] as String);
+        return true;
+      }
+      return null;
+    });
+    addTearDown(() => messenger.setMockMethodCallHandler(channel, null));
+    final (_, store) = await pumpApp(
+      tester,
+      known: const [KnownBoard(endpoint: endpoint, name: 'ePager-00AA')],
+      connector: MemoryConnector(board),
+    );
+    await tester.tap(find.text('ePager-00AA'));
+    await tester.pumpAndSettle();
+    final pairedPhones = find.widgetWithText(Card, l.bondedCount);
+    await tester.scrollUntilVisible(pairedPhones, 100);
+    await tester.tap(pairedPhones);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip(l.forget));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(FilledButton, l.forget));
+    await tester.pumpAndSettle();
+
+    expect(removedAddresses, [endpoint.deviceId]);
+    expect(store.boards, isEmpty);
+    expect(find.text(l.bondThisForgotten), findsOneWidget);
+    expect(find.text(l.bondRemoveInSettings), findsNothing);
   });
 
   testWidgets('rename stores a local nickname and clearing it restores the board name', (

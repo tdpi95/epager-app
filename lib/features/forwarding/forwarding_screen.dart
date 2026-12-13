@@ -2,8 +2,8 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import '../../ble/board_link.dart';
 import '../../l10n/app_localizations.dart';
-import '../../protocol/protocol.dart';
 import '../../session/board_requests.dart';
 import '../../ui/widgets.dart';
 import '../devices/board_controller.dart';
@@ -29,7 +29,13 @@ class ForwardingScreen extends StatefulWidget {
 class _ForwardingScreenState extends State<ForwardingScreen> with WidgetsBindingObserver {
   AndroidOnboardingState? _state;
   bool _busy = false;
+  bool _associationFailed = false;
   Object? _error;
+
+  String? get _deviceAddress => switch (widget.controller?.endpoint) {
+    BleEndpoint(:final deviceId) => deviceId,
+    _ => null,
+  };
 
   @override
   void initState() {
@@ -66,7 +72,7 @@ class _ForwardingScreenState extends State<ForwardingScreen> with WidgetsBinding
 
   Future<void> _refresh() async {
     try {
-      final state = await widget.platform.onboardingState();
+      final state = await widget.platform.onboardingState(deviceAddress: _deviceAddress);
       if (mounted) setState(() => _state = state);
     } catch (error) {
       if (mounted) setState(() => _error = error);
@@ -116,6 +122,7 @@ class _ForwardingScreenState extends State<ForwardingScreen> with WidgetsBinding
     final scheme = Theme.of(context).colorScheme;
     final state = _state;
     final controller = widget.controller;
+    final address = _deviceAddress;
     return Scaffold(
       extendBodyBehindAppBar: true,
       appBar: AppBar(
@@ -156,12 +163,18 @@ class _ForwardingScreenState extends State<ForwardingScreen> with WidgetsBinding
             ),
             _Step(
               title: l.forwardingCompanion,
-              subtitle: l.forwardingCompanionBody,
+              subtitle: address == null
+                  ? l.forwardingCompanionSelectBoard
+                  : _associationFailed && !(state?.companionAssociated ?? false)
+                  ? l.forwardingCompanionRetry
+                  : l.forwardingCompanionBody,
               done: state?.companionAssociated ?? false,
-              onTap: _busy
+              onTap: _busy || address == null
                   ? null
                   : () => _run(() async {
-                      await widget.platform.associateCompanion(GattUuid.service);
+                      setState(() => _associationFailed = false);
+                      final associated = await widget.platform.associateCompanion(address);
+                      if (mounted) setState(() => _associationFailed = !associated);
                     }),
             ),
             _Step(

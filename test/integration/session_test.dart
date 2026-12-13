@@ -307,16 +307,17 @@ class _IntegrationNotificationPlatform implements NotificationPlatform {
   Future<void> postTestNotification({required String title, required String body}) async {}
 
   @override
-  Future<bool> associateCompanion(String serviceUuid) async => true;
+  Future<bool> associateCompanion(String deviceAddress) async => true;
 
   @override
-  Future<AndroidOnboardingState> onboardingState() async => const AndroidOnboardingState(
-    notificationAccess: true,
-    postNotifications: true,
-    companionAssociated: true,
-    ignoringBatteryOptimizations: true,
-    serviceEnabled: true,
-  );
+  Future<AndroidOnboardingState> onboardingState({String? deviceAddress}) async =>
+      const AndroidOnboardingState(
+        notificationAccess: true,
+        postNotifications: true,
+        companionAssociated: true,
+        ignoringBatteryOptimizations: true,
+        serviceEnabled: true,
+      );
 
   @override
   Future<void> openBatterySettings() async {}

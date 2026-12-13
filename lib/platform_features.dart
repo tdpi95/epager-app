@@ -21,7 +21,16 @@ class PlatformFeatures {
   /// The board gets notifications from the OS directly (ANCS), without this app.
   bool get osSharesNotifications => isIOS;
 
-  bool get canScanWifi => !isIOS && !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
+  bool get _isAndroid => !isIOS && !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
+
+  bool get canScanWifi => _isAndroid;
+
+  Future<bool> removeCompanionBond(String deviceAddress) async {
+    if (!_isAndroid) return false;
+    return await const MethodChannel('one.tdpi.epager/notifications')
+            .invokeMethod<bool>('removeCompanionBond', {'deviceAddress': deviceAddress}) ??
+        false;
+  }
 
   Future<List<String>> scanWifi() async {
     if (!canScanWifi) return const [];

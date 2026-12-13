@@ -345,7 +345,7 @@ class _ManagementScreen<T> extends StatelessWidget {
             ListTile(
               title: Text(
                 controller.selfForgotten
-                    ? controller.endpoint is BleEndpoint
+                    ? controller.needsBluetoothForget
                           ? l.bondRemoveInSettings
                           : l.bondThisForgotten
                     : l.notConnectedHint,

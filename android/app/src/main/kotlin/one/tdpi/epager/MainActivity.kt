@@ -2,11 +2,11 @@ package one.tdpi.epager
 
 import android.Manifest
 import android.app.Activity
-import android.bluetooth.le.ScanFilter
-import android.bluetooth.le.ScanResult
+import android.bluetooth.BluetoothAdapter
+import android.bluetooth.BluetoothDevice
 import android.companion.AssociationInfo
 import android.companion.AssociationRequest
-import android.companion.BluetoothLeDeviceFilter
+import android.companion.BluetoothDeviceFilter
 import android.companion.CompanionDeviceManager
 import android.companion.ObservingDevicePresenceRequest
 import android.content.Context
@@ -14,13 +14,12 @@ import android.content.Intent
 import android.content.IntentSender
 import android.content.pm.PackageManager
 import android.os.Build
-import android.os.ParcelUuid
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
-import java.util.UUID
+import java.util.Locale
 
 class MainActivity : FlutterActivity() {
     val wifiScanner = WifiScanner(this)
@@ -41,6 +40,11 @@ class MainActivity : FlutterActivity() {
         wifiScanner.cancel()
         AndroidNotificationBridge.attachActivity(null)
         super.onStop()
+    }
+
+    override fun onDestroy() {
+        finishAssociation(false)
+        super.onDestroy()
     }
 
     fun requestPostNotifications(result: MethodChannel.Result) {
@@ -73,21 +77,24 @@ class MainActivity : FlutterActivity() {
         }
     }
 
-    fun associateCompanion(serviceUuid: String, result: MethodChannel.Result) {
+    fun associateCompanion(deviceAddress: String, result: MethodChannel.Result) {
         if (!packageManager.hasSystemFeature(PackageManager.FEATURE_COMPANION_DEVICE_SETUP)) {
             result.success(false)
             return
         }
+        val address = deviceAddress.uppercase(Locale.ROOT)
+        if (associationResult != null || !BluetoothAdapter.checkBluetoothAddress(address)) {
+            result.success(false)
+            return
+        }
         associationResult = result
-        val filter = BluetoothLeDeviceFilter.Builder()
-            .setScanFilter(
-                ScanFilter.Builder().setServiceUuid(ParcelUuid(UUID.fromString(serviceUuid))).build(),
-            )
-            .build()
+        // This single-device filter lets Android find a bonded board even when it isn't advertising.
+        val filter = BluetoothDeviceFilter.Builder().setAddress(address).build()
         val request = AssociationRequest.Builder().addDeviceFilter(filter).setSingleDevice(true).build()
         val manager = getSystemService(Context.COMPANION_DEVICE_SERVICE) as CompanionDeviceManager
         val callback = object : CompanionDeviceManager.Callback() {
             override fun onAssociationPending(intentSender: IntentSender) {
+                if (associationResult !== result) return
                 try {
                     startIntentSenderForResult(intentSender, COMPANION_REQUEST, null, 0, 0, 0)
                 } catch (_: IntentSender.SendIntentException) {
@@ -102,18 +109,22 @@ class MainActivity : FlutterActivity() {
 
             override fun onAssociationCreated(associationInfo: AssociationInfo) {
                 observePresence(manager, associationInfo.id, associationInfo.deviceMacAddress?.toString())
-                finishAssociation(true)
+                if (associationResult === result) finishAssociation(true)
             }
 
             override fun onFailure(error: CharSequence?) {
-                finishAssociation(false)
+                if (associationResult === result) finishAssociation(false)
             }
         }
-        if (Build.VERSION.SDK_INT >= 33) {
-            manager.associate(request, mainExecutor, callback)
-        } else {
-            @Suppress("DEPRECATION")
-            manager.associate(request, callback, null)
+        try {
+            if (Build.VERSION.SDK_INT >= 33) {
+                manager.associate(request, mainExecutor, callback)
+            } else {
+                @Suppress("DEPRECATION")
+                manager.associate(request, callback, null)
+            }
+        } catch (_: RuntimeException) {
+            finishAssociation(false)
         }
     }
 
@@ -127,9 +138,9 @@ class MainActivity : FlutterActivity() {
         }
         if (Build.VERSION.SDK_INT < 33) {
             @Suppress("DEPRECATION")
-            val scan = data?.getParcelableExtra<ScanResult>(CompanionDeviceManager.EXTRA_DEVICE)
+            val device = data?.getParcelableExtra<BluetoothDevice>(CompanionDeviceManager.EXTRA_DEVICE)
             val manager = getSystemService(Context.COMPANION_DEVICE_SERVICE) as CompanionDeviceManager
-            observePresence(manager, null, scan?.device?.address)
+            observePresence(manager, null, device?.address)
         }
         finishAssociation(true)
     }

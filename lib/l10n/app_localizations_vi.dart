@@ -567,6 +567,14 @@ class AppLocalizationsVi extends AppLocalizations {
       'Liên kết bo mạch để Android có thể đánh thức ePager khi bo mạch ở gần.';
 
   @override
+  String get forwardingCompanionSelectBoard =>
+      'Mở bo mạch Bluetooth từ màn hình Bo mạch để liên kết tại đây.';
+
+  @override
+  String get forwardingCompanionRetry =>
+      'Bo mạch chưa được liên kết. Đặt bo mạch ở gần, bật Bluetooth rồi nhấn để thử lại.';
+
+  @override
   String get forwardingBattery => 'Tối ưu hoá pin';
 
   @override

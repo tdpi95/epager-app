@@ -38,6 +38,11 @@ void main() {
     expect(tester.getTopLeft(find.text(l.forwardingPrivacy)).dy, greaterThan(header.bottom));
     expect(find.text(l.forwardingNotificationAccess), findsOneWidget);
     expect(find.text(l.forwardingCompanion), findsOneWidget);
+    expect(find.text(l.forwardingCompanionSelectBoard), findsOneWidget);
+    expect(
+      tester.widget<ListTile>(find.widgetWithText(ListTile, l.forwardingCompanion)).onTap,
+      isNull,
+    );
 
     await tester.tap(find.text(l.forwardingServiceNotification));
     await tester.pumpAndSettle();
@@ -48,6 +53,46 @@ void main() {
     await tester.tap(find.text(l.forwardingBackground));
     await tester.pumpAndSettle();
     expect(platform.state.serviceEnabled, isTrue);
+  });
+
+  testWidgets('companion setup targets the selected board and can be retried', (tester) async {
+    const address = '12:34:56:78:90:AB';
+    final platform = FakeNotificationPlatform()..associationSucceeds = false;
+    final forwarder = NotificationForwarder(
+      platform: platform,
+      filters: MemoryForwardingFilterStore(),
+    );
+    final controller = BoardController(
+      endpoint: const BleEndpoint(address),
+      connector: MemoryConnector(
+        MemoryBoard(capabilities: capabilitiesValue(), config: defaultConfig('paper')),
+      ),
+    );
+    addTearDown(controller.dispose);
+    addTearDown(forwarder.dispose);
+    addTearDown(platform.close);
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: ForwardingScreen(platform: platform, forwarder: forwarder, controller: controller),
+      ),
+    );
+    await tester.pumpAndSettle();
+    final l = lookupAppLocalizations(const Locale('en'));
+    final tile = find.widgetWithText(ListTile, l.forwardingCompanion);
+    await tester.ensureVisible(tile);
+    await tester.tap(tile);
+    await tester.pumpAndSettle();
+    expect(platform.associationRequests, [address]);
+    expect(find.text(l.forwardingCompanionRetry), findsOneWidget);
+
+    platform.associationSucceeds = true;
+    await tester.tap(tile);
+    await tester.pumpAndSettle();
+    expect(platform.associationRequests, [address, address]);
+    expect(find.text(l.forwardingCompanionRetry), findsNothing);
+    expect(tester.widget<ListTile>(tile).onTap, isNull);
   });
 
   testWidgets('each seen app has its own mask-numbers toggle', (tester) async {

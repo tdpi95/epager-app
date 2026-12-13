@@ -89,7 +89,7 @@ object AndroidNotificationBridge : MethodChannel.MethodCallHandler, EventChannel
                 )
                 result.success(null)
             }
-            "onboardingState" -> result.success(onboardingState())
+            "onboardingState" -> result.success(onboardingState(call.argument<String>("deviceAddress")))
             "scanWifi" -> requireActivity(result) { it.wifiScanner.scan(result) }
             "phoneDeviceName" -> result.success(phoneDeviceName())
             "openNotificationAccess" -> {
@@ -103,9 +103,14 @@ object AndroidNotificationBridge : MethodChannel.MethodCallHandler, EventChannel
                 it.requestPostNotifications(result)
             }
             "associateCompanion" -> requireActivity(result) {
-                val uuid = call.argument<String>("serviceUuid")
-                if (uuid == null) result.error("bad_args", "serviceUuid is required", null)
-                else it.associateCompanion(uuid, result)
+                val address = call.argument<String>("deviceAddress")
+                if (address == null) result.error("bad_args", "deviceAddress is required", null)
+                else it.associateCompanion(address, result)
+            }
+            "removeCompanionBond" -> {
+                val address = call.argument<String>("deviceAddress")
+                if (address == null) result.error("bad_args", "deviceAddress is required", null)
+                else CompanionBondRemoval.remove(appContext, address) { result.success(it) }
             }
             "openBatterySettings" -> {
                 appContext.startActivity(
@@ -167,14 +172,17 @@ object AndroidNotificationBridge : MethodChannel.MethodCallHandler, EventChannel
         else action(current)
     }
 
-    private fun onboardingState(): Map<String, Boolean> {
-        val companion = appContext.getSystemService(Context.COMPANION_DEVICE_SERVICE)
-            as CompanionDeviceManager
-        val associated = if (Build.VERSION.SDK_INT >= 33) {
-            companion.myAssociations.isNotEmpty()
+    private fun onboardingState(deviceAddress: String?): Map<String, Boolean> {
+        val companion = appContext.getSystemService(CompanionDeviceManager::class.java)
+        val associated = if (companion == null || deviceAddress == null) {
+            false
+        } else if (Build.VERSION.SDK_INT >= 33) {
+            companion.myAssociations.any {
+                deviceAddress.equals(it.deviceMacAddress?.toString(), ignoreCase = true)
+            }
         } else {
             @Suppress("DEPRECATION")
-            companion.associations.isNotEmpty()
+            companion.associations.any { deviceAddress.equals(it, ignoreCase = true) }
         }
         val postGranted = Build.VERSION.SDK_INT < 33 ||
             ContextCompat.checkSelfPermission(appContext, Manifest.permission.POST_NOTIFICATIONS) ==

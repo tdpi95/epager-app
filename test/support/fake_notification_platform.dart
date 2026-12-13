@@ -19,7 +19,8 @@ class FakeNotificationPlatform implements NotificationPlatform {
   List<AndroidNotification> active = [];
   final List<String> cancelled = [];
   int notificationAccessOpens = 0;
-  int associationRequests = 0;
+  final List<String> associationRequests = [];
+  bool associationSucceeds = true;
   int batterySettingsOpens = 0;
 
   @override
@@ -35,8 +36,9 @@ class FakeNotificationPlatform implements NotificationPlatform {
   Future<void> cancel(String key) async => cancelled.add(key);
 
   @override
-  Future<bool> associateCompanion(String serviceUuid) async {
-    associationRequests++;
+  Future<bool> associateCompanion(String deviceAddress) async {
+    associationRequests.add(deviceAddress);
+    if (!associationSucceeds) return false;
     state = AndroidOnboardingState(
       notificationAccess: state.notificationAccess,
       postNotifications: state.postNotifications,
@@ -66,7 +68,7 @@ class FakeNotificationPlatform implements NotificationPlatform {
   }
 
   @override
-  Future<AndroidOnboardingState> onboardingState() async => state;
+  Future<AndroidOnboardingState> onboardingState({String? deviceAddress}) async => state;
 
   @override
   Future<void> openBatterySettings() async => batterySettingsOpens++;

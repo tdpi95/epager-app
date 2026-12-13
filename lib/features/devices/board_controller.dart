@@ -32,6 +32,7 @@ class BoardController extends ChangeNotifier {
     this.onSessionChanged,
     this.phoneDeviceName,
     this.onSelfForgotten,
+    this.removeLocalBond,
     DateTime Function()? clock,
     this.reconnectDelays = const [
       Duration(seconds: 1),
@@ -53,6 +54,7 @@ class BoardController extends ChangeNotifier {
   final void Function(BoardSession? session)? onSessionChanged;
   final Future<String?> Function()? phoneDeviceName;
   final Future<void> Function()? onSelfForgotten;
+  final Future<bool> Function()? removeLocalBond;
 
   /// Waits between automatic reconnect attempts after an unexpected disconnect; the last one
   /// repeats. Empty = no automatic reconnect.
@@ -76,6 +78,7 @@ class BoardController extends ChangeNotifier {
   bool _wantConnected = false;
   bool _forgettingThisPhone = false;
   bool _selfForgotten = false;
+  bool? _localBondRemoved;
   int _reconnectAttempt = 0;
   Timer? _reconnectTimer;
   Timer? _phoneNameRetry;
@@ -118,6 +121,7 @@ class BoardController extends ChangeNotifier {
   Object? get lastError => _lastError;
   int? get lastWriteStatus => _lastWriteStatus;
   bool get selfForgotten => _selfForgotten;
+  bool get needsBluetoothForget => endpoint is BleEndpoint && _localBondRemoved == false;
 
   /// Writes are allowed: connected to a board with the same contract major.
   bool get canWrite => _phase == ConnectionPhase.connected && (_session?.canConfigure ?? false);
@@ -221,6 +225,11 @@ class BoardController extends ChangeNotifier {
         await onSelfForgotten?.call();
       } finally {
         await session.closed.timeout(session.requestTimeout, onTimeout: session.close);
+        try {
+          _localBondRemoved = await removeLocalBond?.call() ?? false;
+        } catch (_) {
+          _localBondRemoved = false;
+        }
         _notify();
       }
     } finally {

@@ -153,6 +153,9 @@ class _DevicesScreenState extends ConsumerState<DevicesScreen> {
       onSelfForgotten: endpoint is DemoEndpoint
           ? null
           : () => ref.read(knownBoardsProvider).forget(endpoint),
+      removeLocalBond: endpoint is BleEndpoint
+          ? () => ref.read(platformFeaturesProvider).removeCompanionBond(endpoint.deviceId)
+          : null,
     ),
   );
 
@@ -233,15 +236,19 @@ class _DevicesScreenState extends ConsumerState<DevicesScreen> {
     setState(() => _fakeBoard = TcpEndpoint(parts[0], port));
   }
 
-  void _openForwarding() => Navigator.of(context).push(
-    MaterialPageRoute<void>(
-      builder: (_) => ForwardingScreen(
-        platform: ref.read(notificationPlatformProvider),
-        forwarder: _forwarder!,
-        controller: _currentController,
+  Future<void> _openForwarding() async {
+    await _stopScan();
+    if (!mounted) return;
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => ForwardingScreen(
+          platform: ref.read(notificationPlatformProvider),
+          forwarder: _forwarder!,
+          controller: _currentController,
+        ),
       ),
-    ),
-  );
+    );
+  }
 
   @override
   Widget build(BuildContext context) {

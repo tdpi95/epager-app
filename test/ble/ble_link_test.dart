@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:epager_app/ble/ble_link.dart';
 import 'package:epager_app/ble/board_link.dart';
 import 'package:flutter/services.dart';
@@ -11,10 +13,13 @@ enum _OnSubscribe { ok, hangUp, gattError }
 
 /// universal_ble platform double: just enough of Android for [BleLink.connect].
 class _FakeBle extends UniversalBlePlatform {
-  _FakeBle({required this.paired, required this.onSubscribe});
+  _FakeBle({required this.paired, required this.onSubscribe, this.pairingResult});
 
   bool paired;
   final _OnSubscribe onSubscribe;
+  final Future<bool>? pairingResult;
+  int pairingRequests = 0;
+  int subscriptions = 0;
   bool connected = false;
 
   @override
@@ -44,7 +49,10 @@ class _FakeBle extends UniversalBlePlatform {
   Future<bool> isPaired(String deviceId) async => paired;
 
   @override
-  Future<bool> pair(String deviceId) async => paired = true;
+  Future<bool> pair(String deviceId) async {
+    pairingRequests++;
+    return paired = await pairingResult ?? true;
+  }
 
   @override
   Future<BleConnectionState> getConnectionState(String deviceId) async =>
@@ -57,6 +65,7 @@ class _FakeBle extends UniversalBlePlatform {
     String characteristic,
     BleInputProperty bleInputProperty,
   ) async {
+    subscriptions++;
     switch (onSubscribe) {
       case _OnSubscribe.ok:
         return;
@@ -87,6 +96,38 @@ void main() {
 
   test('connects and subscribes when the board accepts the phone', () async {
     expect(await connectError(_FakeBle(paired: true, onSubscribe: _OnSubscribe.ok)), isNull);
+  });
+
+  testWidgets('waits for passkey entry past the ordinary BLE timeout', (tester) async {
+    final pairing = Completer<bool>();
+    final ble = _FakeBle(
+      paired: false,
+      onSubscribe: _OnSubscribe.ok,
+      pairingResult: pairing.future,
+    );
+    final result = connectError(ble);
+    await tester.pump();
+    expect(ble.pairingRequests, 1);
+
+    await tester.pump(const Duration(seconds: 15));
+    expect(ble.connected, isTrue);
+    expect(ble.subscriptions, 0);
+
+    pairing.complete(true);
+    await tester.pump();
+    expect(await result, isNull);
+    expect(ble.subscriptions, greaterThan(0));
+  });
+
+  test('a rejected pairing still fails and disconnects', () async {
+    final ble = _FakeBle(
+      paired: false,
+      onSubscribe: _OnSubscribe.ok,
+      pairingResult: Future.value(false),
+    );
+    expect(await connectError(ble), isA<PairingException>());
+    expect(ble.connected, isFalse);
+    expect(ble.subscriptions, 0);
   });
 
   test('a paired phone the board hangs up on: PairedPhoneDroppedException', () async {

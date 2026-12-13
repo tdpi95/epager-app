@@ -29,6 +29,7 @@ Future<MemoryBoard> pumpDevice(
   BoardEndpoint endpoint = const TcpEndpoint('memory', 1),
   Future<String?> Function()? phoneDeviceName,
   Future<void> Function()? onSelfForgotten,
+  Future<bool> Function()? removeLocalBond,
   List<Duration> reconnectDelays = const [],
 }) async {
   final controller = BoardController(
@@ -38,6 +39,7 @@ Future<MemoryBoard> pumpDevice(
     clock: clock,
     phoneDeviceName: phoneDeviceName,
     onSelfForgotten: onSelfForgotten,
+    removeLocalBond: removeLocalBond,
     reconnectDelays: reconnectDelays,
   );
   await tester.pumpWidget(
@@ -327,6 +329,7 @@ void main() {
     tester,
   ) async {
     var forgotten = false;
+    var localRemovalAttempts = 0;
     final board = await pumpDevice(
       tester,
       board: MemoryBoard(
@@ -337,6 +340,10 @@ void main() {
       endpoint: const BleEndpoint('board'),
       phoneDeviceName: () async => '${'á' * 15}😀',
       onSelfForgotten: () async => forgotten = true,
+      removeLocalBond: () async {
+        localRemovalAttempts++;
+        return false;
+      },
       reconnectDelays: const [Duration(milliseconds: 10)],
     );
     expect(board.received.where((type) => type == MsgType.bondSetName), hasLength(1));
@@ -362,6 +369,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Spare'), findsNothing);
     expect(board.isClosed, isFalse);
+    expect(localRemovalAttempts, 0);
 
     await tester.tap(find.byTooltip(l.forget).first);
     await tester.pumpAndSettle();
@@ -370,6 +378,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(board.isClosed, isTrue);
     expect(forgotten, isTrue);
+    expect(localRemovalAttempts, 1);
     expect(find.text(l.bondRemoveInSettings), findsOneWidget);
     await tester.pump(const Duration(seconds: 1));
     expect(board.received.where((type) => type == MsgType.bondSetName), hasLength(2));

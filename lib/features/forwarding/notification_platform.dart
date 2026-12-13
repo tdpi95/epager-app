@@ -54,10 +54,10 @@ abstract interface class NotificationPlatform {
 
   /// Posts a real Android notification from this app; the listener then reports it as [selfTest].
   Future<void> postTestNotification({required String title, required String body});
-  Future<AndroidOnboardingState> onboardingState();
+  Future<AndroidOnboardingState> onboardingState({String? deviceAddress});
   Future<void> openNotificationAccess();
   Future<bool> requestPostNotifications();
-  Future<bool> associateCompanion(String serviceUuid);
+  Future<bool> associateCompanion(String deviceAddress);
   Future<void> openBatterySettings();
   Future<void> setServiceEnabled(bool enabled);
 }
@@ -98,9 +98,13 @@ class MethodChannelNotificationPlatform implements NotificationPlatform {
       _methods.invokeMethod<void>('postTestNotification', {'title': title, 'body': body});
 
   @override
-  Future<AndroidOnboardingState> onboardingState() async => AndroidOnboardingState.fromMap(
-    (await _methods.invokeMapMethod<Object?, Object?>('onboardingState')) ?? const {},
-  );
+  Future<AndroidOnboardingState> onboardingState({String? deviceAddress}) async =>
+      AndroidOnboardingState.fromMap(
+        await _methods.invokeMapMethod<Object?, Object?>('onboardingState', {
+              'deviceAddress': deviceAddress,
+            }) ??
+            const {},
+      );
 
   @override
   Future<void> openNotificationAccess() => _methods.invokeMethod<void>('openNotificationAccess');
@@ -110,8 +114,8 @@ class MethodChannelNotificationPlatform implements NotificationPlatform {
       await _methods.invokeMethod<bool>('requestPostNotifications') ?? false;
 
   @override
-  Future<bool> associateCompanion(String serviceUuid) async =>
-      await _methods.invokeMethod<bool>('associateCompanion', {'serviceUuid': serviceUuid}) ??
+  Future<bool> associateCompanion(String deviceAddress) async =>
+      await _methods.invokeMethod<bool>('associateCompanion', {'deviceAddress': deviceAddress}) ??
       false;
 
   @override

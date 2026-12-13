@@ -186,6 +186,11 @@ Answered 2026-11-30 (M10, demo board; the user chose the plan's defaults):
 - H2 iOS: the app connecting while the system ANCS link is up; whether bonding from the app or from iOS Settings comes first; reconnection after the app is killed.
 - H3 iOS: exact steps and wording to enable notification sharing for the accessory (ANCS).
 - H4 Android: passkey pairing dialog (DisplayOnly board), CDM association dialog, presence events, background forwarding with the screen off for hours, OEM battery optimisations (test at least one Samsung/Xiaomi-class device), reconnect after board reboot, after OTA (verified on LCD 2026-12-06, H6) and when quiet hours end with `quiet.radio_off` (0.17.0; the app shows a quiet-hours note instead of an error while the window holds).
+  `TODO(hw-verify)`: verify that Companion device opens the confirmation for an already-bonded
+  Paper or LCD while the app's BLE connection is active. Cancel and retry, then confirm and check
+  for presence callbacks after moving the board out of range and back.
+  `TODO(hw-verify)`: during a fresh Android pairing, wait more than 10 seconds before entering the
+  passkey and check that ePager stays connecting until the board connects. Check cancellation too.
 - H5 Android small-icon rendering on the real 24x24 panel (firmware hw-checklist item 6). Also on the LCD: the launcher icon as 32x32 `rgb565a8` (adaptive icons come with the system mask; check that they look right with alpha kept) and the Paper's small icons from apps whose small icon is not a proper alpha silhouette (they come out as a black square).
 - H6 OTA end to end over BLE with a signed release image. **Verified 2026-12-06 on LCD** (Android, debug build): download of a GitHub release on the phone (through GitHub's real redirect), transfer over BLE, reboot, reconnect of the bonded phone, and the app reporting the board updated. `TODO(hw-verify)` still open: the same on Paper, transfer time against H1, the rollback path (a build that fails its self-check), `LOW_BATTERY` at start and finish on battery, resume after walking out of range mid-transfer, a link dropped right at `XFER_FINISH` (the app sends it again when the board comes back unchanged), and the release build's network access (INTERNET permission).
 - H7 Scan filter on the service UUID in the scan response (firmware D7) on Android and iOS.
@@ -194,7 +199,10 @@ Answered 2026-11-30 (M10, demo board; the user chose the plan's defaults):
   Android with 0.19.0 Paper and LCD (firmware hw-checklist item 90): check
   the device name from Android Settings and the board's Paired phones page, remove a second phone,
   and verify that self-forget delivers its acknowledgement before the BLE disconnect. Confirm that
-  the app stays disconnected across a relaunch and that re-pairing works after forgetting the board
-  in Android Bluetooth settings. With Wi-Fi enabled, verify saved network order and eviction, open
-  and password-protected joins, wrong-password and out-of-range status, and forget one/all.
+  the app stays disconnected across a relaunch. `TODO(hw-verify)`: on Android 16 with a companion
+  association, confirm the board disappears from Android Bluetooth settings and can be re-paired.
+  With no association or on older Android, check the manual forget prompt and re-pairing after
+  forgetting the board in Android Bluetooth settings. With Wi-Fi enabled, verify saved network
+  order and eviction, open and password-protected joins, wrong-password and out-of-range status,
+  and forget one/all.
 - Everything above is first rehearsed against the fake board (`--ble` on the laptop where useful).
