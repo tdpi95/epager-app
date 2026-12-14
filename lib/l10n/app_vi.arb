@@ -189,6 +189,7 @@
   "optional": "Không bắt buộc",
   "connectError": "Không kết nối được: {error}",
   "connectPairedPhoneDropped": "Thiết bị đã ngắt kết nối. Điện thoại này đã được ghép đôi với thiết bị, nên nếu thiết bị đang ở chế độ ghép đôi, hãy tắt chế độ ghép đôi trên thiết bị. Hoặc xoá thiết bị trong cài đặt Bluetooth của điện thoại rồi ghép đôi lại.",
+  "connectPairingFailed": "Ghép đôi chưa hoàn tất. Hãy bật chế độ ghép đôi trên thiết bị rồi nhấn Kết nối lại. Khi điện thoại hỏi (có thể là một thông báo ghép đôi), hãy nhập mã 6 chữ số hiển thị trên thiết bị.",
   "noBoardsTitle": "Chưa có thiết bị nào",
   "developer": "Nhà phát triển",
   "statusAbout": "Thông tin thiết bị",

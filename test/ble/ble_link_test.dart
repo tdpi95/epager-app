@@ -125,7 +125,9 @@ void main() {
       onSubscribe: _OnSubscribe.ok,
       pairingResult: Future.value(false),
     );
-    expect(await connectError(ble), isA<PairingException>());
+    final error = await connectError(ble);
+    expect(error, isA<PairingFailedException>());
+    expect((error! as PairingFailedException).cause, isA<PairingException>());
     expect(ble.connected, isFalse);
     expect(ble.subscriptions, 0);
   });

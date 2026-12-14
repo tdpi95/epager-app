@@ -155,7 +155,8 @@ class BoardController extends ChangeNotifier {
       await _session?.close();
       _dropSession();
       _setPhase(ConnectionPhase.failed);
-      _scheduleReconnect();
+      // Each retry would open a new pairing request on the phone: wait for Reconnect instead.
+      if (e is! PairingFailedException) _scheduleReconnect();
     }
   }
 

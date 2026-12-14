@@ -637,6 +637,10 @@ class AppLocalizationsVi extends AppLocalizations {
       'Thiết bị đã ngắt kết nối. Điện thoại này đã được ghép đôi với thiết bị, nên nếu thiết bị đang ở chế độ ghép đôi, hãy tắt chế độ ghép đôi trên thiết bị. Hoặc xoá thiết bị trong cài đặt Bluetooth của điện thoại rồi ghép đôi lại.';
 
   @override
+  String get connectPairingFailed =>
+      'Ghép đôi chưa hoàn tất. Hãy bật chế độ ghép đôi trên thiết bị rồi nhấn Kết nối lại. Khi điện thoại hỏi (có thể là một thông báo ghép đôi), hãy nhập mã 6 chữ số hiển thị trên thiết bị.';
+
+  @override
   String get noBoardsTitle => 'Chưa có thiết bị nào';
 
   @override

@@ -892,6 +892,27 @@ void main() {
     await unmount(tester);
   });
 
+  testWidgets('a pairing that did not finish: says how to pair again', (tester) async {
+    final controller = BoardController(
+      endpoint: const TcpEndpoint('memory', 1),
+      connector: _PairingFailsConnector(),
+      reconnectDelays: const [],
+    );
+    await tester.pumpWidget(
+      ProviderScope(
+        child: MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: DeviceScreen(controller: controller, fallbackName: 'board'),
+        ),
+      ),
+    );
+    await settle(tester);
+    expect(find.text(l.connectPairingFailed), findsOneWidget);
+    expect(find.text(l.reconnect), findsOneWidget);
+    await unmount(tester);
+  });
+
   testWidgets('a paired phone the board hangs up on: says to close pairing mode', (tester) async {
     final controller = BoardController(
       endpoint: const TcpEndpoint('memory', 1),
@@ -912,6 +933,12 @@ void main() {
     expect(find.textContaining('PlatformException'), findsNothing);
     await unmount(tester);
   });
+}
+
+class _PairingFailsConnector implements LinkConnector {
+  @override
+  Future<BoardLink> connect(BoardEndpoint endpoint) =>
+      Future.error(const PairingFailedException('PairingException'));
 }
 
 class _DroppingConnector implements LinkConnector {

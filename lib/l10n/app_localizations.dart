@@ -1227,6 +1227,12 @@ abstract class AppLocalizations {
   /// **'The board closed the connection. This phone is already paired with it, so if the board is in pairing mode, close pairing mode on the board. Or forget the board in the phone\'s Bluetooth settings and pair again.'**
   String get connectPairedPhoneDropped;
 
+  /// No description provided for @connectPairingFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Pairing did not finish. Put the board in pairing mode and tap Reconnect. When the phone asks (it may show a pairing notification), type the 6-digit code shown on the board.'**
+  String get connectPairingFailed;
+
   /// No description provided for @noBoardsTitle.
   ///
   /// In en, this message translates to:

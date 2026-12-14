@@ -236,6 +236,7 @@ class ConnectionBar extends StatelessWidget {
     final text = switch (phase) {
       ConnectionPhase.failed when error is PairedPhoneDroppedException =>
         l.connectPairedPhoneDropped,
+      ConnectionPhase.failed when error is PairingFailedException => l.connectPairingFailed,
       ConnectionPhase.failed when error != null => l.connectError('$error'),
       ConnectionPhase.failed => l.phaseFailed,
       _ => l.phaseDisconnected,
@@ -245,7 +246,7 @@ class ConnectionBar extends StatelessWidget {
       text: text,
       background: scheme.errorContainer,
       foreground: scheme.onErrorContainer,
-      maxLines: error is PairedPhoneDroppedException ? 6 : 3,
+      maxLines: error is PairedPhoneDroppedException || error is PairingFailedException ? 6 : 3,
       action: TextButton(onPressed: controller.connect, child: Text(l.reconnect)),
     );
   }

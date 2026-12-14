@@ -34,6 +34,19 @@ class PairedPhoneDroppedException implements Exception {
   String toString() => 'PairedPhoneDroppedException: $cause';
 }
 
+/// Pairing with the board did not finish: the person cancelled or mistyped the passkey, the board
+/// was not in pairing mode, or the link dropped while pairing. Automatic reconnects stop after it,
+/// because each attempt would ask the person to pair again.
+class PairingFailedException implements Exception {
+  const PairingFailedException(this.cause);
+
+  /// The platform error pairing failed with.
+  final Object cause;
+
+  @override
+  String toString() => 'PairingFailedException: $cause';
+}
+
 abstract interface class BoardLink {
   /// ATT MTU in effect. Segments are at most `maxSegmentForMtu(mtu)` bytes.
   int get mtu;

@@ -154,6 +154,23 @@ void main() {
     c.dispose();
   });
 
+  test('a failed pairing waits for Reconnect: a retry would ask to pair again', () async {
+    final connector = _PairingFailsConnector();
+    final c = BoardController(
+      endpoint: _endpoint,
+      connector: connector,
+      reconnectDelays: const [Duration(milliseconds: 10)],
+    );
+    await c.connect();
+    expect(c.phase, ConnectionPhase.failed);
+    expect(c.lastError, isA<PairingFailedException>());
+    await Future<void>.delayed(const Duration(milliseconds: 40));
+    expect(connector.attempts, 1);
+    await c.connect();
+    expect(connector.attempts, 2);
+    c.dispose();
+  });
+
   test('a failed connection reports the error and retries', () async {
     final c = BoardController(
       endpoint: _endpoint,
@@ -199,6 +216,16 @@ void main() {
     c.dispose();
     await connector.close();
   });
+}
+
+class _PairingFailsConnector implements LinkConnector {
+  int attempts = 0;
+
+  @override
+  Future<BoardLink> connect(BoardEndpoint endpoint) {
+    attempts++;
+    return Future.error(const PairingFailedException('PairingException'));
+  }
 }
 
 class _FailingConnector implements LinkConnector {

@@ -115,8 +115,12 @@ class BleLink implements BoardLink {
       }),
     );
     if (await UniversalBle.isPaired(deviceId) == false) {
-      // The system passkey prompt can outlast the library's ordinary GATT command timeout.
-      await UniversalBle.pair(deviceId, timeout: const Duration(minutes: 1));
+      try {
+        // The system passkey prompt can outlast the library's ordinary GATT command timeout.
+        await UniversalBle.pair(deviceId, timeout: const Duration(minutes: 1));
+      } catch (e) {
+        throw PairingFailedException(e);
+      }
     }
     for (final char in _notifyChars) {
       _subs.add(
