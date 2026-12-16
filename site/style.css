@@ -221,8 +221,8 @@ figcaption { font-size: 14px; color: var(--ink-2); margin-top: 10px; }
 /* Final CTA */
 .final { text-align: center; }
 .final .lead-sm { margin: 0 auto; max-width: 32em; text-wrap: balance; }
-.stores { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 22px; }
-.store { font-size: 13px; color: var(--ink-2); border: 1px dashed var(--rule); border-radius: 8px; padding: 6px 12px; }
+.test-steps { display: inline-block; margin: 18px 0 0; padding-inline-start: 24px; text-align: start; }
+.test-steps li + li { margin-top: 6px; }
 
 @media (max-width: 900px) {
   .section { padding: 64px 0; }

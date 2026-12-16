@@ -13,6 +13,14 @@ pinned in `contracts.lock`.
 - Milestones: [docs/MILESTONES.md](docs/MILESTONES.md); notes per milestone: [docs/milestone-notes/](docs/milestone-notes/)
 - Rules for contributors and agents: [AGENTS.md](AGENTS.md)
 
+## Android closed testing
+
+Use the same Google account for all three steps.
+
+1. Join the ePager Testers Google Group ([epager-testers@googlegroups.com](https://groups.google.com/g/epager-testers)).
+2. [Opt in to the closed test on the web](https://play.google.com/apps/testing/one.tdpi.epager).
+3. [Install ePager from Google Play](https://play.google.com/store/apps/details?id=one.tdpi.epager) on your Android phone.
+
 ## Run on a connected Android phone
 
 Enable USB debugging on the phone, plug it in and accept the prompt. Use the SDK's `adb`
